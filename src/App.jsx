@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { useState } from 'react'
 import CVForm from './components/CVForm'
 import CVPreview from './components/CVPreview'
@@ -86,6 +87,7 @@ export default function App() {
           onBack={() => setView('form')}
         />
       )}
+      <Analytics />
     </div>
   )
 }
