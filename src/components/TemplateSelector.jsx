@@ -1,25 +1,31 @@
 /* ─── TemplateSelector ───────────────────────────────────────────────────────
-   Affiche les 6 templates en miniatures réelles (scale dynamique via
+   Affiche les 9 templates en miniatures réelles (scale dynamique via
    ResizeObserver), avec onglets de filtre et badges par cible.
+   Cartes plus grandes (aspect ratio 794/950) pour une meilleure lisibilité.
 ─────────────────────────────────────────────────────────────────────────── */
 import { useState, useRef, useEffect } from 'react'
 
 // Templates généralistes
-import ModerneTemplate      from '../templates/ModerneTemplate'
-import MinimalisteTemplate  from '../templates/MinimalisteTemplate'
-import DynamiqueTemplate    from '../templates/DynamiqueTemplate'
+import ModerneTemplate       from '../templates/ModerneTemplate'
+import MinimalisteTemplate   from '../templates/MinimalisteTemplate'
+import DynamiqueTemplate     from '../templates/DynamiqueTemplate'
 
-// Templates débutants
-import ParcoursupTemplate   from '../templates/ParcoursupTemplate'
-import JobEtudiantTemplate  from '../templates/JobEtudiantTemplate'
+// Templates débutants (existants)
+import ParcoursupTemplate    from '../templates/ParcoursupTemplate'
+import JobEtudiantTemplate   from '../templates/JobEtudiantTemplate'
 import PremierEmploiTemplate from '../templates/PremierEmploiTemplate'
 
-// Données fictives pour les miniatures
-import { leaData, thomasData, sarahData } from '../data/sampleData'
+// Templates débutants (nouveaux)
+import LyceeProTemplate      from '../templates/LyceeProTemplate'
+import BTSTemplate           from '../templates/BTSTemplate'
+import STMGTemplate          from '../templates/STMGTemplate'
 
-/* ── Catalogue des 6 templates ────────────────────────────────────────────── */
+// Données fictives pour les miniatures
+import { leaData, thomasData, sarahData, lucasData, camilleData, alexiaData } from '../data/sampleData'
+
+/* ── Catalogue des 9 templates ────────────────────────────────────────────── */
 const TEMPLATES = [
-  // ── Généralistes ──────────────────────────────────────────────
+  // ── Généralistes ──────────────────────────────────────
   {
     id: 'moderne',
     name: 'Moderne',
@@ -44,7 +50,7 @@ const TEMPLATES = [
     component: DynamiqueTemplate,
     sampleData: leaData,
   },
-  // ── Débutants ─────────────────────────────────────────────────
+  // ── Débutants ─────────────────────────────────────────
   {
     id: 'parcoursup',
     name: 'CV Parcoursup',
@@ -78,13 +84,46 @@ const TEMPLATES = [
     component: PremierEmploiTemplate,
     sampleData: sarahData,
   },
+  {
+    id: 'lyceepro',
+    name: 'CV Lycée Pro',
+    description: 'Clair, simple et rassurant',
+    category: 'debutant',
+    badge: 'Lycée Pro',
+    badgeColor: '#2272AF',
+    badgeBg: '#e8f3fb',
+    component: LyceeProTemplate,
+    sampleData: lucasData,
+  },
+  {
+    id: 'bts',
+    name: 'CV BTS',
+    description: 'Structuré, sidebar navy, orienté compétences',
+    category: 'debutant',
+    badge: 'BTS',
+    badgeColor: '#1A3B6E',
+    badgeBg: '#e8eff8',
+    component: BTSTemplate,
+    sampleData: camilleData,
+  },
+  {
+    id: 'stmg',
+    name: 'CV STMG',
+    description: 'Business, dégradé navy, deux colonnes',
+    category: 'debutant',
+    badge: 'STMG',
+    badgeColor: '#1C4E80',
+    badgeBg: '#e3edf7',
+    component: STMGTemplate,
+    sampleData: alexiaData,
+  },
 ]
 
 /* ── Onglets de filtre ─────────────────────────────────────────────────────── */
 const FILTERS = [
-  { id: 'tous',        label: 'Tous',          count: 6 },
-  { id: 'generaliste', label: 'Généralistes',  count: 3 },
-  { id: 'debutant',    label: 'Débutants',     count: 3 },
+  { id: 'tous',        label: 'Tous',         count: 9 },
+  { id: 'generaliste', label: 'Généralistes', count: 3 },
+  { id: 'debutant',    label: 'Débutants',    count: 6 },
 ]
 
 /* ── Composant principal ────────────────────────────────────────────────────── */
@@ -97,7 +136,7 @@ export default function TemplateSelector({ selected, onSelect }) {
 
   return (
     <div>
-      {/* ── Barre de filtres ─────────────────────────────────────── */}
+      {/* ── Barre de filtres ─────────────────────────────────── */}
       <div className="flex gap-1 mb-5 p-1 bg-gray-100 rounded-xl">
         {FILTERS.map(f => (
           <button
@@ -111,7 +150,7 @@ export default function TemplateSelector({ selected, onSelect }) {
           >
             {f.label}
             <span className={`text-xs px-1.5 py-0.5 rounded-full ${
-              filter === f.id ? 'bg-indigo-100 text-indigo-600' : 'bg-gray-200 text-gray-400'
+              filter === f.id ? 'bg-blue-100 text-blue-700' : 'bg-gray-200 text-gray-400'
             }`}>
               {f.count}
             </span>
@@ -119,8 +158,8 @@ export default function TemplateSelector({ selected, onSelect }) {
         ))}
       </div>
 
-      {/* ── Grille des cards ──────────────────────────────────────── */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      {/* ── Grille des cards (2 colonnes pour des cartes plus grandes) ── */}
+      <div className="grid grid-cols-2 gap-3">
         {visible.map(t => (
           <TemplateCard
             key={t.id}
@@ -134,7 +173,7 @@ export default function TemplateSelector({ selected, onSelect }) {
       {/* Hint débutants */}
       {filter === 'debutant' && (
         <p className="mt-3 text-xs text-center text-gray-400">
-          Ces modèles sont optimisés pour les profils sans expérience longue durée.
+          Ces modèles sont optimisés pour les profils avec peu ou pas d'expérience.
         </p>
       )}
     </div>
@@ -143,20 +182,20 @@ export default function TemplateSelector({ selected, onSelect }) {
 
 /* ── Card individuelle ──────────────────────────────────────────────────────── */
 function TemplateCard({ template, isSelected, onSelect }) {
-  const { name, description, badge, badgeColor, badgeBg, component: Tpl, sampleData, category } = template
+  const { name, description, badge, badgeColor, badgeBg, component: Tpl, sampleData } = template
 
   return (
     <button
       onClick={onSelect}
-      className={`relative p-3 rounded-2xl border-2 text-left transition-all duration-200 cursor-pointer group ${
+      className={`relative p-2.5 rounded-2xl border-2 text-left transition-all duration-200 cursor-pointer group ${
         isSelected
-          ? 'border-indigo-500 bg-indigo-50 shadow-lg shadow-indigo-100'
-          : 'border-gray-200 bg-white hover:border-gray-300 hover:shadow-md'
+          ? 'border-blue-600 bg-blue-50 shadow-lg shadow-blue-100'
+          : 'border-gray-200 bg-white hover:border-blue-200 hover:shadow-md'
       }`}
     >
       {/* Checkmark sélection */}
       {isSelected && (
-        <div className="absolute top-2.5 right-2.5 w-5 h-5 bg-indigo-600 rounded-full flex items-center justify-center z-10">
+        <div className="absolute top-2.5 right-2.5 w-5 h-5 bg-blue-700 rounded-full flex items-center justify-center z-10">
           <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
@@ -177,9 +216,9 @@ function TemplateCard({ template, isSelected, onSelect }) {
       <TemplateThumbnail TemplateComponent={Tpl} data={sampleData} hasBadge={!!badge} />
 
       {/* Infos */}
-      <div className="mt-2.5 px-0.5">
+      <div className="mt-2 px-0.5">
         <p className="font-semibold text-gray-900 text-sm leading-tight">{name}</p>
-        <p className="text-xs text-gray-400 mt-0.5">{description}</p>
+        <p className="text-xs text-gray-400 mt-0.5 leading-snug">{description}</p>
       </div>
     </button>
   )
@@ -188,7 +227,7 @@ function TemplateCard({ template, isSelected, onSelect }) {
 /* ── Miniature : rendu réel du template à l'échelle ───────────────────────── */
 function TemplateThumbnail({ TemplateComponent, data, hasBadge }) {
   const outerRef = useRef(null)
-  const [scale, setScale]  = useState(0.25)
+  const [scale, setScale] = useState(0.22)
 
   useEffect(() => {
     const el = outerRef.current
@@ -200,26 +239,22 @@ function TemplateThumbnail({ TemplateComponent, data, hasBadge }) {
     }
 
     update()
-
     const ro = new ResizeObserver(update)
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
 
-  // La hauteur du conteneur = scale × 520px de template affichés
-  // → l'aspect-ratio '794/520' garantit ça automatiquement
+  // Aspect ratio 794/950 — montre environ 85% du CV (beaucoup plus lisible)
   return (
     <div
       ref={outerRef}
       style={{
         width: '100%',
-        aspectRatio: '794/520',
+        aspectRatio: '794 / 950',
         overflow: 'hidden',
         position: 'relative',
-        borderRadius: '8px',
+        borderRadius: '6px',
         background: '#f9fafb',
-        // Léger décalage vers le bas pour les templates avec badge,
-        // pour que le badge ne masque pas le contenu important
         marginTop: hasBadge ? '4px' : '0',
       }}
     >

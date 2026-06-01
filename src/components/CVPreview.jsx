@@ -1,27 +1,14 @@
+/* ─── CVPreview ───────────────────────────────────────────────────────────────
+   Vue plein écran : aperçu du CV + bouton export PDF.
+   Utilise le templateMap partagé pour le rendu et l'export.
+─────────────────────────────────────────────────────────────────────────── */
 import { useState } from 'react'
-import ModerneTemplate       from '../templates/ModerneTemplate'
-import MinimalisteTemplate   from '../templates/MinimalisteTemplate'
-import DynamiqueTemplate     from '../templates/DynamiqueTemplate'
-import ParcoursupTemplate    from '../templates/ParcoursupTemplate'
-import JobEtudiantTemplate   from '../templates/JobEtudiantTemplate'
-import PremierEmploiTemplate from '../templates/PremierEmploiTemplate'
-
-// Map id → composant utilisé par le sélecteur ET l'export PDF
-const templateMap = {
-  // Généralistes
-  moderne:       ModerneTemplate,
-  minimaliste:   MinimalisteTemplate,
-  dynamique:     DynamiqueTemplate,
-  // Débutants
-  parcoursup:    ParcoursupTemplate,
-  etudiant:      JobEtudiantTemplate,
-  premieremploi: PremierEmploiTemplate,
-}
+import { templateMap } from '../templates/templateMap'
 
 export default function CVPreview({ cvData, template, onBack }) {
   const [isExporting, setIsExporting] = useState(false)
 
-  const TemplateComponent = templateMap[template] || ModerneTemplate
+  const TemplateComponent = templateMap[template] || templateMap.moderne
 
   const handleDownload = async () => {
     if (!window.html2pdf) {
@@ -31,23 +18,40 @@ export default function CVPreview({ cvData, template, onBack }) {
 
     setIsExporting(true)
 
-    const source = document.getElementById('cv-to-print')
+    const source    = document.getElementById('cv-to-print')
     const firstName = cvData.personal.firstName || 'Mon'
-    const lastName = cvData.personal.lastName || 'CV'
+    const lastName  = cvData.personal.lastName  || 'CV'
 
-    // ── Clé du fix ────────────────────────────────────────────────────────────
-    // html2canvas capture la page en tenant compte de la position de scroll et
-    // du positionnement de l'élément dans le document. Si la page est scrollée,
-    // le rendu apparaît décalé/rogné. Pour éviter ça, on clone l'élément dans
-    // un wrapper `position:fixed` à l'origine (top:0 left:0), complètement hors
-    // du flux, avant de le passer à html2pdf. On le supprime ensuite.
+    // ── Fix scroll : on remonte à (0,0) avant la capture ──────────────────────
+    // position:absolute;top:0 place le clone à y=0 du DOCUMENT (pas du viewport).
+    // Si la page est scrollée, html2canvas avec scrollY:0 "pense" que le
+    // document commence au viewport actuel → décalage. La solution la plus
+    // robuste est de remettre le scroll à zéro, capturer, puis restaurer.
+    // ─────────────────────────────────────────────────────────────────────────
+    const savedScrollY = window.scrollY
+    window.scrollTo({ top: 0, behavior: 'instant' })
+
+    // Laisser le navigateur repeindre après le scroll
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+
+    // ── Clone dans un wrapper position:absolute à l'origine du document ───────
+    // position:absolute;top:0;left:0 → toujours à (0,0) du document, quelle
+    // que soit la position du scroll.  html2canvas voit l'élément à (0,0) et
+    // le capture sans décalage.
     // ─────────────────────────────────────────────────────────────────────────
     const wrapper = document.createElement('div')
     wrapper.style.cssText =
-      'position:fixed;top:0;left:0;width:794px;z-index:99999;background:white;pointer-events:none;'
+      'position:absolute;top:0;left:0;width:794px;z-index:99999;background:white;pointer-events:none;overflow:visible;'
     const clone = source.cloneNode(true)
     wrapper.appendChild(clone)
     document.body.appendChild(wrapper)
+
+    // ── Fix multi-pages : hauteur de page dynamique ───────────────────────────
+    // Mesure la hauteur réelle du CV puis crée un PDF dont la page a exactement
+    // cette hauteur → aucune coupure de contenu possible.
+    // ─────────────────────────────────────────────────────────────────────────
+    const contentHeightPx = clone.scrollHeight
+    const contentHeightMm = Math.ceil(contentHeightPx * (210 / 794))
 
     const opt = {
       margin: 0,
@@ -57,28 +61,27 @@ export default function CVPreview({ cvData, template, onBack }) {
         scale: 2,
         useCORS: true,
         logging: false,
-        // scrollX/scrollY à 0 : évite que html2canvas décale la capture
-        // selon la position de scroll de la fenêtre
         scrollX: 0,
-        scrollY: 0,
-        windowWidth: 794,
+        scrollY: 0,       // page ramenée à (0,0) juste avant
+        windowWidth: 794, // viewport virtuel = largeur A4 en px
+        height: contentHeightPx,
       },
       jsPDF: {
         unit: 'mm',
-        format: 'a4',
+        format: [210, contentHeightMm], // page sur-mesure : largeur A4, hauteur réelle
         orientation: 'portrait',
       },
     }
 
     try {
-      // On capture le clone (positionné à l'origine), pas l'original
       await window.html2pdf().set(opt).from(clone).save()
     } catch (err) {
       console.error('Erreur lors de la génération du PDF :', err)
       alert('Une erreur est survenue lors de la génération du PDF.')
     } finally {
-      // Nettoyage : on retire le clone du DOM dans tous les cas
       document.body.removeChild(wrapper)
+      // Restaurer le scroll initial
+      window.scrollTo({ top: savedScrollY, behavior: 'instant' })
       setIsExporting(false)
     }
   }
@@ -108,7 +111,7 @@ export default function CVPreview({ cvData, template, onBack }) {
             className={`flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-xl shadow-md transition-all duration-200 active:scale-95 ${
               isExporting
                 ? 'bg-gray-400 cursor-not-allowed text-white'
-                : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-200 hover:shadow-indigo-300'
+                : 'bg-blue-700 hover:bg-blue-800 text-white shadow-blue-200 hover:shadow-blue-300'
             }`}
           >
             {isExporting ? (

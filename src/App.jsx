@@ -70,7 +70,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 font-inter">
+    <div className="min-h-screen bg-gray-50 font-inter">
       {view === 'form' ? (
         <CVForm
           cvData={cvData}

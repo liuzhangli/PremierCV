@@ -1,7 +1,7 @@
 import SectionCard from './SectionCard'
 import { createId } from '../../utils/helpers'
 
-const input = 'w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent focus:bg-white transition-all duration-200'
+const input = 'w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white transition-all duration-200'
 const label = 'block text-sm font-medium text-gray-700 mb-1.5'
 
 const emptyEntry = () => ({
@@ -30,7 +30,7 @@ export default function Projects({ data, onChange }) {
             className="animate-enter p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-3"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-violet-600 bg-violet-50 px-2.5 py-1 rounded-full">
+              <span className="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">
                 Projet {index + 1}
               </span>
               {data.length > 1 && (
@@ -87,7 +87,7 @@ export default function Projects({ data, onChange }) {
 
       <button
         onClick={addEntry}
-        className="mt-4 flex items-center gap-2 w-full px-4 py-3 text-sm font-medium text-violet-600 bg-violet-50 border-2 border-dashed border-violet-200 rounded-xl hover:bg-violet-100 hover:border-violet-400 transition-all duration-200"
+        className="mt-4 flex items-center gap-2 w-full px-4 py-3 text-sm font-medium text-blue-700 bg-blue-50 border-2 border-dashed border-blue-200 rounded-xl hover:bg-blue-100 hover:border-blue-400 transition-all duration-200"
       >
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
