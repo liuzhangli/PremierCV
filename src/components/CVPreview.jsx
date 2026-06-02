@@ -22,37 +22,17 @@ export default function CVPreview({ cvData, template, onBack }) {
     const firstName = cvData.personal.firstName || 'Mon'
     const lastName  = cvData.personal.lastName  || 'CV'
 
-    // ── Fix scroll : on remonte à (0,0) avant la capture ──────────────────────
-    // position:absolute;top:0 place le clone à y=0 du DOCUMENT (pas du viewport).
-    // Si la page est scrollée, html2canvas avec scrollY:0 "pense" que le
-    // document commence au viewport actuel → décalage. La solution la plus
-    // robuste est de remettre le scroll à zéro, capturer, puis restaurer.
+    // ── Hauteur de page dynamique ─────────────────────────────────────────────
+    // Une seule page jsPDF à la hauteur exacte du contenu → aucune coupure.
     // ─────────────────────────────────────────────────────────────────────────
-    const savedScrollY = window.scrollY
-    window.scrollTo({ top: 0, behavior: 'instant' })
-
-    // Laisser le navigateur repeindre après le scroll
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
-
-    // ── Clone dans un wrapper position:absolute à l'origine du document ───────
-    // position:absolute;top:0;left:0 → toujours à (0,0) du document, quelle
-    // que soit la position du scroll.  html2canvas voit l'élément à (0,0) et
-    // le capture sans décalage.
-    // ─────────────────────────────────────────────────────────────────────────
-    const wrapper = document.createElement('div')
-    wrapper.style.cssText =
-      'position:absolute;top:0;left:0;width:794px;z-index:99999;background:white;pointer-events:none;overflow:visible;'
-    const clone = source.cloneNode(true)
-    wrapper.appendChild(clone)
-    document.body.appendChild(wrapper)
-
-    // ── Fix multi-pages : hauteur de page dynamique ───────────────────────────
-    // Mesure la hauteur réelle du CV puis crée un PDF dont la page a exactement
-    // cette hauteur → aucune coupure de contenu possible.
-    // ─────────────────────────────────────────────────────────────────────────
-    const contentHeightPx = clone.scrollHeight
+    const contentHeightPx = source.scrollHeight
     const contentHeightMm = Math.ceil(contentHeightPx * (210 / 794))
 
+    // ── Capture directe de l'élément (pas de clone) ───────────────────────────
+    // html2canvas résout lui-même la position du nœud via
+    // getBoundingClientRect() + window.pageYOffset → alignement parfait
+    // sans manipulation du DOM ni du scroll.
+    // ─────────────────────────────────────────────────────────────────────────
     const opt = {
       margin: 0,
       filename: `CV-${firstName}-${lastName}.pdf`,
@@ -61,10 +41,6 @@ export default function CVPreview({ cvData, template, onBack }) {
         scale: 2,
         useCORS: true,
         logging: false,
-        scrollX: 0,
-        scrollY: 0,       // page ramenée à (0,0) juste avant
-        windowWidth: 794, // viewport virtuel = largeur A4 en px
-        height: contentHeightPx,
       },
       jsPDF: {
         unit: 'mm',
@@ -74,14 +50,11 @@ export default function CVPreview({ cvData, template, onBack }) {
     }
 
     try {
-      await window.html2pdf().set(opt).from(clone).save()
+      await window.html2pdf().set(opt).from(source).save()
     } catch (err) {
       console.error('Erreur lors de la génération du PDF :', err)
       alert('Une erreur est survenue lors de la génération du PDF.')
     } finally {
-      document.body.removeChild(wrapper)
-      // Restaurer le scroll initial
-      window.scrollTo({ top: savedScrollY, behavior: 'instant' })
       setIsExporting(false)
     }
   }

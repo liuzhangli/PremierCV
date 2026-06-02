@@ -87,7 +87,7 @@ export default function App() {
           onBack={() => setView('form')}
         />
       )}
-      <Analytics />
+      {import.meta.env.PROD && <Analytics />}
     </div>
   )
 }
