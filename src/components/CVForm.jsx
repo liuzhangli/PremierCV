@@ -2,6 +2,11 @@
    Mise en page deux colonnes sur desktop :
    • Gauche  : formulaire scrollable (template selector + sections)
    • Droite  : aperçu live du CV (hidden sur mobile)
+
+   Direction visuelle :
+   • Header + barre d'avantages = bloc "bleu nuit" (slate-900)
+   • Corps formulaire = ardoise doux (slate-50)
+   • CTA principal = ambre (#FBBF24) — lisible, énergique, gamifié
 ─────────────────────────────────────────────────────────────────────────── */
 import { useRef, useState, useEffect } from 'react'
 import TemplateSelector from './TemplateSelector'
@@ -19,8 +24,8 @@ import CVProgressBar    from './CVProgressBar'
 
 export default function CVForm({ cvData, updateSection, template, setTemplate, onPreview, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const menuRef      = useRef(null)   // conteneur du menu hamburger
-  const formAnchorRef = useRef(null)  // ancre de défilement : juste avant PersonalInfo
+  const menuRef       = useRef(null)
+  const formAnchorRef = useRef(null)
 
   /* ── Fermer le menu si clic en dehors ─────────────────────── */
   useEffect(() => {
@@ -36,7 +41,6 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
   /* ── Sélection de modèle → défilement vers le formulaire ──── */
   const handleTemplateSelect = id => {
     setTemplate(id)
-    // requestAnimationFrame : laisse React re-rendre avant de scroller
     requestAnimationFrame(() => {
       formAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     })
@@ -49,34 +53,36 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
   }
 
   return (
-    <div className="h-screen flex flex-col bg-white">
+    <div className="h-screen flex flex-col">
 
-      {/* ── Header sticky ──────────────────────────────────────── */}
-      <header className="flex-shrink-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+      {/* ══ ZONE SOMBRE : header + barre d'avantages ═══════════ */}
+
+      {/* ── Header sticky dark navy ────────────────────────────── */}
+      <header className="flex-shrink-0 z-50 bg-slate-900 border-b border-slate-800">
         <div className="px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
 
           {/* Logo */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-blue-800 rounded-xl flex items-center justify-center shadow-md shadow-blue-200 flex-shrink-0">
+            <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
               <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
             </div>
             <div>
-              <h1 className="text-base font-bold text-gray-900 leading-none">Premier CV</h1>
-              <p className="text-xs text-gray-400 mt-0.5 hidden sm:block">Remplissez, prévisualisez, téléchargez</p>
+              <h1 className="text-base font-bold text-white leading-none">Premier CV</h1>
+              <p className="text-xs text-slate-400 mt-0.5 hidden sm:block">Remplissez, prévisualisez, téléchargez</p>
             </div>
           </div>
 
           {/* Actions droite */}
           <div className="flex items-center gap-2">
 
-            {/* CTA télécharger PDF */}
+            {/* CTA télécharger PDF — ambre, shimmer au survol */}
             <button
               onClick={onPreview}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold rounded-xl shadow-md shadow-blue-200 transition-all duration-200 hover:shadow-lg hover:shadow-blue-300 active:scale-95"
+              className="btn-shine flex items-center gap-2 px-4 py-2 bg-amber-400 hover:bg-amber-500 text-slate-900 text-sm font-bold rounded-xl shadow-md shadow-amber-900/20 transition-all duration-200 hover:scale-105 active:scale-95"
             >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
               <span className="hidden sm:inline">Télécharger le PDF</span>
@@ -90,8 +96,8 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
                 aria-label="Menu"
                 className={`w-9 h-9 flex items-center justify-center rounded-xl border transition-all duration-200 ${
                   menuOpen
-                    ? 'bg-blue-50 border-blue-200 text-blue-700'
-                    : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'
+                    ? 'bg-slate-700 border-slate-600 text-white'
+                    : 'bg-slate-800 border-slate-700 text-slate-400 hover:bg-slate-700 hover:text-white'
                 }`}
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -99,7 +105,7 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
                 </svg>
               </button>
 
-              {/* Dropdown */}
+              {/* Dropdown (reste blanc — overlay sur fond clair) */}
               {menuOpen && (
                 <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-gray-200 rounded-2xl shadow-xl shadow-black/10 overflow-hidden z-50">
                   <div className="px-3 py-2 border-b border-gray-100">
@@ -145,14 +151,21 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
         </div>
       </header>
 
-      {/* ── Barre de progression ───────────────────────────────────── */}
+      {/* ── Barre d'avantages (continuation du bloc sombre) ────── */}
+      {/* Choix design : rester dans le même bloc nuit que le header */}
+      {/* crée une "hero zone" continue avant le passage au contenu */}
+      <BenefitsBar />
+
+      {/* ══ ZONE CLAIRE : progression + formulaire ══════════════ */}
+
+      {/* ── Barre de progression ────────────────────────────────── */}
       <CVProgressBar cvData={cvData} />
 
       {/* ── Corps : deux colonnes ───────────────────────────────── */}
       <div className="flex-1 flex overflow-hidden">
 
         {/* ── Colonne gauche : formulaire ─────────────────────── */}
-        <div className="flex-1 overflow-y-auto bg-gray-50">
+        <div className="flex-1 overflow-y-auto bg-slate-50 custom-scroll">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 space-y-6">
 
             {/* Sélecteur de modèle */}
@@ -212,13 +225,13 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
               onChange={v => updateSection('languages', v)}
             />
 
-            {/* CTA du bas */}
+            {/* CTA du bas — grand, ambre, shimmer */}
             <div className="flex justify-center pt-2">
               <button
                 onClick={onPreview}
-                className="flex items-center gap-3 px-10 py-4 bg-blue-700 hover:bg-blue-800 text-white font-bold text-base rounded-2xl shadow-xl shadow-blue-200 transition-all duration-200 hover:shadow-2xl hover:shadow-blue-300 active:scale-95"
+                className="btn-shine flex items-center gap-3 px-10 py-4 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-base rounded-2xl shadow-xl shadow-amber-200 transition-all duration-200 hover:shadow-amber-glow hover:scale-105 active:scale-95"
               >
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
                 Télécharger mon CV en PDF
@@ -231,9 +244,37 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
         </div>
 
         {/* ── Colonne droite : aperçu live (desktop uniquement) ── */}
-        <div className="hidden xl:flex xl:flex-col border-l border-gray-200 xl:w-[480px] 2xl:w-[540px] flex-shrink-0">
+        <div className="hidden xl:flex xl:flex-col border-l border-slate-200 xl:w-[480px] 2xl:w-[540px] flex-shrink-0">
           <LivePreviewPanel cvData={cvData} template={template} />
         </div>
+      </div>
+    </div>
+  )
+}
+
+/* ── Barre d'avantages ──────────────────────────────────────────────────────
+   Continuation visuelle du header sombre : rassure l'utilisateur sur les
+   bénéfices clés (gratuit, sans compte, PDF immédiat) avant qu'il commence.
+─────────────────────────────────────────────────────────────────────────── */
+function BenefitsBar() {
+  const items = [
+    { emoji: '✓', text: '100% gratuit' },
+    { emoji: '✓', text: 'Sans inscription' },
+    { emoji: '✓', text: 'PDF en un clic' },
+    { emoji: '✓', text: '9 modèles adaptés' },
+  ]
+  return (
+    <div className="flex-shrink-0 bg-slate-900 border-b border-slate-800/60 px-4 sm:px-6 py-2">
+      <div className="max-w-2xl mx-auto xl:max-w-none flex items-center gap-x-4 gap-y-1 flex-wrap">
+        {items.map((item, i) => (
+          <span key={i} className="flex items-center gap-1.5">
+            <span className="text-amber-400 text-xs font-bold">{item.emoji}</span>
+            <span className="text-xs font-semibold text-amber-400">{item.text}</span>
+            {i < items.length - 1 && (
+              <span className="text-slate-700 text-xs ml-2 hidden sm:inline">·</span>
+            )}
+          </span>
+        ))}
       </div>
     </div>
   )
@@ -264,7 +305,7 @@ function SectionHeader({ icon, title }) {
   return (
     <div className="flex items-center gap-2.5 mb-4">
       <span className="text-xl">{icon}</span>
-      <h2 className="text-lg font-bold text-gray-800">{title}</h2>
+      <h2 className="text-lg font-bold text-slate-800">{title}</h2>
     </div>
   )
 }

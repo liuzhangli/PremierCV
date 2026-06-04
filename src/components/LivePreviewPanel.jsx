@@ -31,14 +31,14 @@ export default function LivePreviewPanel({ cvData, template }) {
   const wrapperHeight = Math.ceil(1123 * scale)
 
   return (
-    <div className="h-full flex flex-col bg-slate-100">
+    <div className="h-full flex flex-col bg-slate-50/80">
       {/* Header */}
-      <div className="flex-shrink-0 flex items-center justify-between px-4 py-2.5 bg-white border-b border-gray-200">
+      <div className="flex-shrink-0 flex items-center justify-between px-4 py-2.5 bg-white border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-blue-700" />
-          <span className="text-xs font-semibold text-gray-600 uppercase tracking-wide">Aperçu en direct</span>
+          <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+          <span className="text-xs font-semibold text-slate-600 uppercase tracking-wide">Aperçu en direct</span>
         </div>
-        <span className="text-xs text-gray-400">Se met à jour en temps réel</span>
+        <span className="text-xs text-slate-400">Se met à jour en temps réel</span>
       </div>
 
       {/* Scrollable preview area */}

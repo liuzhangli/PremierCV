@@ -1,17 +1,35 @@
-/* Shared card wrapper used by all form sections */
+/* ─── SectionCard ──────────────────────────────────────────────────────────────
+   Wrapper partagé par toutes les sections du formulaire.
+
+   Design :
+   • Fond blanc, bordure ardoise très légère
+   • Icône dans une bulle bleue douce — visible et accueillante
+   • focus-within : légère lueur bleue pour guider l'œil pendant la saisie
+   • Classe CSS section-card définie dans index.css
+─────────────────────────────────────────────────────────────────────────── */
 export default function SectionCard({ icon, title, subtitle, children }) {
   return (
-    <section className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-      {/* Card header */}
-      <div className="px-6 py-4 bg-gradient-to-r from-gray-50 to-white border-b border-gray-100 flex items-start gap-3">
-        <span className="text-xl mt-0.5">{icon}</span>
-        <div>
-          <h3 className="font-semibold text-gray-900 text-base">{title}</h3>
-          {subtitle && <p className="text-xs text-gray-400 mt-0.5">{subtitle}</p>}
+    <section className="section-card bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+
+      {/* ── En-tête de la section ──────────────────────────────── */}
+      <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-3.5">
+
+        {/* Icône dans une bulle — repère visuel clair */}
+        <div className="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0 text-lg">
+          {icon}
+        </div>
+
+        <div className="min-w-0">
+          <h3 className="font-semibold text-slate-800 text-base leading-tight">{title}</h3>
+          {subtitle && (
+            <p className="text-xs text-slate-400 mt-0.5 leading-snug">{subtitle}</p>
+          )}
         </div>
       </div>
-      {/* Card body */}
-      <div className="p-6">{children}</div>
+
+      {/* ── Corps ─────────────────────────────────────────────────── */}
+      <div className="p-5 sm:p-6">{children}</div>
+
     </section>
   )
 }

@@ -1,7 +1,11 @@
 /* ─── TemplateSelector ───────────────────────────────────────────────────────
    Affiche les 9 templates en miniatures réelles (scale dynamique via
    ResizeObserver), avec onglets de filtre et badges par cible.
-   Cartes plus grandes (aspect ratio 794/950) pour une meilleure lisibilité.
+
+   Micro-interactions :
+   • Cards non sélectionnées : lift + ombre au survol (classe template-card CSS)
+   • Card sélectionnée       : lueur bleue (classe template-selected CSS)
+   • Filtres : pills dark actif / outline inactif
 ─────────────────────────────────────────────────────────────────────────── */
 import { useState, useRef, useEffect } from 'react'
 
@@ -143,21 +147,23 @@ export default function TemplateSelector({ selected, onSelect }) {
 
   return (
     <div>
-      {/* ── Barre de filtres ─────────────────────────────────── */}
-      <div className="flex gap-1 mb-5 p-1 bg-gray-100 rounded-xl">
+      {/* ── Barre de filtres — pills dark/outline ────────────── */}
+      <div className="flex flex-wrap gap-1.5 mb-5">
         {FILTERS.map(f => (
           <button
             key={f.id}
             onClick={() => setFilter(f.id)}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 ${
               filter === f.id
-                ? 'bg-white text-gray-900 shadow-sm'
-                : 'text-gray-500 hover:text-gray-700'
+                ? 'bg-slate-900 text-white shadow-sm'
+                : 'bg-white text-slate-500 border border-slate-200 hover:border-slate-400 hover:text-slate-700'
             }`}
           >
             {f.label}
-            <span className={`text-xs px-1.5 py-0.5 rounded-full ${
-              filter === f.id ? 'bg-blue-100 text-blue-700' : 'bg-gray-200 text-gray-400'
+            <span className={`text-xs px-1.5 py-0.5 rounded-full font-bold ${
+              filter === f.id
+                ? 'bg-white/20 text-white'
+                : 'bg-slate-100 text-slate-400'
             }`}>
               {f.count}
             </span>
@@ -165,7 +171,7 @@ export default function TemplateSelector({ selected, onSelect }) {
         ))}
       </div>
 
-      {/* ── Grille des cards (2 colonnes pour des cartes plus grandes) ── */}
+      {/* ── Grille des cards (2 colonnes) ── */}
       <div className="grid grid-cols-2 gap-3">
         {visible.map(t => (
           <TemplateCard
@@ -177,16 +183,15 @@ export default function TemplateSelector({ selected, onSelect }) {
         ))}
       </div>
 
-      {/* Hint débutants */}
+      {/* Hints contextuels */}
       {filter === 'debutant' && (
-        <p className="mt-3 text-xs text-center text-gray-400">
-          Ces modèles sont optimisés pour les profils avec peu ou pas d'expérience.
+        <p className="mt-3 text-xs text-center text-slate-400">
+          Optimisés pour les profils avec peu ou pas d'expérience.
         </p>
       )}
-      {/* Hint alternance */}
       {filter === 'alternance' && (
-        <p className="mt-3 text-xs text-center text-gray-400">
-          Modèle conçu pour les étudiants en recherche d'alternance (apprentissage ou professionnalisation).
+        <p className="mt-3 text-xs text-center text-slate-400">
+          Conçu pour les étudiants en recherche d'alternance (apprentissage ou professionnalisation).
         </p>
       )}
     </div>
@@ -200,22 +205,22 @@ function TemplateCard({ template, isSelected, onSelect }) {
   return (
     <button
       onClick={onSelect}
-      className={`relative p-2.5 rounded-2xl border-2 text-left transition-all duration-200 cursor-pointer group ${
+      className={`template-card ${isSelected ? 'template-selected' : ''} relative p-2.5 rounded-2xl border-2 text-left cursor-pointer group ${
         isSelected
-          ? 'border-blue-600 bg-blue-50 shadow-lg shadow-blue-100'
-          : 'border-gray-200 bg-white hover:border-blue-200 hover:shadow-md'
+          ? 'border-blue-600 bg-blue-50'
+          : 'border-slate-200 bg-white hover:border-blue-200'
       }`}
     >
       {/* Checkmark sélection */}
       {isSelected && (
-        <div className="absolute top-2.5 right-2.5 w-5 h-5 bg-blue-700 rounded-full flex items-center justify-center z-10">
+        <div className="absolute top-2.5 right-2.5 w-5 h-5 bg-blue-600 rounded-full flex items-center justify-center z-10 shadow-sm">
           <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
       )}
 
-      {/* Badge catégorie débutant */}
+      {/* Badge catégorie */}
       {badge && (
         <div
           className="absolute top-2.5 left-2.5 z-10 text-xs font-bold px-2 py-0.5 rounded-full"
@@ -230,8 +235,8 @@ function TemplateCard({ template, isSelected, onSelect }) {
 
       {/* Infos */}
       <div className="mt-2 px-0.5">
-        <p className="font-semibold text-gray-900 text-sm leading-tight">{name}</p>
-        <p className="text-xs text-gray-400 mt-0.5 leading-snug">{description}</p>
+        <p className="font-semibold text-slate-800 text-sm leading-tight">{name}</p>
+        <p className="text-xs text-slate-400 mt-0.5 leading-snug">{description}</p>
       </div>
     </button>
   )
@@ -257,7 +262,6 @@ function TemplateThumbnail({ TemplateComponent, data, hasBadge }) {
     return () => ro.disconnect()
   }, [])
 
-  // Aspect ratio 794/950 — montre environ 85% du CV (beaucoup plus lisible)
   return (
     <div
       ref={outerRef}
@@ -267,7 +271,7 @@ function TemplateThumbnail({ TemplateComponent, data, hasBadge }) {
         overflow: 'hidden',
         position: 'relative',
         borderRadius: '6px',
-        background: '#f9fafb',
+        background: '#f8fafc',
         marginTop: hasBadge ? '4px' : '0',
       }}
     >
