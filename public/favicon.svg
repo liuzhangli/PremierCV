@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" shape-rendering="geometricPrecision">
+  <!-- Fond bleu arrondi, cohérent avec bg-blue-800 du site -->
+  <rect width="100" height="100" rx="22" fill="#1e40af"/>
+  <!-- Ligne nom (épaisse, blanche) — zone identité du CV -->
+  <rect x="18" y="20" width="64" height="12" rx="5.5" fill="white"/>
+  <!-- Ligne titre (semi-transparente) -->
+  <rect x="18" y="39" width="46" height="8" rx="3.5" fill="rgba(255,255,255,0.75)"/>
+  <!-- Lignes de contenu -->
+  <rect x="18" y="55" width="64" height="6" rx="3" fill="rgba(255,255,255,0.5)"/>
+  <rect x="18" y="67" width="52" height="6" rx="3" fill="rgba(255,255,255,0.5)"/>
+  <rect x="18" y="79" width="38" height="6" rx="3" fill="rgba(255,255,255,0.5)"/>
+</svg>
