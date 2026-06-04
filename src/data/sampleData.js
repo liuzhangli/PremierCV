@@ -357,6 +357,84 @@ export const alexiaData = {
   ],
 }
 
+/** Yasmine Benali — L3 Informatique, cherche une alternance développement web */
+export const alternanceData = {
+  personal: {
+    firstName: 'Yasmine',
+    lastName: 'Benali',
+    title: "En recherche d'alternance — Développement web",
+    email: 'yasmine.benali@etu-univ.fr',
+    phone: '06 78 90 12 34',
+    city: 'Grenoble',
+    linkedin: 'linkedin.com/in/yasmine-benali',
+  },
+  summary:
+    "Étudiante en 3ème année de Licence Informatique, je recherche une alternance en développement web à partir de septembre 2025 (rythme 3 semaines entreprise / 1 semaine école). Passionnée par le développement front-end et l'expérience utilisateur, je maîtrise React, JavaScript et les bases du back-end Node.js. Rigoureuse et curieuse, j'aime apprendre en faisant.",
+  experience: [
+    {
+      id: 'yas-exp1',
+      position: 'Stage — Développeuse front-end',
+      company: 'StartupGrenoble SAS',
+      startDate: 'Avr 2024',
+      endDate: 'Juin 2024',
+      current: false,
+      description:
+        "Développement de nouvelles fonctionnalités en React (hooks, Context API)\nIntégration de maquettes Figma en HTML/CSS responsive\nParticipation aux sprints Agile et revues de code",
+    },
+    {
+      id: 'yas-exp2',
+      position: 'Tutrice informatique',
+      company: "Université Grenoble Alpes",
+      startDate: 'Sep 2023',
+      endDate: 'Présent',
+      current: true,
+      description:
+        "Aide aux devoirs hebdomadaire pour étudiants de L1 et L2 en algorithmique et Python",
+    },
+  ],
+  education: [
+    {
+      id: 'yas-edu1',
+      degree: 'Licence Informatique — L3 (en cours)',
+      school: 'Université Grenoble Alpes',
+      startDate: '2022',
+      endDate: '2025',
+    },
+    {
+      id: 'yas-edu2',
+      degree: 'Baccalauréat Général — mention Bien',
+      school: 'Lycée Stendhal, Grenoble',
+      startDate: '2019',
+      endDate: '2022',
+    },
+  ],
+  skills: ['React / JavaScript', 'HTML / CSS', 'Node.js', 'Python', 'Git / GitHub', 'Figma', 'SQL'],
+  projects: [
+    {
+      id: 'yas-proj1',
+      name: 'TaskFlow — Application de gestion de tâches',
+      description:
+        "Application React avec authentification JWT, drag & drop, stockage en base SQLite. Projet réalisé en équipe de 3.",
+      link: 'github.com/yasmine-b/taskflow',
+    },
+    {
+      id: 'yas-proj2',
+      name: 'Portfolio personnel',
+      description: "Site vitrine responsive présentant mes projets et compétences, déployé sur Vercel.",
+      link: 'yasmine-dev.fr',
+    },
+  ],
+  certifications: [
+    { id: 'yas-cert1', name: 'TOEIC 820/990', organization: 'ETS Global', date: '2024' },
+    { id: 'yas-cert2', name: 'PIX — Niveau Expert', organization: 'PIX', date: '2023' },
+  ],
+  languages: [
+    { id: 'yas-lang1', language: 'Français', level: 'Natif' },
+    { id: 'yas-lang2', language: 'Anglais', level: 'Avancé' },
+    { id: 'yas-lang3', language: 'Arabe', level: 'Courant' },
+  ],
+}
+
 /** Sarah Bernard — Master Marketing Digital SKEMA, ex-stagiaire L'Oréal & Carrefour */
 export const sarahData = {
   personal: {

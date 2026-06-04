@@ -8,7 +8,9 @@ import { useState, useRef, useEffect } from 'react'
 // Templates généralistes
 import ModerneTemplate       from '../templates/ModerneTemplate'
 import MinimalisteTemplate   from '../templates/MinimalisteTemplate'
-import DynamiqueTemplate     from '../templates/DynamiqueTemplate'
+
+// Template alternance
+import AlternanceTemplate    from '../templates/AlternanceTemplate'
 
 // Templates débutants (existants)
 import ParcoursupTemplate    from '../templates/ParcoursupTemplate'
@@ -21,7 +23,7 @@ import BTSTemplate           from '../templates/BTSTemplate'
 import STMGTemplate          from '../templates/STMGTemplate'
 
 // Données fictives pour les miniatures
-import { leaData, thomasData, sarahData, lucasData, camilleData, alexiaData } from '../data/sampleData'
+import { leaData, thomasData, sarahData, lucasData, camilleData, alexiaData, alternanceData } from '../data/sampleData'
 
 /* ── Catalogue des 9 templates ────────────────────────────────────────────── */
 const TEMPLATES = [
@@ -42,13 +44,17 @@ const TEMPLATES = [
     component: MinimalisteTemplate,
     sampleData: thomasData,
   },
+  // ── Alternance ────────────────────────────────────────
   {
-    id: 'dynamique',
-    name: 'Dynamique',
-    description: 'En-tête coloré, style carte',
-    category: 'generaliste',
-    component: DynamiqueTemplate,
-    sampleData: leaData,
+    id: 'alternance',
+    name: 'CV Alternance',
+    description: 'Sidebar vert, formation & projet pro en avant',
+    category: 'alternance',
+    badge: 'Alternance',
+    badgeColor: '#1A6B47',
+    badgeBg: '#EBF7F0',
+    component: AlternanceTemplate,
+    sampleData: alternanceData,
   },
   // ── Débutants ─────────────────────────────────────────
   {
@@ -122,7 +128,8 @@ const TEMPLATES = [
 /* ── Onglets de filtre ─────────────────────────────────────────────────────── */
 const FILTERS = [
   { id: 'tous',        label: 'Tous',         count: 9 },
-  { id: 'generaliste', label: 'Généralistes', count: 3 },
+  { id: 'generaliste', label: 'Généralistes', count: 2 },
+  { id: 'alternance',  label: 'Alternance',   count: 1 },
   { id: 'debutant',    label: 'Débutants',    count: 6 },
 ]
 
@@ -174,6 +181,12 @@ export default function TemplateSelector({ selected, onSelect }) {
       {filter === 'debutant' && (
         <p className="mt-3 text-xs text-center text-gray-400">
           Ces modèles sont optimisés pour les profils avec peu ou pas d'expérience.
+        </p>
+      )}
+      {/* Hint alternance */}
+      {filter === 'alternance' && (
+        <p className="mt-3 text-xs text-center text-gray-400">
+          Modèle conçu pour les étudiants en recherche d'alternance (apprentissage ou professionnalisation).
         </p>
       )}
     </div>

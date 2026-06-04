@@ -4,15 +4,62 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Générateur de CV</title>
+
+    <!-- SEO de base -->
+    <title>Premier CV — Créez votre CV en ligne gratuitement</title>
+    <meta name="description" content="Créez un CV professionnel en ligne gratuitement. 9 modèles élégants adaptés à tous les profils, aperçu en direct, téléchargement PDF instantané. Sans inscription." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://premiercv.fr/" />
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp…) -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content="https://premiercv.fr/" />
+    <meta property="og:title"       content="Premier CV — Créez votre CV en ligne gratuitement" />
+    <meta property="og:description" content="Créez un CV professionnel en ligne gratuitement. 9 modèles élégants, aperçu en direct, téléchargement PDF instantané. Sans inscription." />
+    <meta property="og:locale"      content="fr_FR" />
+    <meta property="og:site_name"   content="Premier CV" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card"        content="summary" />
+    <meta name="twitter:title"       content="Premier CV — Créez votre CV en ligne gratuitement" />
+    <meta name="twitter:description" content="9 modèles de CV professionnels. Aperçu en direct. PDF en un clic. Gratuit et sans inscription." />
+
+    <!-- Polices -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <!-- html2pdf.js for PDF export -->
+
+    <!-- html2pdf.js : génération PDF côté navigateur -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Schema.org : aide Google à comprendre le site -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Premier CV",
+      "url": "https://premiercv.fr",
+      "description": "Créez un CV professionnel en ligne gratuitement. 9 modèles élégants adaptés à tous les profils, aperçu en direct, téléchargement PDF instantané.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Tous navigateurs web modernes",
+      "inLanguage": "fr-FR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "featureList": [
+        "9 modèles de CV professionnels",
+        "Aperçu en direct",
+        "Téléchargement PDF",
+        "Sans inscription"
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

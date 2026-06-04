@@ -4,7 +4,7 @@
 ─────────────────────────────────────────────────────────────────────────── */
 import ModerneTemplate       from './ModerneTemplate'
 import MinimalisteTemplate   from './MinimalisteTemplate'
-import DynamiqueTemplate     from './DynamiqueTemplate'
+import AlternanceTemplate    from './AlternanceTemplate'
 import ParcoursupTemplate    from './ParcoursupTemplate'
 import JobEtudiantTemplate   from './JobEtudiantTemplate'
 import PremierEmploiTemplate from './PremierEmploiTemplate'
@@ -16,7 +16,8 @@ export const templateMap = {
   // ── Généralistes ──────────────────────────────────────
   moderne:       ModerneTemplate,
   minimaliste:   MinimalisteTemplate,
-  dynamique:     DynamiqueTemplate,
+  // ── Alternance ────────────────────────────────────────
+  alternance:    AlternanceTemplate,
   // ── Débutants ─────────────────────────────────────────
   parcoursup:    ParcoursupTemplate,
   etudiant:      JobEtudiantTemplate,
