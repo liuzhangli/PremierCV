@@ -5,7 +5,7 @@
 import { useRef, useState, useEffect } from 'react'
 import { templateMap } from '../templates/templateMap'
 
-export default function LivePreviewPanel({ cvData, template }) {
+export default function LivePreviewPanel({ cvData, template, accentColor, fontScale }) {
   const containerRef = useRef(null)
   const [scale, setScale] = useState(0.55)
 
@@ -50,7 +50,7 @@ export default function LivePreviewPanel({ cvData, template }) {
             boxShadow: '0 8px 32px rgba(58, 51, 43, 0.15)',
             borderRadius: '4px',
           }}>
-            <TemplateComponent cvData={cvData} />
+            <TemplateComponent cvData={cvData} accentColor={accentColor} fontScale={fontScale} />
           </div>
         </div>
       </div>

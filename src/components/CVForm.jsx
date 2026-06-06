@@ -12,11 +12,13 @@ import Skills           from './sections/Skills'
 import Projects         from './sections/Projects'
 import Certifications   from './sections/Certifications'
 import Languages        from './sections/Languages'
-import LivePreviewPanel from './LivePreviewPanel'
-import Footer           from './Footer'
-import CVProgressBar    from './CVProgressBar'
+import LivePreviewPanel  from './LivePreviewPanel'
+import Footer            from './Footer'
+import CVProgressBar     from './CVProgressBar'
+import CVStyleControls   from './CVStyleControls'
+import AntMascot         from './AntMascot'
 
-export default function CVForm({ cvData, updateSection, template, setTemplate, onPreview, onNavigate }) {
+export default function CVForm({ cvData, updateSection, template, setTemplate, onPreview, onNavigate, accentColor, setAccentColor, fontScale, setFontScale }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef       = useRef(null)
   const formAnchorRef = useRef(null)
@@ -50,8 +52,12 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
       <header className="flex-shrink-0 z-50 bg-parchment border-b border-warmtan shadow-soft">
         <div className="px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
 
-          {/* Logo */}
-          <div className="flex items-center gap-2.5">
+          {/* Logo — cliquable pour revenir à l'accueil */}
+          <button
+            onClick={() => onNavigate('landing')}
+            className="flex items-center gap-2.5 text-left hover:opacity-80 transition-opacity duration-150"
+            aria-label="Retour à l'accueil"
+          >
             <img
               src="/ant.svg"
               alt="Mascotte Premier CV"
@@ -62,7 +68,7 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
               <h1 className="text-[15px] font-extrabold text-walnut leading-none tracking-tight">Premier CV</h1>
               <p className="text-xs text-driftwood mt-0.5 hidden sm:block font-medium">Remplis, prévisualise, télécharge</p>
             </div>
-          </div>
+          </button>
 
           {/* Actions droite */}
           <div className="flex items-center gap-2">
@@ -96,9 +102,10 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
                     <p className="text-[10px] font-bold text-driftwood uppercase tracking-wider">Navigation</p>
                   </div>
                   <div className="py-1">
-                    <MenuLink icon="❓" label="FAQ" sub="Questions fréquentes"     onClick={() => navigate('faq')} />
-                    <MenuLink icon="⚖️" label="Mentions légales" sub="Éditeur & hébergeur" onClick={() => navigate('legal')} />
-                    <MenuLink icon="🔒" label="Confidentialité"  sub="Données & cookies"   onClick={() => navigate('privacy')} />
+                    <MenuLink icon="💡" label="Conseils CV"       sub="Guide pour débutants"    onClick={() => navigate('tips')} />
+                    <MenuLink icon="❓" label="FAQ"               sub="Questions fréquentes"    onClick={() => navigate('faq')} />
+                    <MenuLink icon="⚖️" label="Mentions légales"  sub="Éditeur & hébergeur"    onClick={() => navigate('legal')} />
+                    <MenuLink icon="🔒" label="Confidentialité"   sub="Données & cookies"      onClick={() => navigate('privacy')} />
                   </div>
                 </div>
               )}
@@ -109,6 +116,14 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
 
       {/* ══ PROGRESSION ════════════════════════════════════════════ */}
       <CVProgressBar cvData={cvData} />
+
+      {/* ══ PERSONNALISATION DU STYLE ══════════════════════════════ */}
+      <CVStyleControls
+        accentColor={accentColor}
+        fontScale={fontScale}
+        onColorChange={setAccentColor}
+        onFontScaleChange={setFontScale}
+      />
 
       {/* ══ CORPS : deux colonnes ══════════════════════════════════ */}
       <div className="flex-1 flex overflow-hidden">
@@ -151,9 +166,12 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
 
         {/* Colonne droite : aperçu live (desktop xl+) */}
         <div className="hidden xl:flex xl:flex-col border-l border-warmtan xl:w-[480px] 2xl:w-[540px] flex-shrink-0">
-          <LivePreviewPanel cvData={cvData} template={template} />
+          <LivePreviewPanel cvData={cvData} template={template} accentColor={accentColor} fontScale={fontScale} />
         </div>
       </div>
+
+      {/* Mascotte Fourmix — position fixe, ne perturbe pas le layout */}
+      <AntMascot cvData={cvData} />
     </div>
   )
 }

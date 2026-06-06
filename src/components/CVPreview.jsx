@@ -1,11 +1,41 @@
 /* ─── CVPreview ───────────────────────────────────────────────────────────────
    Vue plein écran : aperçu du CV + export PDF.
-   Design beige/orange. Célébration animée après téléchargement.
+   Design beige/orange. Célébration avec confettis plein écran après téléchargement.
 ─────────────────────────────────────────────────────────────────────────── */
 import { useState, useEffect } from 'react'
 import { templateMap } from '../templates/templateMap'
 
-export default function CVPreview({ cvData, template, onBack }) {
+/* ── Palette et générateur de confettis ─────────────────────────────────── */
+const CONFETTI_COLORS = [
+  '#F47B36', '#D9621C', '#FCE7D5',   // orange rust (couleur principale)
+  '#E8B44A', '#F5C842',               // caramel / or
+  '#3A332B', '#8B5E3C',               // marrons chauds
+  '#E6DBC9', '#FAF5EC',               // beiges clairs
+  '#5C4A38',                          // espresso
+]
+
+function rnd(min, max) { return min + Math.random() * (max - min) }
+function pick(arr)      { return arr[Math.floor(Math.random() * arr.length)] }
+
+function generateConfetti(count = 90) {
+  return Array.from({ length: count }, (_, i) => {
+    const isRect = Math.random() > 0.45
+    return {
+      id:     i,
+      left:   rnd(0, 100),           // % largeur écran
+      delay:  rnd(0, 1.4),           // secondes avant de tomber
+      dur:    rnd(2.2, 4.0),         // durée de la chute
+      width:  isRect ? rnd(4, 8)   : rnd(7, 13),
+      height: isRect ? rnd(12, 20) : rnd(7, 13),
+      color:  pick(CONFETTI_COLORS),
+      radius: isRect ? '2px' : '50%',
+      drift:  rnd(-90, 90),          // px de dérive latérale
+      spin:   rnd(360, 1080),        // degrés de rotation totale
+    }
+  })
+}
+
+export default function CVPreview({ cvData, template, onBack, accentColor, fontScale }) {
   const [isExporting,    setIsExporting]    = useState(false)
   const [showCelebration, setShowCelebration] = useState(false)
 
@@ -91,10 +121,12 @@ export default function CVPreview({ cvData, template, onBack }) {
       </div>
 
       {/* ── Aperçu du CV ────────────────────────────────────────── */}
-      <div className="flex-1 flex justify-center items-start py-8 px-4">
+      {/* flex-1 flex-col justify-center : centre verticalement le CV quand il est court,
+          laisse défiler naturellement quand il dépasse la hauteur du viewport */}
+      <div className="flex-1 flex flex-col justify-center items-center py-8 px-4">
         <div style={{ boxShadow: '0 8px 40px rgba(58, 51, 43, 0.18)', borderRadius: '4px' }}>
           <div id="cv-to-print" style={{ width: '794px', background: '#fff' }}>
-            <TemplateComponent cvData={cvData} />
+            <TemplateComponent cvData={cvData} accentColor={accentColor} fontScale={fontScale} />
           </div>
         </div>
       </div>
@@ -111,83 +143,91 @@ export default function CVPreview({ cvData, template, onBack }) {
 }
 
 /* ── Overlay de célébration ──────────────────────────────────────────────────
-   Apparaît après le téléchargement. Checkmark rebondissant + confettis.
-   Se referme automatiquement ou au clic.
+   Confettis plein écran + carte checkmark au centre.
+   Se referme automatiquement (4.5 s) ou au clic sur le fond / "Fermer".
 ─────────────────────────────────────────────────────────────────────────── */
 function DownloadCelebration({ firstName, onDone }) {
+  /* Généré une seule fois à l'ouverture */
+  const [pieces] = useState(() => generateConfetti(90))
+
   useEffect(() => {
-    const t = setTimeout(onDone, 3000)
+    const t = setTimeout(onDone, 4500)
     return () => clearTimeout(t)
   }, [onDone])
 
-  const confettiPieces = [
-    { color: '#F47B36', cx: '-55px', cy: '-90px',  delay: '0ms',   size: '10px', r: '2px'   },
-    { color: '#E8B44A', cx:  '45px', cy: '-80px',  delay: '60ms',  size: '8px',  r: '50%'   },
-    { color: '#5C4A38', cx: '-30px', cy: '-100px', delay: '30ms',  size: '11px', r: '3px'   },
-    { color: '#F47B36', cx:  '60px', cy: '-95px',  delay: '90ms',  size: '9px',  r: '50%'   },
-    { color: '#E8B44A', cx: '-20px', cy: '-75px',  delay: '15ms',  size: '13px', r: '2px'   },
-    { color: '#FCE7D5', cx:  '35px', cy: '-105px', delay: '45ms',  size: '8px',  r: '50%'   },
-    { color: '#F47B36', cx:  '-5px', cy: '-85px',  delay: '75ms',  size: '10px', r: '3px'   },
-    { color: '#5C4A38', cx:  '70px', cy: '-70px',  delay: '20ms',  size: '7px',  r: '50%'   },
-  ]
-
   return (
-    /* Fond semi-transparent */
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: 'rgba(58, 51, 43, 0.25)', backdropFilter: 'blur(4px)' }}
-      onClick={onDone}
-    >
-      {/* Carte centrale — on arrête la propagation pour ne pas fermer au clic dans la carte */}
+    <>
+      {/* ── Pluie de confettis plein écran (derrière la carte) ── */}
       <div
-        className="relative bg-parchment border border-warmtan rounded-3xl shadow-card px-10 py-8 flex flex-col items-center gap-4 max-w-xs w-full animate-slide-up overflow-hidden"
-        onClick={e => e.stopPropagation()}
+        className="fixed inset-0 pointer-events-none"
+        style={{ zIndex: 48, overflow: 'hidden' }}
+        aria-hidden="true"
       >
-        {/* Confettis — absolus, partent du centre */}
-        {confettiPieces.map((p, i) => (
+        {pieces.map(p => (
           <div
-            key={i}
+            key={p.id}
             style={{
               position: 'absolute',
-              top: '50%',
-              left: '50%',
-              width: p.size,
-              height: p.size,
-              background: p.color,
-              borderRadius: p.r,
-              animation: `confettiPiece 0.9s ease-out ${p.delay} forwards`,
-              '--cx': p.cx,
-              '--cy': p.cy,
-              pointerEvents: 'none',
+              left:         `${p.left}%`,
+              top:          '-24px',
+              width:        `${p.width}px`,
+              height:       `${p.height}px`,
+              background:   p.color,
+              borderRadius: p.radius,
+              animation:    `confettiFall ${p.dur}s ease-in ${p.delay}s both`,
+              '--confetti-drift': `${p.drift}px`,
+              '--confetti-spin':  `${p.spin}deg`,
             }}
           />
         ))}
-
-        {/* Checkmark animé */}
-        <div className="w-20 h-20 bg-rust rounded-full flex items-center justify-center shadow-btn-rust animate-bounce-check flex-shrink-0">
-          <svg className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-
-        {/* Message */}
-        <div className="text-center z-10">
-          <p className="font-extrabold text-walnut text-xl tracking-tight">CV téléchargé !</p>
-          <p className="text-driftwood text-sm font-semibold mt-1.5">
-            {firstName
-              ? `Bonne chance, ${firstName} 🎉`
-              : 'Bonne chance pour tes candidatures ! 🎉'}
-          </p>
-        </div>
-
-        {/* Fermer */}
-        <button
-          onClick={onDone}
-          className="text-xs font-bold text-driftwood hover:text-rust transition-colors duration-150 z-10"
-        >
-          Fermer
-        </button>
       </div>
-    </div>
+
+      {/* ── Fond semi-transparent cliquable ── */}
+      <div
+        className="fixed inset-0 flex items-center justify-center p-4"
+        style={{ zIndex: 50, background: 'rgba(58, 51, 43, 0.22)', backdropFilter: 'blur(3px)' }}
+        onClick={onDone}
+      >
+        {/* ── Carte centrale ── */}
+        <div
+          className="relative bg-parchment border border-warmtan rounded-3xl shadow-card px-10 py-9 flex flex-col items-center gap-4 max-w-xs w-full"
+          style={{ animation: 'celebrationPop 0.45s cubic-bezier(0.34,1.56,0.64,1)' }}
+          onClick={e => e.stopPropagation()}
+        >
+          {/* Cercle checkmark */}
+          <div
+            className="w-20 h-20 rounded-full flex items-center justify-center flex-shrink-0"
+            style={{
+              background: '#F47B36',
+              boxShadow: '0 6px 0 #D9621C, 0 10px 28px rgba(244,123,54,0.38)',
+            }}
+          >
+            <svg className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+
+          {/* Message */}
+          <div className="text-center">
+            <p className="font-extrabold text-walnut text-xl tracking-tight leading-tight">
+              CV téléchargé ! 🎉
+            </p>
+            <p className="text-driftwood text-sm font-semibold mt-2 leading-snug">
+              {firstName
+                ? `Bonne chance, ${firstName} !`
+                : 'Bonne chance pour tes candidatures !'}
+            </p>
+          </div>
+
+          {/* Fermer */}
+          <button
+            onClick={onDone}
+            className="text-xs font-bold text-driftwood hover:text-rust transition-colors duration-150"
+          >
+            Fermer
+          </button>
+        </div>
+      </div>
+    </>
   )
 }

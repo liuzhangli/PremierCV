@@ -298,3 +298,55 @@ body {
   50%       { box-shadow: 0 0 0 5px rgba(244, 123, 54, 0); }
 }
 .bar-complete { animation: completePulse 2s ease-in-out infinite; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CONFETTIS PLEIN ÉCRAN — pluie après téléchargement PDF
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* Chute + dérive latérale + rotation — utilise des CSS custom props */
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  75% { opacity: 1; }
+  100% {
+    transform:
+      translateY(108vh)
+      translateX(var(--confetti-drift, 0px))
+      rotate(var(--confetti-spin, 720deg));
+    opacity: 0;
+  }
+}
+
+/* Pop d'entrée de la carte de célébration */
+@keyframes celebrationPop {
+  0%   { transform: scale(0.6) translateY(20px); opacity: 0; }
+  60%  { transform: scale(1.04) translateY(-3px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MASCOTTE FOURMIX — animations de progression
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* Rebond joyeux au changement d'état */
+@keyframes mascotBounce {
+  0%   { transform: translateY(0)     rotate(0deg); }
+  18%  { transform: translateY(-11px) rotate(-4deg); }
+  36%  { transform: translateY(-6px)  rotate(4deg); }
+  54%  { transform: translateY(-9px)  rotate(-2deg); }
+  72%  { transform: translateY(-3px)  rotate(1deg); }
+  100% { transform: translateY(0)     rotate(0deg); }
+}
+
+/* Apparition de la bulle mobile */
+@keyframes mascotFadeIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -5,6 +5,8 @@ export default function Footer({ onNavigate }) {
     <footer className="mt-6 pt-6 border-t border-warmtan">
       <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
         {[
+          ['landing', 'Accueil'],
+          ['tips',    'Conseils CV'],
           ['faq',     'FAQ'],
           ['legal',   'Mentions légales'],
           ['privacy', 'Confidentialité'],

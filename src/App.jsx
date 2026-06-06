@@ -5,6 +5,8 @@ import CVPreview       from './components/CVPreview'
 import FAQPage         from './components/FAQPage'
 import LegalPage       from './components/LegalPage'
 import PrivacyPage     from './components/PrivacyPage'
+import TipsPage        from './components/TipsPage'
+import LandingPage     from './components/LandingPage'
 import { createId }    from './utils/helpers'
 
 const defaultData = {
@@ -64,11 +66,13 @@ const defaultData = {
   ],
 }
 
-// Vues possibles : 'form' | 'preview' | 'faq' | 'legal' | 'privacy'
+// Vues possibles : 'landing' | 'form' | 'preview' | 'tips' | 'faq' | 'legal' | 'privacy'
 export default function App() {
-  const [cvData,   setCvData]   = useState(defaultData)
-  const [template, setTemplate] = useState('moderne')
-  const [view,     setView]     = useState('form')
+  const [cvData,      setCvData]      = useState(defaultData)
+  const [template,    setTemplate]    = useState('moderne')
+  const [view,        setView]        = useState('landing')
+  const [accentColor, setAccentColor] = useState('')   // '' = chaque template garde sa couleur par défaut
+  const [fontScale,   setFontScale]   = useState(1.0)  // 0.88 | 1.0 | 1.12
 
   const updateSection = (section, value) =>
     setCvData(prev => ({ ...prev, [section]: value }))
@@ -84,6 +88,10 @@ export default function App() {
           setTemplate={setTemplate}
           onPreview={() => setView('preview')}
           onNavigate={setView}
+          accentColor={accentColor}
+          setAccentColor={setAccentColor}
+          fontScale={fontScale}
+          setFontScale={setFontScale}
         />
       )}
 
@@ -92,9 +100,13 @@ export default function App() {
           cvData={cvData}
           template={template}
           onBack={() => setView('form')}
+          accentColor={accentColor}
+          fontScale={fontScale}
         />
       )}
 
+      {view === 'landing' && <LandingPage  onNavigate={setView} />}
+      {view === 'tips'    && <TipsPage    onBack={() => setView('form')} />}
       {view === 'faq'     && <FAQPage     onBack={() => setView('form')} />}
       {view === 'legal'   && <LegalPage   onBack={() => setView('form')} />}
       {view === 'privacy' && <PrivacyPage onBack={() => setView('form')} />}
