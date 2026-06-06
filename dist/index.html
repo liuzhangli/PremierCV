@@ -2,19 +2,71 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Générateur de CV</title>
+
+    <!-- SEO de base -->
+    <title>Premier CV – Modèles de CV pour débutants</title>
+    <meta name="description" content="Générateur de CV simple et rapide pour lycéens, étudiants et jeunes diplômés. 9 modèles adaptés, aperçu en direct, PDF en un clic. Gratuit et sans inscription." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://premiercv.fr/" />
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp…) -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content="https://premiercv.fr/" />
+    <meta property="og:title"       content="Premier CV – Modèles de CV pour débutants" />
+    <meta property="og:description" content="Générateur de CV simple et rapide pour lycéens, étudiants et jeunes diplômés. 9 modèles adaptés, aperçu en direct, PDF en un clic. Gratuit et sans inscription." />
+    <meta property="og:locale"      content="fr_FR" />
+    <meta property="og:site_name"   content="Premier CV" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card"        content="summary" />
+    <meta name="twitter:title"       content="Premier CV – Modèles de CV pour débutants" />
+    <meta name="twitter:description" content="Générateur de CV simple pour lycéens, étudiants et jeunes diplômés. 9 modèles, aperçu live, PDF en un clic. Gratuit." />
+
+    <!-- Polices — Nunito (principale) + Inter (fallback templates) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <!-- html2pdf.js for PDF export -->
+
+    <!-- html2pdf.js : génération PDF côté navigateur -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script type="module" crossorigin src="/assets/index-sAGkbAYQ.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BlRcg4aW.css">
+
+    <!-- Schema.org : aide Google à comprendre le site -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Premier CV",
+      "url": "https://premiercv.fr",
+      "description": "Générateur de CV simple et rapide pour lycéens, étudiants et jeunes diplômés. 9 modèles adaptés, aperçu en direct, téléchargement PDF instantané. Gratuit et sans inscription.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Tous navigateurs web modernes",
+      "inLanguage": "fr-FR",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Lycéens, étudiants et jeunes diplômés"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "featureList": [
+        "9 modèles de CV adaptés aux débutants",
+        "Aperçu en direct",
+        "Téléchargement PDF",
+        "Sans inscription",
+        "Sans cookie"
+      ]
+    }
+    </script>
+    <script type="module" crossorigin src="/assets/index-CkbOtr2G.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-0ovEvBNp.css">
   </head>
   <body>
     <div id="root"></div>

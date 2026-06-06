@@ -2,106 +2,299 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  box-sizing: border-box;
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGN SYSTEM — premiercv.fr
+   Palette chaleureuse beige/orange, typographie Nunito, formes arrondies.
+   Inspiré de l'énergie Duolingo, sans le vert.
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Variables CSS (référence rapide dans les custom classes) ────────────── */
+:root {
+  --cream:       #FAF5EC;
+  --warmbeige:   #F1E7D6;
+  --parchment:   #FFFDF8;
+  --warmtan:     #E6DBC9;
+  --walnut:      #3A332B;
+  --driftwood:   #8B8070;
+  --rust:        #F47B36;
+  --rust-dark:   #D9621C;
+  --rust-light:  #FCE7D5;
+  --caramel:     #E8B44A;
+  --espresso:    #5C4A38;
+  --terraclay:   #D9534F;
 }
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Nunito', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: var(--cream);
+  color: var(--walnut);
 }
 
-/* ── Entry animation for dynamically added form sections ───────────────── */
-.animate-enter {
-  animation: slideDown 0.25s ease-out;
-}
+/* ═══════════════════════════════════════════════════════════════════════════
+   BOUTONS SIGNATURE — style Duolingo pressable
+   Ombre solide en bas (4 px). Au clic : descend + ombre réduite.
+   Transition ultra-rapide (80 ms) pour un feedback immédiat.
+═══════════════════════════════════════════════════════════════════════════ */
 
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ── Skill tag / badge pop-in ──────────────────────────────────────────── */
-.tag-enter {
-  animation: tagPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-@keyframes tagPop {
-  from { opacity: 0; transform: scale(0.6); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-/* ── CTA button: sweep-of-light shimmer on hover ──────────────────────── */
-/* Choix design : l'effet de brillance renforce la perception de qualité   */
-/* sans surcharger — il n'apparaît qu'au survol.                           */
-.btn-shine {
+/* Bouton principal — orange plein */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: var(--rust);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--rust-dark);
+  cursor: pointer;
+  transition: transform 80ms ease, box-shadow 80ms ease, background 150ms ease;
+  white-space: nowrap;
+  user-select: none;
   position: relative;
   overflow: hidden;
 }
-.btn-shine::after {
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--rust-dark);
+  background: #f5843f;
+}
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--rust-dark);
+}
+.btn-primary:disabled,
+.btn-primary[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 4px 0 var(--rust-dark);
+}
+.btn-primary:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 3px;
+}
+
+/* Sweep de lumière au hover (subtil) */
+.btn-primary::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: -100%;
+  top: 0; left: -100%;
   width: 55%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.3),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
   transform: skewX(-18deg);
   transition: left 0.45s ease;
   pointer-events: none;
 }
-.btn-shine:hover::after {
-  left: 160%;
+.btn-primary:hover::after { left: 160%; }
+
+/* Bouton secondaire — blanc cassé + bordure beige */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: var(--parchment);
+  color: var(--espresso);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  border: 2px solid var(--warmtan);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--warmtan);
+  cursor: pointer;
+  transition: transform 80ms ease, box-shadow 80ms ease, border-color 150ms ease;
+  white-space: nowrap;
+  user-select: none;
+}
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--warmtan);
+  border-color: #d4c5ae;
+}
+.btn-secondary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--warmtan);
+}
+.btn-secondary:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 3px;
 }
 
-/* ── Template card: lift + shadow on hover ────────────────────────────── */
-/* translateY + scale : effet "cartes qui s'élèvent" typique des jeux.     */
+/* Variante icône-only pour le bouton hamburger */
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--warmbeige);
+  border: 2px solid var(--warmtan);
+  border-radius: 12px;
+  color: var(--espresso);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--warmtan);
+  transition: transform 80ms ease, box-shadow 80ms ease, background 150ms ease;
+}
+.btn-icon:hover {
+  background: #e8dcc8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--warmtan);
+}
+.btn-icon:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--warmtan);
+}
+.btn-icon.active {
+  background: var(--rust-light);
+  border-color: var(--rust);
+  color: var(--rust);
+  box-shadow: 0 3px 0 #f0c4a6;
+}
+.btn-icon:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 3px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   OVERRIDES CHAMPS DE SAISIE — zone formulaire
+   Appliqué via le parent .cv-form-area, sans toucher chaque composant.
+═══════════════════════════════════════════════════════════════════════════ */
+.cv-form-area input[type="text"],
+.cv-form-area input[type="email"],
+.cv-form-area input[type="tel"],
+.cv-form-area input[type="url"],
+.cv-form-area input[type="date"],
+.cv-form-area textarea {
+  background-color: var(--parchment) !important;
+  border-color: var(--warmtan) !important;
+  color: var(--walnut) !important;
+  border-radius: 12px !important;
+  font-family: 'Nunito', sans-serif !important;
+}
+.cv-form-area input::placeholder,
+.cv-form-area textarea::placeholder {
+  color: var(--driftwood) !important;
+}
+.cv-form-area input:focus,
+.cv-form-area textarea:focus {
+  --tw-ring-color: rgba(244, 123, 54, 0.25) !important;
+  border-color: var(--rust) !important;
+  background-color: var(--parchment) !important;
+}
+
+/* Overrides des boutons bleus dans les sections (Skills, etc.) */
+.cv-form-area .bg-blue-700 { background-color: var(--espresso) !important; }
+.cv-form-area .hover\:bg-blue-800:hover { background-color: var(--walnut) !important; }
+.cv-form-area .disabled\:bg-gray-300:disabled { background-color: var(--warmtan) !important; }
+
+/* Tags compétences (Skills.jsx) → rust-light */
+.cv-form-area .bg-blue-100 { background-color: var(--rust-light) !important; }
+.cv-form-area .text-blue-800 { color: var(--espresso) !important; }
+.cv-form-area .hover\:text-blue-700:hover { color: var(--rust) !important; }
+.cv-form-area .hover\:bg-blue-200:hover { background-color: #f8d8c0 !important; }
+.cv-form-area .text-blue-400 { color: #c8906a !important; }
+/* Focus rings bleus → orange */
+.cv-form-area .focus\:ring-blue-500:focus { --tw-ring-color: rgba(244, 123, 54, 0.25) !important; }
+
+/* Labels personnalisés */
+.cv-form-area label { color: var(--walnut) !important; }
+.cv-form-area .text-gray-700 { color: var(--walnut) !important; }
+.cv-form-area .text-gray-400 { color: var(--driftwood) !important; }
+.cv-form-area .text-blue-600 { color: var(--rust) !important; }
+
+/* Checkboxes + select */
+.cv-form-area select {
+  background-color: var(--parchment) !important;
+  border-color: var(--warmtan) !important;
+  color: var(--walnut) !important;
+  border-radius: 12px !important;
+}
+.cv-form-area input[type="checkbox"] {
+  accent-color: var(--rust);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TEMPLATE CARDS — lift au survol, lueur à la sélection
+═══════════════════════════════════════════════════════════════════════════ */
 .template-card {
   transition:
-    transform 0.2s cubic-bezier(0.34, 1.2, 0.64, 1),
-    box-shadow 0.2s ease,
+    transform 0.18s cubic-bezier(0.34, 1.2, 0.64, 1),
+    box-shadow 0.18s ease,
     border-color 0.15s ease;
 }
 .template-card:not(.template-selected):hover {
   transform: translateY(-3px) scale(1.015);
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 10px 28px rgba(58, 51, 43, 0.12);
 }
-
-/* Selected card : lueur bleue */
 .template-selected {
   box-shadow:
-    0 0 0 3px rgba(37, 99, 235, 0.18),
-    0 8px 24px rgba(37, 99, 235, 0.14);
+    0 0 0 3px rgba(244, 123, 54, 0.2),
+    0 8px 24px rgba(244, 123, 54, 0.12);
 }
 
-/* ── Scrollbar élégante (colonne formulaire) ──────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCROLLBAR — fine et chaleureuse
+═══════════════════════════════════════════════════════════════════════════ */
 .custom-scroll::-webkit-scrollbar       { width: 4px; }
 .custom-scroll::-webkit-scrollbar-track { background: transparent; }
 .custom-scroll::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: var(--warmtan);
   border-radius: 8px;
 }
-.custom-scroll::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+.custom-scroll::-webkit-scrollbar-thumb:hover { background: #c8b8a0; }
 
-/* ── Section card hover ───────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION CARD — halo orange au focus dans la carte
+═══════════════════════════════════════════════════════════════════════════ */
 .section-card {
   transition: box-shadow 0.2s ease;
 }
 .section-card:focus-within {
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08), 0 4px 16px rgba(15, 23, 42, 0.06);
+  box-shadow:
+    0 0 0 3px rgba(244, 123, 54, 0.1),
+    0 4px 16px rgba(58, 51, 43, 0.07);
 }
 
-/* ── Progress bar track pulse quand CV complet ────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTIONS DYNAMIQUES (ajout d'entrée)
+═══════════════════════════════════════════════════════════════════════════ */
+.animate-enter {
+  animation: slideDown 0.25s ease-out;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CÉLÉBRATION PDF — confetti + checkmark rebondissant
+═══════════════════════════════════════════════════════════════════════════ */
+@keyframes confettiPiece {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(
+      calc(-50% + var(--cx, 0px)),
+      calc(-50% + var(--cy, -80px))
+    ) rotate(540deg) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* Barre de progression — pulse quand CV complet */
 @keyframes completePulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
-  50%       { box-shadow: 0 0 0 4px rgba(34, 197, 94, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 123, 54, 0.4); }
+  50%       { box-shadow: 0 0 0 5px rgba(244, 123, 54, 0); }
 }
-.bar-complete {
-  animation: completePulse 2s ease-in-out infinite;
-}
+.bar-complete { animation: completePulse 2s ease-in-out infinite; }

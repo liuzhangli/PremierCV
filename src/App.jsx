@@ -74,7 +74,7 @@ export default function App() {
     setCvData(prev => ({ ...prev, [section]: value }))
 
   return (
-    <div className="min-h-screen bg-gray-50 font-inter">
+    <div className="min-h-screen bg-cream font-nunito">
 
       {view === 'form' && (
         <CVForm
