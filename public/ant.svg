@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+
+  <!-- ── ABDOMEN (segment arrière, le plus grand) ─── -->
+  <ellipse cx="66" cy="138" rx="35" ry="31" fill="#F47B36"/>
+  <!-- Reflet brillant sur l'abdomen -->
+  <ellipse cx="53" cy="120" rx="13" ry="9" fill="white" opacity="0.28"/>
+
+  <!-- ── THORAX (petit connecteur central) ─────────── -->
+  <circle cx="106" cy="107" r="17" fill="#F47B36"/>
+
+  <!-- Connecteur thorax → tête (rembourrage pour éviter le blanc entre segments) -->
+  <line x1="116" y1="96" x2="132" y2="86" stroke="#F47B36" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- ── TÊTE (segment avant, grand cercle) ─────────── -->
+  <circle cx="144" cy="77" r="35" fill="#F47B36"/>
+
+  <!-- ── ŒIL ─────────────────────────────────────── -->
+  <circle cx="159" cy="65" r="13" fill="white"/>
+  <circle cx="163" cy="65" r="7.5" fill="#1a1818"/>
+  <!-- Reflet dans l'œil -->
+  <circle cx="157" cy="60" r="2.8" fill="white"/>
+
+  <!-- ── SOURIRE ──────────────────────────────────── -->
+  <path d="M144 90 Q151 96 159 90"
+        stroke="#1a1818" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- ── ANTENNES ─────────────────────────────────── -->
+  <!-- Antenne gauche -->
+  <path d="M120 53 C114 38 105 24 96 14"
+        stroke="#F47B36" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <circle cx="95" cy="12" r="6.5" fill="#F47B36"/>
+  <!-- Antenne droite -->
+  <path d="M146 48 C150 33 158 21 168 13"
+        stroke="#F47B36" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <circle cx="169" cy="12" r="6.5" fill="#F47B36"/>
+
+  <!-- ── PATTES AVANT (depuis le thorax, vers l'avant) ── -->
+  <path d="M120 118 Q132 140 146 160"
+        stroke="#F47B36" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+  <path d="M113 125 Q124 148 130 172"
+        stroke="#F47B36" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+
+  <!-- ── PATTES ARRIÈRE (depuis l'abdomen, vers l'arrière) ── -->
+  <path d="M44 150 Q30 163 16 168"
+        stroke="#F47B36" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+  <path d="M40 160 Q26 174 12 184"
+        stroke="#F47B36" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+
+</svg>

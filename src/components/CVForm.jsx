@@ -51,12 +51,13 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
         <div className="px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
 
           {/* Logo */}
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-espresso rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm">
-              <svg className="w-5 h-5 text-parchment" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-            </div>
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/ant.svg"
+              alt="Mascotte Premier CV"
+              className="w-11 h-11 flex-shrink-0"
+              draggable="false"
+            />
             <div>
               <h1 className="text-[15px] font-extrabold text-walnut leading-none tracking-tight">Premier CV</h1>
               <p className="text-xs text-driftwood mt-0.5 hidden sm:block font-medium">Remplis, prévisualise, télécharge</p>
