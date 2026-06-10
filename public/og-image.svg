@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+
+  <!-- Fond crème — palette du site -->
+  <rect width="1200" height="630" fill="#FAF5EC"/>
+
+  <!-- Bande décorative haut -->
+  <rect width="1200" height="8" fill="#F47B36"/>
+
+  <!-- Cercle déco fond gauche -->
+  <circle cx="120" cy="315" r="380" fill="#F1E7D6" opacity="0.55"/>
+
+  <!-- ── FOURMI (mascotte, côté gauche) ─────────────────────── -->
+  <!-- Abdomen -->
+  <ellipse cx="310" cy="390" rx="88" ry="78" fill="#F47B36"/>
+  <ellipse cx="278" cy="352" rx="40" ry="27" fill="white" opacity="0.22"/>
+  <!-- Connecteur abdomen-thorax -->
+  <path d="M336 318 Q330 338 332 358" stroke="#F47B36" stroke-width="30" fill="none" stroke-linecap="round"/>
+  <!-- Thorax -->
+  <ellipse cx="370" cy="290" rx="72" ry="66" fill="#F47B36"/>
+  <ellipse cx="345" cy="262" rx="36" ry="22" fill="white" opacity="0.14"/>
+  <!-- Connecteur thorax-tête -->
+  <line x1="400" y1="230" x2="424" y2="210" stroke="#F47B36" stroke-width="30" stroke-linecap="round"/>
+  <!-- Tête -->
+  <circle cx="460" cy="185" r="88" fill="#F47B36"/>
+  <ellipse cx="428" cy="155" rx="34" ry="22" fill="white" opacity="0.22"/>
+  <!-- Œil -->
+  <circle cx="500" cy="168" r="34" fill="white"/>
+  <circle cx="509" cy="168" r="20" fill="#1a1818"/>
+  <circle cx="496" cy="158" r="7" fill="white"/>
+  <!-- Sourire -->
+  <path d="M450 208 Q465 222 480 208" stroke="#1a1818" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- Antenne gauche -->
+  <path d="M424 106 C410 76 394 52 374 34" stroke="#F47B36" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <circle cx="371" cy="28" r="18" fill="#F47B36"/>
+  <!-- Antenne droite -->
+  <path d="M472 98 C484 68 502 46 522 32" stroke="#F47B36" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <circle cx="526" cy="28" r="18" fill="#F47B36"/>
+  <!-- Pattes avant -->
+  <path d="M310 270 Q260 288 216 282" stroke="#F47B36" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M308 305 Q255 325 208 325" stroke="#F47B36" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M310 340 Q260 366 218 374" stroke="#F47B36" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <!-- Pattes arrière -->
+  <path d="M425 270 Q480 284 530 272" stroke="#F47B36" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M430 305 Q486 320 540 316" stroke="#F47B36" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M425 338 Q476 358 522 368" stroke="#F47B36" stroke-width="16" fill="none" stroke-linecap="round"/>
+
+  <!-- ── TEXTE côté droit ─────────────────────────────────── -->
+  <!-- Badge "100% gratuit" -->
+  <rect x="640" y="140" width="200" height="38" rx="19" fill="#F47B36" opacity="0.12"/>
+  <text x="740" y="164" font-family="'Nunito', 'Arial Rounded MT Bold', sans-serif" font-size="17" font-weight="800" fill="#F47B36" text-anchor="middle" letter-spacing="0.5">100 % GRATUIT</text>
+
+  <!-- Nom du site -->
+  <text x="640" y="265" font-family="'Nunito', 'Arial Rounded MT Bold', sans-serif" font-size="96" font-weight="900" fill="#3A332B" letter-spacing="-2">PremierCV</text>
+
+  <!-- Ligne décorative sous le titre -->
+  <rect x="640" y="280" width="480" height="5" rx="3" fill="#F47B36" opacity="0.35"/>
+
+  <!-- Tagline principale -->
+  <text x="640" y="340" font-family="'Nunito', Arial, sans-serif" font-size="34" font-weight="700" fill="#5C4A38">Ton premier CV, en quelques minutes.</text>
+
+  <!-- Sous-tagline -->
+  <text x="640" y="390" font-family="'Nunito', Arial, sans-serif" font-size="24" font-weight="600" fill="#8B8070">9 modèles gratuits · Sans inscription · PDF immédiat</text>
+
+  <!-- Chips audience -->
+  <rect x="640" y="430" width="128" height="40" rx="20" fill="#F47B36" opacity="0.13" stroke="#F47B36" stroke-width="1.5" stroke-opacity="0.35"/>
+  <text x="704" y="455" font-family="'Nunito', Arial, sans-serif" font-size="16" font-weight="800" fill="#D9621C" text-anchor="middle">Lycéen(ne)</text>
+
+  <rect x="782" y="430" width="100" height="40" rx="20" fill="#1A6B47" opacity="0.10" stroke="#1A6B47" stroke-width="1.5" stroke-opacity="0.30"/>
+  <text x="832" y="455" font-family="'Nunito', Arial, sans-serif" font-size="16" font-weight="800" fill="#1A6B47" text-anchor="middle">Alternance</text>
+
+  <rect x="896" y="430" width="80" height="40" rx="20" fill="#185FA5" opacity="0.10" stroke="#185FA5" stroke-width="1.5" stroke-opacity="0.30"/>
+  <text x="936" y="455" font-family="'Nunito', Arial, sans-serif" font-size="16" font-weight="800" fill="#185FA5" text-anchor="middle">BTS</text>
+
+  <rect x="990" y="430" width="148" height="40" rx="20" fill="#534AB7" opacity="0.10" stroke="#534AB7" stroke-width="1.5" stroke-opacity="0.30"/>
+  <text x="1064" y="455" font-family="'Nunito', Arial, sans-serif" font-size="16" font-weight="800" fill="#534AB7" text-anchor="middle">1er emploi</text>
+
+  <!-- URL -->
+  <text x="640" y="550" font-family="'Nunito', Arial, sans-serif" font-size="22" font-weight="700" fill="#8B8070" opacity="0.8">premiercv.fr</text>
+
+  <!-- Bande déco bas -->
+  <rect y="622" width="1200" height="8" fill="#F47B36"/>
+</svg>

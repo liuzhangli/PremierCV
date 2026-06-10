@@ -2,27 +2,50 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- ── Favicon — cascade du plus moderne au plus ancien ── -->
+    <!-- SVG : Chrome 80+, Firefox 41+, Safari 12+ (préféré) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- PNG 32 px : fallback navigateurs modernes sans SVG -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <!-- PNG 16 px : très petite taille (onglet réduit) -->
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <!-- Apple Touch Icon : "Ajouter à l'écran d'accueil" iOS/iPadOS -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <!-- Manifest PWA : Android, Chrome "Ajouter à l'écran d'accueil" -->
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- Couleur de la barre d'adresse sur Android Chrome -->
+    <meta name="theme-color" content="#F47B36" />
+
     <!-- SEO de base -->
-    <title>Premier CV – Modèles de CV pour débutants</title>
-    <meta name="description" content="Crée ton CV en quelques minutes avec des modèles simples, modernes et adaptés aux débutants." />
-    <meta name="robots" content="index, follow" />
+    <title>PremierCV – Modèles de CV gratuits pour débutants</title>
+    <meta name="description" content="Crée ton premier CV en quelques minutes. 9 modèles gratuits adaptés aux lycéens, BTS, alternance et premier emploi. Sans inscription, téléchargement PDF immédiat." />
+    <meta name="keywords" content="créer CV débutant, modèle CV lycéen, CV étudiant gratuit, CV BTS, CV alternance, premier CV, CV simple gratuit, faire son CV, CV Parcoursup, CV STMG" />
+    <!-- max-snippet:160 contrôle la longueur du snippet et favorise la meta description -->
+    <meta name="robots" content="index, follow, max-snippet:160, max-image-preview:large" />
     <link rel="canonical" href="https://premiercv.fr/" />
 
-    <!-- Open Graph (Facebook, LinkedIn, WhatsApp…) -->
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp, Google…) -->
     <meta property="og:type"        content="website" />
     <meta property="og:url"         content="https://premiercv.fr/" />
-    <meta property="og:title"       content="Premier CV – Modèles de CV pour débutants" />
-    <meta property="og:description" content="Crée ton CV en quelques minutes avec des modèles simples, modernes et adaptés aux débutants." />
+    <meta property="og:title"       content="PremierCV – Modèles de CV gratuits pour débutants" />
+    <meta property="og:description" content="Crée ton premier CV en quelques minutes. 9 modèles gratuits pour lycéens, BTS, alternance et premier emploi. Sans inscription, PDF immédiat." />
     <meta property="og:locale"      content="fr_FR" />
-    <meta property="og:site_name"   content="Premier CV" />
+    <meta property="og:site_name"   content="PremierCV" />
+    <!-- Image de partage social : 1200×630 px (Google, Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:image"       content="https://premiercv.fr/og-image.png" />
+    <meta property="og:image:width"  content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt"    content="PremierCV – Crée ton CV gratuitement en quelques minutes" />
 
-    <!-- Twitter / X Card -->
-    <meta name="twitter:card"        content="summary" />
-    <meta name="twitter:title"       content="Premier CV – Modèles de CV pour débutants" />
-    <meta name="twitter:description" content="Crée ton CV en quelques minutes avec des modèles simples, modernes et adaptés aux débutants." />
+    <!-- Twitter / X Card (summary_large_image affiche la grande bannière) -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:site"        content="@premiercv" />
+    <meta name="twitter:title"       content="PremierCV – Modèles de CV gratuits pour débutants" />
+    <meta name="twitter:description" content="Crée ton premier CV en quelques minutes. 9 modèles gratuits pour lycéens, BTS, alternance et premier emploi. Sans inscription." />
+    <meta name="twitter:image"       content="https://premiercv.fr/og-image.png" />
+    <meta name="twitter:image:alt"   content="PremierCV – Crée ton CV gratuitement" />
 
     <!-- Polices — Nunito (principale) + Inter (fallback templates) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,38 +58,104 @@
     <!-- html2pdf.js : génération PDF côté navigateur -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-    <!-- Schema.org : aide Google à comprendre le site -->
+    <!-- Schema.org WebApplication — aide Google à comprendre le site -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Premier CV",
+      "name": "PremierCV",
+      "alternateName": "Premier CV",
       "url": "https://premiercv.fr",
-      "description": "Crée ton CV en quelques minutes avec des modèles simples, modernes et adaptés aux débutants.",
+      "description": "Crée ton premier CV en quelques minutes avec des modèles gratuits adaptés aux lycéens, BTS, alternance et premier emploi.",
       "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "CV Builder",
       "operatingSystem": "Tous navigateurs web modernes",
       "inLanguage": "fr-FR",
       "isAccessibleForFree": true,
       "audience": {
         "@type": "Audience",
-        "audienceType": "Lycéens, étudiants et jeunes diplômés"
+        "audienceType": "Lycéens, étudiants BTS, alternants, jeunes diplômés cherchant leur premier emploi"
       },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "EUR"
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock"
       },
       "featureList": [
         "9 modèles de CV adaptés aux débutants",
-        "Aperçu en direct",
-        "Téléchargement PDF",
-        "Sans inscription",
-        "Sans cookie"
+        "Aperçu en direct pendant la saisie",
+        "Téléchargement PDF gratuit",
+        "Sans inscription ni email",
+        "Sans cookie publicitaire",
+        "Guide de conseils pour débutants"
+      ]
+    }
+    </script>
+
+    <!-- Schema.org FAQPage — favorise les rich results Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment créer un CV gratuitement ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sur PremierCV, tu choisis un modèle parmi 9 disponibles, tu remplis tes informations étape par étape, puis tu télécharges ton CV en PDF. C'est entièrement gratuit, sans inscription."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quels modèles de CV sont disponibles pour les lycéens et débutants ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PremierCV propose 9 modèles adaptés aux débutants : Moderne, Minimaliste, Parcoursup, Lycée Pro, Alternance, BTS, STMG, Job Étudiant et Premier Emploi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il un compte pour télécharger son CV en PDF ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. PremierCV ne demande aucune inscription, aucun email, aucun mot de passe. Tu crées ton CV et le télécharges directement."
+          }
+        }
       ]
     }
     </script>
   </head>
   <body>
+    <!-- Contenu de secours pour les moteurs qui ne rendent pas le JavaScript.
+         Google lit ce texte si le rendu JS échoue, évitant ainsi qu'il
+         utilise du texte de template de CV comme snippet. -->
+    <noscript>
+      <div style="font-family:sans-serif;max-width:740px;margin:40px auto;padding:0 24px;color:#3A332B">
+        <h1 style="font-size:28px;font-weight:900;margin-bottom:12px">PremierCV – Modèles de CV gratuits pour débutants</h1>
+        <p style="font-size:16px;line-height:1.6;margin-bottom:16px">
+          Crée ton premier CV en quelques minutes avec des modèles simples, modernes et adaptés aux débutants.
+          PremierCV est un outil 100 % gratuit, sans inscription, qui te permet de télécharger ton CV en PDF directement depuis ton navigateur.
+        </p>
+        <h2 style="font-size:20px;font-weight:800;margin-bottom:10px">9 modèles de CV pour tous les profils</h2>
+        <ul style="font-size:15px;line-height:1.8;margin-bottom:16px;padding-left:20px">
+          <li>Lycéen(ne) — premier CV scolaire</li>
+          <li>BTS et STMG — CV adapté aux formations courtes</li>
+          <li>Alternance — CV pour contrat d'apprentissage</li>
+          <li>Parcoursup — CV pour candidature post-bac</li>
+          <li>Premier emploi — CV pour jeune diplômé</li>
+          <li>Job étudiant — CV simple et efficace</li>
+        </ul>
+        <p style="font-size:15px;line-height:1.6">
+          Sans inscription. Sans cookie publicitaire. Téléchargement PDF en un clic.
+        </p>
+        <p style="margin-top:20px">
+          <a href="https://premiercv.fr" style="color:#F47B36;font-weight:700">→ Créer mon CV gratuitement sur PremierCV</a>
+        </p>
+      </div>
+    </noscript>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

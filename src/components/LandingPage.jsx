@@ -271,13 +271,13 @@ export default function LandingPage({ onNavigate }) {
             ))}
           </div>
 
-          {/* Grille des 9 modèles */}
+          {/* Grille des 9 modèles — data-nosnippet : Google ne prend pas ces noms comme snippet */}
           <div className="bg-parchment border border-warmtan rounded-2xl p-5 sm:p-6 shadow-soft">
             <div className="mb-4">
               <p className="text-[11px] font-bold text-driftwood uppercase tracking-wider">9 modèles disponibles</p>
               <p className="text-xs text-driftwood/70 mt-0.5">Chaque modèle est adapté à un profil spécifique</p>
             </div>
-            <div className="flex flex-wrap gap-2 mb-5">
+            <div className="flex flex-wrap gap-2 mb-5" data-nosnippet>
               {TEMPLATES.map(t => (
                 <span
                   key={t.name}
