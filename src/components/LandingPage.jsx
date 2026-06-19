@@ -1,8 +1,9 @@
 /* ─── LandingPage ──────────────────────────────────────────────────────────────
    Page d'accueil de PremierCV.
    Palette : cream/warmbeige/parchment + rust orange — cohérente avec le reste du site.
-   Sections : Hero → Ce que ça apporte → Comment ça marche → Conseils → Profils → CTA final
+   Sections : Hero → Ce que ça apporte → Comment ça marche → Conseils → Profils → Situation → CTA final
 ──────────────────────────────────────────────────────────────────────────── */
+import { Link } from 'react-router-dom'
 import Footer from './Footer'
 
 /* ─── Données ────────────────────────────────────────────────────────────── */
@@ -425,6 +426,69 @@ export default function LandingPage({ onNavigate }) {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══ CRÉER UN CV SELON TA SITUATION ══════════════════════════
+          Liens internes vers les 10 pages SEO — maillage interne.
+      ══════════════════════════════════════════════════════════════ */}
+      <section className="py-14 sm:py-20 px-4 bg-cream border-t border-warmtan">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10 sm:mb-14">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-rust mb-2">Guides par profil</p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-walnut tracking-tight mb-3">
+              Créer un CV selon ta situation
+            </h2>
+            <p className="text-driftwood font-medium max-w-xl mx-auto leading-relaxed">
+              Chaque situation mérite un CV adapté. Retrouve le guide fait pour toi —
+              conseils, exemples de phrases et modèle à télécharger.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { slug: 'cv-lyceen',         icon: '🏫', label: 'CV Lycéen',          desc: 'Premier CV sans expérience pour un job d\'été ou un stage.' },
+              { slug: 'cv-parcoursup',     icon: '🎓', label: 'CV Parcoursup',       desc: 'CV pour compléter ta candidature post-bac sur Parcoursup.' },
+              { slug: 'cv-alternance',     icon: '🔄', label: 'CV Alternance',        desc: 'Trouver un contrat d\'apprentissage ou de professionnalisation.' },
+              { slug: 'cv-bts',            icon: '📋', label: 'CV BTS',               desc: 'CV professionnalisant pour ta formation BTS et tes stages.' },
+              { slug: 'cv-etudiant',       icon: '📚', label: 'CV Étudiant',          desc: 'Pour une licence, un master ou une recherche de stage.' },
+              { slug: 'cv-sans-experience',icon: '🚀', label: 'CV Sans Expérience',   desc: 'Décrocher un emploi quand on démarre de zéro.' },
+              { slug: 'cv-premier-emploi', icon: '💼', label: 'CV Premier Emploi',    desc: 'Entrer dans la vie active après l\'obtention du diplôme.' },
+              { slug: 'cv-job-etudiant',   icon: '⏱️', label: 'CV Job Étudiant',      desc: 'Travailler à côté de ses études avec un contrat.' },
+              { slug: 'cv-job-ete',        icon: '☀️', label: 'CV Job d\'Été',         desc: 'Emploi saisonnier pendant les vacances scolaires.' },
+              { slug: 'cv-stage-3eme',     icon: '🔍', label: 'CV Stage de 3ème',     desc: 'Tout premier CV pour le stage d\'observation en 3ème.' },
+            ].map(item => (
+              <Link
+                key={item.slug}
+                to={`/${item.slug}`}
+                className="group flex items-start gap-4 bg-parchment border border-warmtan rounded-2xl p-4 sm:p-5 shadow-soft hover:shadow-card-up hover:-translate-y-0.5 transition-all duration-200 no-underline"
+              >
+                <div className="w-10 h-10 bg-cream border border-warmtan rounded-xl flex items-center justify-center text-xl flex-shrink-0 shadow-soft">
+                  {item.icon}
+                </div>
+                <div className="min-w-0">
+                  <div className="font-extrabold text-walnut text-[14px] leading-snug group-hover:text-rust transition-colors mb-1">
+                    {item.label}
+                  </div>
+                  <div className="text-[12px] text-driftwood leading-relaxed">
+                    {item.desc}
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              to="/exemples-cv"
+              className="inline-flex items-center gap-2 text-sm font-bold text-rust hover:text-rust-dark transition-colors no-underline"
+            >
+              Voir tous les exemples de CV
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
           </div>
         </div>
       </section>
