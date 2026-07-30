@@ -4,14 +4,24 @@
    Accepts: accentColor (hex) and fontScale (0.88 | 1.0 | 1.12).
 ─────────────────────────────────────────────────────────────────────────── */
 import { derivePalette } from '../utils/cvColors'
+import { INK, BulletList, joinMeta, dateRange, getExtracurricular, getCustomSections } from './shared'
 
-export default function PremierEmploiTemplate({ cvData, accentColor, fontScale = 1 }) {
-  const { personal, summary, experience, education, skills, projects, certifications, languages } = cvData
-  const { base, dark, mid, light } = derivePalette(accentColor || '#534AB7')
+export default function PremierEmploiTemplate({ cvData, accentColor, fontScale = 1, bulletStyle = 'disc', photoEnabled, sectionOrder = [] }) {
+  const { personal, summary } = cvData
+  const experience     = cvData.experience     || []
+  const education      = cvData.education      || []
+  const skills         = cvData.skills         || []
+  const projects       = cvData.projects       || []
+  const certifications = cvData.certifications || []
+  const languages      = cvData.languages      || []
+  const extracurricular = getExtracurricular(cvData)
+  const customSections  = getCustomSections(cvData)
+
+  const { base, dark, mid, light } = derivePalette(accentColor || '#0B2545')
   const fs = n => n * fontScale
 
-  const fullName = [personal.firstName, personal.lastName].filter(Boolean).join(' ') || 'Votre Nom'
-  const initials = [personal.firstName?.[0], personal.lastName?.[0]].filter(Boolean).join('').toUpperCase() || 'CV'
+  const fullName  = [personal.firstName, personal.lastName].filter(Boolean).join(' ') || 'Votre Nom'
+  const showPhoto = photoEnabled && personal.photo
 
   const hasExperience = experience.some(e => e.position || e.company)
   const hasEducation  = education.some(e => e.degree || e.school)
@@ -22,16 +32,138 @@ export default function PremierEmploiTemplate({ cvData, accentColor, fontScale =
   const techSkills = skills.slice(0, 6)
   const softSkills = skills.slice(6)
 
+  const BODY_KEYS = ['summary', 'education', 'experience', 'projects', 'extracurricular', 'custom']
+  const orderedBodyKeys = sectionOrder.length > 0
+    ? sectionOrder.filter(k => BODY_KEYS.includes(k))
+    : BODY_KEYS
+
+  const Entry = ({ title: t, subtitle, meta, dates, description, link, divider = true }) => (
+    <div style={divider
+      ? { marginBottom: '14px', paddingBottom: '14px', borderBottom: '1px solid #e5e7eb' }
+      : { marginBottom: '10px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontSize: fs(13) + 'px', fontWeight: '700', color: INK }}>{t}</div>
+          {(subtitle || meta) && (
+            <div style={{ fontSize: fs(11) + 'px', color: INK, fontWeight: '600', marginTop: '1px' }}>
+              {joinMeta([subtitle, meta])}
+            </div>
+          )}
+        </div>
+        {dates && (
+          <div style={{ fontSize: fs(10) + 'px', color: INK, whiteSpace: 'nowrap', marginLeft: '10px', marginTop: '2px' }}>{dates}</div>
+        )}
+      </div>
+      <BulletList text={description} bullet={bulletStyle} size={fs(11)} lineHeight={1.65} style={{ marginTop: '6px' }} />
+      {link && <div style={{ fontSize: fs(10) + 'px', color: INK, marginTop: '2px' }}>{link}</div>}
+    </div>
+  )
+
+  const renderBodySection = key => {
+    switch (key) {
+      case 'summary': return summary ? (
+        <PEMainSection key="summary" title="Profil" base={base} light={light} fs={fs}>
+          <p style={{ fontSize: fs(12) + 'px', color: INK, lineHeight: '1.75' }}>{summary}</p>
+        </PEMainSection>
+      ) : null
+
+      case 'education': return hasEducation ? (
+        <PEMainSection key="education" title="Formation" base={base} light={light} fs={fs}>
+          {education.filter(e => e.degree || e.school).map(e => (
+            <Entry
+              key={e.id}
+              title={e.degree}
+              subtitle={e.school}
+              meta={e.location}
+              dates={dateRange(e.startDate, e.endDate)}
+              description={e.description}
+              divider={false}
+            />
+          ))}
+        </PEMainSection>
+      ) : null
+
+      case 'experience': return hasExperience ? (
+        <PEMainSection key="experience" title="Expériences" base={base} light={light} fs={fs}>
+          {experience.filter(e => e.position || e.company).map(e => (
+            <Entry
+              key={e.id}
+              title={e.position}
+              subtitle={e.company}
+              meta={e.location}
+              dates={dateRange(e.startDate, e.endDate, e.current)}
+              description={e.description}
+            />
+          ))}
+        </PEMainSection>
+      ) : null
+
+      case 'projects': return hasProjects ? (
+        <PEMainSection key="projects" title="Projets académiques" base={base} light={light} fs={fs}>
+          {projects.filter(p => p.name).map(p => (
+            <Entry
+              key={p.id}
+              title={p.name}
+              subtitle={p.role}
+              meta={p.location}
+              description={p.description}
+              link={p.link}
+              divider={false}
+            />
+          ))}
+        </PEMainSection>
+      ) : null
+
+      case 'extracurricular': return extracurricular.length > 0 ? (
+        <PEMainSection key="extracurricular" title="Extrascolaire & associatif" base={base} light={light} fs={fs}>
+          {extracurricular.map(e => (
+            <Entry
+              key={e.id}
+              title={e.role}
+              subtitle={e.organization}
+              meta={e.location}
+              dates={dateRange(e.startDate, e.endDate, e.current)}
+              description={e.description}
+            />
+          ))}
+        </PEMainSection>
+      ) : null
+
+      case 'custom': return customSections.length > 0 ? (
+        <div key="custom">
+          {customSections.map(sec => (
+            <PEMainSection key={sec.id} title={sec.title || 'Informations complémentaires'} base={base} light={light} fs={fs}>
+              {sec.items.map(item => (
+                <Entry
+                  key={item.id}
+                  title={item.title}
+                  subtitle={item.subtitle}
+                  meta={item.location}
+                  dates={dateRange(item.startDate, item.endDate, item.current)}
+                  description={item.description}
+                  link={item.link}
+                />
+              ))}
+            </PEMainSection>
+          ))}
+        </div>
+      ) : null
+
+      default: return null
+    }
+  }
+
   return (
-    <div style={{ fontFamily: "'Inter', sans-serif", width: '794px', minHeight: '1123px', display: 'flex', background: '#fff' }}>
+    <div style={{ fontFamily: "'Inter', sans-serif", width: '794px', minHeight: '1123px', display: 'flex', background: '#fff', boxSizing: 'border-box' }}>
 
       {/* ── Sidebar ──────────────────────────────────────────────── */}
       <div style={{ width: '234px', minHeight: '1123px', background: base, padding: '36px 20px', flexShrink: 0, color: '#fff', boxSizing: 'border-box' }}>
 
-        {/* Avatar */}
-        <div style={{ width: '68px', height: '68px', borderRadius: '50%', background: dark, border: '3px solid rgba(255,255,255,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: fs(24) + 'px', fontWeight: '800', color: '#fff', marginBottom: '14px' }}>
-          {initials}
-        </div>
+        {showPhoto && (
+          <div style={{ width: '68px', height: '68px', borderRadius: '50%', overflow: 'hidden', marginBottom: '14px', border: '3px solid rgba(255,255,255,0.3)', flexShrink: 0 }}>
+            <img src={personal.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          </div>
+        )}
 
         <div style={{ fontSize: fs(16) + 'px', fontWeight: '800', lineHeight: '1.25', marginBottom: '3px' }}>
           {fullName}
@@ -45,8 +177,8 @@ export default function PremierEmploiTemplate({ cvData, accentColor, fontScale =
         <SBar />
 
         <PESideSection title="Contact" fs={fs}>
-          {personal.email    && <SideContactRow icon="✉"  text={personal.email}    light={light} fs={fs} />}
-          {personal.phone    && <SideContactRow icon="☎"  text={personal.phone}    light={light} fs={fs} />}
+          {personal.email    && <SideContactRow icon="✉"  text={personal.email}    light={light} fs={fs} strong />}
+          {personal.phone    && <SideContactRow icon="☎"  text={personal.phone}    light={light} fs={fs} strong />}
           {personal.city     && <SideContactRow icon="⊙"  text={personal.city}     light={light} fs={fs} />}
           {personal.linkedin && <SideContactRow icon="in" text={personal.linkedin} light={light} fs={fs} />}
         </PESideSection>
@@ -114,70 +246,8 @@ export default function PremierEmploiTemplate({ cvData, accentColor, fontScale =
       </div>
 
       {/* ── Colonne principale ────────────────────────────────────── */}
-      <div style={{ flex: 1, padding: '36px 32px', minWidth: 0 }}>
-
-        {summary && (
-          <PEMainSection title="Profil" base={base} light={light} fs={fs}>
-            <p style={{ fontSize: fs(12) + 'px', color: '#4b5563', lineHeight: '1.75' }}>{summary}</p>
-          </PEMainSection>
-        )}
-
-        {hasEducation && (
-          <PEMainSection title="Formation" base={base} light={light} fs={fs}>
-            {education.filter(e => e.degree || e.school).map(e => (
-              <div key={e.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '10px' }}>
-                <div>
-                  <div style={{ fontSize: fs(13) + 'px', fontWeight: '700', color: '#1f2937' }}>{e.degree}</div>
-                  <div style={{ fontSize: fs(11) + 'px', color: base, fontWeight: '600', marginTop: '1px' }}>{e.school}</div>
-                </div>
-                <div style={{ fontSize: fs(10) + 'px', color: '#9ca3af', whiteSpace: 'nowrap', marginLeft: '10px', marginTop: '2px' }}>
-                  {e.startDate}{e.startDate && e.endDate ? ' – ' : ''}{e.endDate}
-                </div>
-              </div>
-            ))}
-          </PEMainSection>
-        )}
-
-        {hasExperience && (
-          <PEMainSection title="Expériences" base={base} light={light} fs={fs}>
-            {experience.filter(e => e.position || e.company).map(e => (
-              <div key={e.id} style={{ marginBottom: '14px', paddingBottom: '14px', borderBottom: '1px solid #f3f4f6' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <div>
-                    <div style={{ fontSize: fs(13) + 'px', fontWeight: '700', color: '#1f2937' }}>{e.position}</div>
-                    <div style={{ fontSize: fs(11) + 'px', color: base, fontWeight: '600', marginTop: '1px' }}>{e.company}</div>
-                  </div>
-                  <div style={{ fontSize: fs(10) + 'px', color: '#9ca3af', whiteSpace: 'nowrap', marginLeft: '8px', marginTop: '2px' }}>
-                    {e.startDate}{e.startDate && (e.endDate || e.current) ? ' – ' : ''}{e.current ? 'Présent' : e.endDate}
-                  </div>
-                </div>
-                {e.description && (
-                  <ul style={{ margin: '6px 0 0 14px', padding: 0 }}>
-                    {e.description.split('\n').filter(l => l.trim()).map((line, i) => (
-                      <li key={i} style={{ fontSize: fs(11) + 'px', color: '#6b7280', lineHeight: '1.65', marginBottom: '2px' }}>
-                        {line.trim()}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
-          </PEMainSection>
-        )}
-
-        {hasProjects && (
-          <PEMainSection title="Projets académiques" base={base} light={light} fs={fs}>
-            {projects.filter(p => p.name).map(p => (
-              <div key={p.id} style={{ marginBottom: '10px' }}>
-                <div style={{ fontSize: fs(13) + 'px', fontWeight: '700', color: '#1f2937' }}>{p.name}</div>
-                {p.description && (
-                  <div style={{ fontSize: fs(11) + 'px', color: '#6b7280', lineHeight: '1.65', marginTop: '3px' }}>{p.description}</div>
-                )}
-                {p.link && <div style={{ fontSize: fs(10) + 'px', color: base, marginTop: '2px' }}>{p.link}</div>}
-              </div>
-            ))}
-          </PEMainSection>
-        )}
+      <div style={{ flex: 1, padding: '36px 32px', minWidth: 0, boxSizing: 'border-box' }}>
+        {orderedBodyKeys.map(key => renderBodySection(key))}
       </div>
     </div>
   )
@@ -199,11 +269,17 @@ function PESideSection({ title, children, fs }) {
   )
 }
 
-function SideContactRow({ icon, text, light, fs }) {
+/* strong = email et telephone : plus gros, blancs pleins. */
+function SideContactRow({ icon, text, light, fs, strong }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '7px', marginBottom: '6px' }}>
+    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '7px', marginBottom: strong ? '8px' : '6px' }}>
       <span style={{ fontSize: fs(10) + 'px', color: light, flexShrink: 0, marginTop: '1px' }}>{icon}</span>
-      <span style={{ fontSize: fs(10) + 'px', color: 'rgba(255,255,255,0.75)', lineHeight: '1.4', wordBreak: 'break-all' }}>{text}</span>
+      <span style={{
+        fontSize: fs(strong ? 11.5 : 10) + 'px',
+        fontWeight: strong ? 700 : 400,
+        color: strong ? '#fff' : 'rgba(255,255,255,0.8)',
+        lineHeight: '1.4', wordBreak: 'break-all',
+      }}>{text}</span>
     </div>
   )
 }
@@ -212,7 +288,7 @@ function PEMainSection({ title, children, base, light, fs }) {
   return (
     <div style={{ marginBottom: '18px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-        <div style={{ fontSize: fs(10) + 'px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1.2px', color: base }}>
+        <div style={{ fontSize: fs(10) + 'px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1.2px', color: INK }}>
           {title}
         </div>
         <div style={{ flex: 1, height: '2px', background: light, borderRadius: '1px' }} />

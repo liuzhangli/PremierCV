@@ -9,6 +9,7 @@ const emptyEntry = () => ({
   id: createId(),
   position: '',
   company: '',
+  location: '',
   startDate: '',
   endDate: '',
   current: false,
@@ -72,6 +73,18 @@ export default function Experience({ data, onChange }) {
                   placeholder="Acme Corp"
                   value={entry.company}
                   onChange={e => updateEntry(entry.id, 'company', e.target.value)}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className={label}>
+                  Lieu <span className="text-gray-400 font-normal text-xs">(optionnel)</span>
+                </label>
+                <input
+                  type="text"
+                  className={input}
+                  placeholder="Lyon (69)"
+                  value={entry.location || ''}
+                  onChange={e => updateEntry(entry.id, 'location', e.target.value)}
                 />
               </div>
               <div>

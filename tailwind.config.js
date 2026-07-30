@@ -6,72 +6,69 @@ export default {
   ],
   theme: {
     extend: {
-      /* ── Typographie ─────────────────────────────────────────────
-         Nunito remplace Inter comme police sans-serif par défaut.
-         Arrondie, amicale, très lisible même en petit corps.
-      ─────────────────────────────────────────────────────────── */
       fontFamily: {
-        nunito: ['Nunito', 'sans-serif'],
-        inter:  ['Inter', 'sans-serif'],
-        sans:   ['Nunito', 'sans-serif'],   // override du sans par défaut
+        display: ['Anton', 'sans-serif'],
+        sans:    ['Archivo', 'system-ui', 'sans-serif'],
+        mono:    ['"Spline Sans Mono"', 'monospace'],
+        hand:    ['Caveat', 'cursive'],
+        // Legacy aliases → mapped to new fonts
+        nunito:  ['Archivo', 'sans-serif'],
+        inter:   ['Archivo', 'sans-serif'],
       },
 
-      /* ── Palette chaleureuse ────────────────────────────────────
-         Beige domine, orange seulement sur les actions clés.
-         Noms sans collision avec les couleurs Tailwind existantes.
-      ─────────────────────────────────────────────────────────── */
       colors: {
-        // Neutres beige (la base)
-        cream:     '#FAF5EC',   // fond de page
-        warmbeige: '#F1E7D6',   // surfaces, séparateurs
-        parchment: '#FFFDF8',   // cartes, champs de saisie
-        warmtan:   '#E6DBC9',   // bordures
-        walnut:    '#3A332B',   // texte principal
-        driftwood: '#8B8070',   // texte secondaire / placeholder
+        // ── Zine palette ───────────────────────────────────────────
+        vermilion: '#E8431E',
+        ink:   { DEFAULT: '#1B1A17', soft: '#4A463E', mid: '#8A857A' },
+        paper: { DEFAULT: '#FBF7EF', 2: '#F3ECDD' },
+        line:  '#E2D9C6',
+        valid: '#2F7D4F',
 
-        // Orange (accent principal — actions importantes uniquement)
+        // ── Legacy names remapped to zine palette ──────────────────
+        cream:     '#F3ECDD',
+        warmbeige: '#EDE5D5',
+        parchment: '#FBF7EF',
+        warmtan:   '#E2D9C6',
+        walnut:    '#1B1A17',
+        driftwood: '#8A857A',
         rust: {
-          DEFAULT: '#F47B36',
-          dark:    '#D9621C',   // ombre du bouton
-          light:   '#FCE7D5',   // fonds de tags, survols
+          DEFAULT: '#E8431E',
+          dark:    '#C73518',
+          light:   '#FDE8E2',
         },
-
-        // Touches secondaires (petites doses)
-        caramel:   '#E8B44A',   // ambre pour détails
-        espresso:  '#5C4A38',   // brun profond : icônes, titres forts
-        terraclay: '#D9534F',   // erreurs
+        caramel:   '#E8B44A',
+        espresso:  '#4A463E',
+        terraclay: '#D9534F',
       },
 
-      /* ── Rayons ─────────────────────────────────────────────────
-         Tout est arrondi. 16–24px pour les cartes, 12–14 pour les
-         boutons, 999 pour les pills.
-      ─────────────────────────────────────────────────────────── */
+      boxShadow: {
+        hard:         '7px 7px 0 #1B1A17',
+        'hard-sm':    '4px 4px 0 #1B1A17',
+        'hard-red':   '8px 8px 0 #E8431E',
+        'hard-red-sm':'5px 5px 0 #E8431E',
+        soft:         '0 2px 8px rgba(27,26,23,0.08)',
+        card:         '0 4px 16px rgba(27,26,23,0.09)',
+        'card-up':    '0 8px 28px rgba(27,26,23,0.14)',
+        'btn-rust':   '0 4px 0 #C73518',
+        'btn-beige':  '0 4px 0 #E2D9C6',
+      },
+
+      backgroundImage: {
+        riso: 'radial-gradient(rgba(255,107,53,0.18) 1.2px, transparent 1.2px)',
+      },
+      backgroundSize: { riso: '7px 7px' },
+
       borderRadius: {
         '4xl': '2rem',
         '5xl': '2.5rem',
       },
 
-      /* ── Ombres ─────────────────────────────────────────────────
-         Basses et douces : elles donnent du relief sans flasher.
-      ─────────────────────────────────────────────────────────── */
-      boxShadow: {
-        soft:       '0 2px 8px rgba(58, 51, 43, 0.06)',
-        card:       '0 4px 16px rgba(58, 51, 43, 0.07)',
-        'card-up':  '0 8px 28px rgba(58, 51, 43, 0.13)',
-        // Boutons Duolingo-style : ombre basse solide
-        'btn-rust':  '0 4px 0 #D9621C',
-        'btn-beige': '0 4px 0 #E6DBC9',
-      },
-
-      /* ── Animations ─────────────────────────────────────────────
-         Légères et courtes. Jamais de distraction.
-      ─────────────────────────────────────────────────────────── */
       animation: {
-        'pop':          'pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)',
-        'bounce-check': 'bounceCheck 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)',
+        pop:            'pop 0.25s cubic-bezier(0.34,1.56,0.64,1)',
+        'bounce-check': 'bounceCheck 0.45s cubic-bezier(0.34,1.56,0.64,1)',
         'fade-up':      'fadeUp 0.3s ease-out',
-        'slide-up':     'slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
-        'enter':        'slideDown 0.25s ease-out',   // sections dynamiques
+        'slide-up':     'slideUp 0.35s cubic-bezier(0.22,1,0.36,1)',
+        enter:          'slideDown 0.25s ease-out',
       },
       keyframes: {
         pop: {
@@ -79,9 +76,9 @@ export default {
           '100%': { transform: 'scale(1)',    opacity: '1' },
         },
         bounceCheck: {
-          '0%':   { transform: 'scale(0)',   opacity: '0' },
-          '55%':  { transform: 'scale(1.15)',opacity: '1' },
-          '100%': { transform: 'scale(1)',   opacity: '1' },
+          '0%':   { transform: 'scale(0)',    opacity: '0' },
+          '55%':  { transform: 'scale(1.15)', opacity: '1' },
+          '100%': { transform: 'scale(1)',    opacity: '1' },
         },
         fadeUp: {
           from: { opacity: '0', transform: 'translateY(4px)' },

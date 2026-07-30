@@ -3,334 +3,406 @@
 @tailwind utilities;
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   DESIGN SYSTEM — premiercv.fr
-   Palette chaleureuse beige/orange, typographie Nunito, formes arrondies.
-   Inspiré de l'énergie Duolingo, sans le vert.
+   DESIGN SYSTEM — premiercv.fr · Direction artistique RISO ZINE
+   Fanzine photocopié, sérigraphie 2 tons, ombres dures, typographie condensée.
 ═══════════════════════════════════════════════════════════════════════════ */
 
-/* ── Variables CSS (référence rapide dans les custom classes) ────────────── */
+/* ── Variables CSS ────────────────────────────────────────────────────────── */
 :root {
-  --cream:       #FAF5EC;
-  --warmbeige:   #F1E7D6;
-  --parchment:   #FFFDF8;
-  --warmtan:     #E6DBC9;
-  --walnut:      #3A332B;
-  --driftwood:   #8B8070;
-  --rust:        #F47B36;
-  --rust-dark:   #D9621C;
-  --rust-light:  #FCE7D5;
-  --caramel:     #E8B44A;
-  --espresso:    #5C4A38;
+  --vermilion: #E8431E;
+  --orange:    #FF6B35;
+  --ink:       #1B1A17;
+  --ink-soft:  #4A463E;
+  --ink-mid:   #8A857A;
+  --paper:     #FBF7EF;
+  --paper-2:   #F3ECDD;
+  --line:      #E2D9C6;
+  --valid:     #2F7D4F;
+
+  /* Legacy aliases */
+  --cream:       #F3ECDD;
+  --warmbeige:   #EDE5D5;
+  --parchment:   #FBF7EF;
+  --warmtan:     #E2D9C6;
+  --walnut:      #1B1A17;
+  --driftwood:   #8A857A;
+  --rust:        #E8431E;
+  --rust-dark:   #C73518;
+  --rust-light:  #FDE8E2;
+  --espresso:    #4A463E;
   --terraclay:   #D9534F;
 }
 
-/* ── Base ───────────────────────────────────────────────────────────────── */
+/* ── Base ─────────────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Archivo', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: var(--cream);
-  color: var(--walnut);
+  background-color: #F3ECDD;
+  background-image: radial-gradient(rgba(255,107,53,0.09) 1.2px, transparent 1.2px);
+  background-size: 7px 7px;
+  color: #2D2B27;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   BOUTONS SIGNATURE — style Duolingo pressable
-   Ombre solide en bas (4 px). Au clic : descend + ombre réduite.
-   Transition ultra-rapide (80 ms) pour un feedback immédiat.
+   SIGNATURES VISUELLES ZINE
 ═══════════════════════════════════════════════════════════════════════════ */
 
-/* Bouton principal — orange plein */
+/* A. Titre en surimpression décalée ─────────────────────────────────────── */
+.zine-title {
+  font-family: 'Anton', sans-serif;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  position: relative;
+}
+.zine-title .duo {
+  position: relative;
+  color: var(--vermilion);
+  display: inline-block;
+}
+.zine-title .duo::before {
+  content: attr(data-text);
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  color: var(--vermilion);
+  opacity: 0.5;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* B. Étiquette pivotée ──────────────────────────────────────────────────── */
+.zine-tag {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Anton', sans-serif;
+  text-transform: uppercase;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  padding: 7px 14px;
+  transform: rotate(-2.5deg);
+}
+
+/* C. Bouton CTA vermillon ────────────────────────────────────────────────── */
+.zine-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--vermilion);
+  color: #fff;
+  font-family: 'Anton', sans-serif;
+  text-transform: uppercase;
+  font-size: 20px;
+  letter-spacing: 0.03em;
+  padding: 13px 26px;
+  box-shadow: 5px 5px 0 rgba(27,26,23,0.7);
+  border: none;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+  text-decoration: none;
+  border-radius: 10px;
+}
+.zine-cta:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 rgba(27,26,23,0.7);
+}
+.zine-cta:active {
+  transform: translate(6px, 6px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.zine-cta:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 3px;
+}
+
+/* D. Carte « collée » ───────────────────────────────────────────────────── */
+.zine-card {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--vermilion);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.zine-card:hover {
+  transform: rotate(0deg) !important;
+  box-shadow: 8px 8px 0 var(--ink) !important;
+}
+
+/* E. Label mono ──────────────────────────────────────────────────────────── */
+.zine-cap {
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-mid);
+}
+.zine-arrow {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--vermilion);
+}
+
+/* Section label (small uppercase above section titles) */
+.zine-section-label {
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-mid);
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BOUTONS SIGNATURE — ombres dures, Anton uppercase
+═══════════════════════════════════════════════════════════════════════════ */
+
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 11px 22px;
-  background: var(--rust);
+  background: var(--vermilion);
   color: #fff;
-  font-family: 'Nunito', sans-serif;
-  font-weight: 800;
-  font-size: 14px;
-  letter-spacing: 0.01em;
+  font-family: 'Anton', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   border: none;
-  border-radius: 14px;
-  box-shadow: 0 4px 0 var(--rust-dark);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 rgba(27,26,23,0.65);
   cursor: pointer;
-  transition: transform 80ms ease, box-shadow 80ms ease, background 150ms ease;
+  transition: transform .15s ease, box-shadow .15s ease;
   white-space: nowrap;
   user-select: none;
-  position: relative;
-  overflow: hidden;
 }
 .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 5px 0 var(--rust-dark);
-  background: #f5843f;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 rgba(27,26,23,0.65);
 }
 .btn-primary:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--rust-dark);
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 rgba(27,26,23,0.65);
 }
 .btn-primary:disabled,
 .btn-primary[disabled] {
-  opacity: 0.55;
+  opacity: 0.45;
   cursor: not-allowed;
   transform: none;
-  box-shadow: 0 4px 0 var(--rust-dark);
+  box-shadow: 4px 4px 0 rgba(27,26,23,0.65);
 }
 .btn-primary:focus-visible {
-  outline: 3px solid var(--rust);
-  outline-offset: 3px;
+  outline: 3px solid var(--vermilion);
+  outline-offset: 2px;
 }
 
-/* Sweep de lumière au hover (subtil) */
-.btn-primary::after {
-  content: '';
-  position: absolute;
-  top: 0; left: -100%;
-  width: 55%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-  transform: skewX(-18deg);
-  transition: left 0.45s ease;
-  pointer-events: none;
-}
-.btn-primary:hover::after { left: 160%; }
-
-/* Bouton secondaire — blanc cassé + bordure beige */
+/* Bouton secondaire — fantôme, bordure encre */
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 22px;
-  background: var(--parchment);
-  color: var(--espresso);
-  font-family: 'Nunito', sans-serif;
+  padding: 10px 20px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Archivo', sans-serif;
   font-weight: 700;
   font-size: 14px;
-  border: 2px solid var(--warmtan);
-  border-radius: 14px;
-  box-shadow: 0 4px 0 var(--warmtan);
+  border: 1.5px solid var(--ink-mid);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 rgba(27,26,23,0.3);
   cursor: pointer;
-  transition: transform 80ms ease, box-shadow 80ms ease, border-color 150ms ease;
+  transition: transform .15s ease, box-shadow .15s ease;
   white-space: nowrap;
   user-select: none;
 }
 .btn-secondary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 5px 0 var(--warmtan);
-  border-color: #d4c5ae;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 rgba(27,26,23,0.3);
 }
 .btn-secondary:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--warmtan);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgba(27,26,23,0.3);
 }
 .btn-secondary:focus-visible {
-  outline: 3px solid var(--rust);
-  outline-offset: 3px;
+  outline: 3px solid var(--vermilion);
+  outline-offset: 2px;
 }
 
-/* Variante icône-only pour le bouton hamburger */
+/* Icône-only */
 .btn-icon {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--warmbeige);
-  border: 2px solid var(--warmtan);
-  border-radius: 12px;
-  color: var(--espresso);
+  background: var(--paper-2);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
   cursor: pointer;
-  box-shadow: 0 3px 0 var(--warmtan);
-  transition: transform 80ms ease, box-shadow 80ms ease, background 150ms ease;
+  box-shadow: 2px 2px 0 rgba(27,26,23,0.2);
+  transition: transform .15s ease, box-shadow .15s ease;
 }
 .btn-icon:hover {
-  background: #e8dcc8;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 0 var(--warmtan);
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgba(27,26,23,0.2);
 }
 .btn-icon:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--warmtan);
+  transform: translate(2px, 2px);
+  box-shadow: none;
 }
 .btn-icon.active {
-  background: var(--rust-light);
-  border-color: var(--rust);
-  color: var(--rust);
-  box-shadow: 0 3px 0 #f0c4a6;
+  background: var(--vermilion);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 2px 2px 0 rgba(27,26,23,0.35);
 }
 .btn-icon:focus-visible {
-  outline: 3px solid var(--rust);
-  outline-offset: 3px;
+  outline: 3px solid var(--vermilion);
+  outline-offset: 2px;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
    OVERRIDES CHAMPS DE SAISIE — zone formulaire
-   Appliqué via le parent .cv-form-area, sans toucher chaque composant.
 ═══════════════════════════════════════════════════════════════════════════ */
+.cv-form-area {
+  background-color: var(--paper-2) !important;
+  background-image: radial-gradient(rgba(255,107,53,0.12) 1.2px, transparent 1.2px) !important;
+  background-size: 7px 7px !important;
+}
+
 .cv-form-area input[type="text"],
 .cv-form-area input[type="email"],
 .cv-form-area input[type="tel"],
 .cv-form-area input[type="url"],
 .cv-form-area input[type="date"],
 .cv-form-area textarea {
-  background-color: var(--parchment) !important;
-  border-color: var(--warmtan) !important;
-  color: var(--walnut) !important;
-  border-radius: 12px !important;
-  font-family: 'Nunito', sans-serif !important;
+  background-color: #fff !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 8px !important;
+  color: var(--ink) !important;
+  font-family: 'Archivo', sans-serif !important;
 }
 .cv-form-area input::placeholder,
 .cv-form-area textarea::placeholder {
-  color: var(--driftwood) !important;
+  color: var(--ink-mid) !important;
 }
 .cv-form-area input:focus,
 .cv-form-area textarea:focus {
-  --tw-ring-color: rgba(244, 123, 54, 0.25) !important;
-  border-color: var(--rust) !important;
-  background-color: var(--parchment) !important;
+  outline: 3px solid var(--vermilion) !important;
+  outline-offset: 2px !important;
+  border-color: var(--vermilion) !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: none !important;
 }
 
-/* Overrides des boutons bleus dans les sections (Skills, etc.) */
-.cv-form-area .bg-blue-700 { background-color: var(--espresso) !important; }
-.cv-form-area .hover\:bg-blue-800:hover { background-color: var(--walnut) !important; }
-.cv-form-area .disabled\:bg-gray-300:disabled { background-color: var(--warmtan) !important; }
+.cv-form-area label {
+  font-family: 'Spline Sans Mono', monospace !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: var(--ink-soft) !important;
+}
 
-/* Tags compétences (Skills.jsx) → rust-light */
-.cv-form-area .bg-blue-100 { background-color: var(--rust-light) !important; }
-.cv-form-area .text-blue-800 { color: var(--espresso) !important; }
-.cv-form-area .hover\:text-blue-700:hover { color: var(--rust) !important; }
-.cv-form-area .hover\:bg-blue-200:hover { background-color: #f8d8c0 !important; }
-.cv-form-area .text-blue-400 { color: #c8906a !important; }
-/* Focus rings bleus → orange */
-.cv-form-area .focus\:ring-blue-500:focus { --tw-ring-color: rgba(244, 123, 54, 0.25) !important; }
-
-/* Labels personnalisés */
-.cv-form-area label { color: var(--walnut) !important; }
-.cv-form-area .text-gray-700 { color: var(--walnut) !important; }
-.cv-form-area .text-gray-400 { color: var(--driftwood) !important; }
-.cv-form-area .text-blue-600 { color: var(--rust) !important; }
-
-/* Checkboxes + select */
 .cv-form-area select {
-  background-color: var(--parchment) !important;
-  border-color: var(--warmtan) !important;
-  color: var(--walnut) !important;
-  border-radius: 12px !important;
+  background-color: #fff !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 8px !important;
+  color: var(--ink) !important;
+  font-family: 'Archivo', sans-serif !important;
 }
 .cv-form-area input[type="checkbox"] {
-  accent-color: var(--rust);
+  accent-color: var(--vermilion);
+}
+
+/* Color overrides */
+.cv-form-area .bg-blue-700  { background-color: var(--ink) !important; }
+.cv-form-area .hover\:bg-blue-800:hover { background-color: var(--ink-soft) !important; }
+.cv-form-area .bg-blue-100  { background-color: var(--rust-light) !important; }
+.cv-form-area .text-blue-800 { color: var(--ink-soft) !important; }
+.cv-form-area .hover\:text-blue-700:hover { color: var(--vermilion) !important; }
+.cv-form-area .hover\:bg-blue-200:hover { background-color: #fcd4cb !important; }
+.cv-form-area .text-blue-400 { color: var(--ink-mid) !important; }
+.cv-form-area .focus\:ring-blue-500:focus { --tw-ring-color: rgba(232,67,30,0.25) !important; }
+.cv-form-area .text-gray-700 { color: var(--ink) !important; }
+.cv-form-area .text-gray-400 { color: var(--ink-mid) !important; }
+.cv-form-area .text-blue-600 { color: var(--vermilion) !important; }
+
+/* Section cards in form */
+.section-card {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(27,26,23,0.07);
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+.section-card:focus-within {
+  border-color: var(--vermilion);
+  box-shadow: 0 2px 12px rgba(232,67,30,0.12);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   TEMPLATE CARDS — lift au survol, lueur à la sélection
+   TEMPLATE CARDS — ombre dure, sélection vermillon
 ═══════════════════════════════════════════════════════════════════════════ */
 .template-card {
-  transition:
-    transform 0.18s cubic-bezier(0.34, 1.2, 0.64, 1),
-    box-shadow 0.18s ease,
-    border-color 0.15s ease;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 10px !important;
+  transition: transform .15s ease, box-shadow .15s ease;
 }
 .template-card:not(.template-selected):hover {
-  transform: translateY(-3px) scale(1.015);
-  box-shadow: 0 10px 28px rgba(58, 51, 43, 0.12);
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 5px 5px 0 rgba(232,67,30,0.6) !important;
 }
 .template-selected {
-  box-shadow:
-    0 0 0 3px rgba(244, 123, 54, 0.2),
-    0 8px 24px rgba(244, 123, 54, 0.12);
+  box-shadow: 5px 5px 0 rgba(232,67,30,0.7) !important;
+  border-color: var(--vermilion) !important;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   SCROLLBAR — fine et chaleureuse
+   SCROLLBAR
 ═══════════════════════════════════════════════════════════════════════════ */
 .custom-scroll::-webkit-scrollbar       { width: 4px; }
 .custom-scroll::-webkit-scrollbar-track { background: transparent; }
 .custom-scroll::-webkit-scrollbar-thumb {
-  background: var(--warmtan);
-  border-radius: 8px;
+  background: var(--line);
+  border-radius: 0;
 }
-.custom-scroll::-webkit-scrollbar-thumb:hover { background: #c8b8a0; }
+.custom-scroll::-webkit-scrollbar-thumb:hover { background: var(--ink-mid); }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   SECTION CARD — halo orange au focus dans la carte
-═══════════════════════════════════════════════════════════════════════════ */
-.section-card {
-  transition: box-shadow 0.2s ease;
-}
-.section-card:focus-within {
-  box-shadow:
-    0 0 0 3px rgba(244, 123, 54, 0.1),
-    0 4px 16px rgba(58, 51, 43, 0.07);
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   SECTIONS DYNAMIQUES (ajout d'entrée)
-═══════════════════════════════════════════════════════════════════════════ */
-.animate-enter {
-  animation: slideDown 0.25s ease-out;
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   CÉLÉBRATION PDF — confetti + checkmark rebondissant
+   CÉLÉBRATION & ANIMATIONS (inchangées)
 ═══════════════════════════════════════════════════════════════════════════ */
 @keyframes confettiPiece {
-  0% {
-    transform: translate(-50%, -50%) rotate(0deg) scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(
-      calc(-50% + var(--cx, 0px)),
-      calc(-50% + var(--cy, -80px))
-    ) rotate(540deg) scale(0.3);
-    opacity: 0;
-  }
+  0%   { transform: translate(-50%,-50%) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--cx,0px)),calc(-50% + var(--cy,-80px))) rotate(540deg) scale(0.3); opacity: 0; }
 }
 
-/* Barre de progression — pulse quand CV complet */
 @keyframes completePulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 123, 54, 0.4); }
-  50%       { box-shadow: 0 0 0 5px rgba(244, 123, 54, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232,67,30,0.4); }
+  50%       { box-shadow: 0 0 0 5px rgba(232,67,30,0); }
 }
 .bar-complete { animation: completePulse 2s ease-in-out infinite; }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   CONFETTIS PLEIN ÉCRAN — pluie après téléchargement PDF
-═══════════════════════════════════════════════════════════════════════════ */
-
-/* Chute + dérive latérale + rotation — utilise des CSS custom props */
 @keyframes confettiFall {
-  0% {
-    transform: translateY(0) translateX(0) rotate(0deg);
-    opacity: 1;
-  }
-  75% { opacity: 1; }
-  100% {
-    transform:
-      translateY(108vh)
-      translateX(var(--confetti-drift, 0px))
-      rotate(var(--confetti-spin, 720deg));
-    opacity: 0;
-  }
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+  75%  { opacity: 1; }
+  100% { transform: translateY(108vh) translateX(var(--confetti-drift,0px)) rotate(var(--confetti-spin,720deg)); opacity: 0; }
 }
 
-/* Pop d'entrée de la carte de célébration */
 @keyframes celebrationPop {
   0%   { transform: scale(0.6) translateY(20px); opacity: 0; }
   60%  { transform: scale(1.04) translateY(-3px); opacity: 1; }
   100% { transform: scale(1) translateY(0); opacity: 1; }
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   MASCOTTE FOURMIX — animations de progression
-═══════════════════════════════════════════════════════════════════════════ */
-
-/* Rebond joyeux au changement d'état */
 @keyframes mascotBounce {
   0%   { transform: translateY(0)     rotate(0deg); }
   18%  { transform: translateY(-11px) rotate(-4deg); }
@@ -340,7 +412,6 @@ body {
   100% { transform: translateY(0)     rotate(0deg); }
 }
 
-/* Apparition de la bulle mobile */
 @keyframes mascotFadeIn {
   from { opacity: 0; transform: translateY(8px) scale(0.96); }
   to   { opacity: 1; transform: translateY(0)   scale(1); }
@@ -349,4 +420,19 @@ body {
 @keyframes slideDown {
   from { opacity: 0; transform: translateY(-8px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-enter { animation: slideDown 0.25s ease-out; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACCESSIBILITÉ — préférence reduced-motion
+═══════════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .zine-tag,
+  .zine-card { transform: none !important; }
+  .zine-cta:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .btn-icon:hover { transform: none !important; }
+  .template-card:not(.template-selected):hover { transform: none !important; }
 }

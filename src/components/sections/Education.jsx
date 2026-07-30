@@ -8,8 +8,10 @@ const emptyEntry = () => ({
   id: createId(),
   degree: '',
   school: '',
+  location: '',
   startDate: '',
   endDate: '',
+  description: '',
 })
 
 export default function Education({ data, onChange }) {
@@ -58,7 +60,7 @@ export default function Education({ data, onChange }) {
                   onChange={e => updateEntry(entry.id, 'degree', e.target.value)}
                 />
               </div>
-              <div className="sm:col-span-2">
+              <div>
                 <label className={label}>Établissement</label>
                 <input
                   type="text"
@@ -66,6 +68,18 @@ export default function Education({ data, onChange }) {
                   placeholder="Université Paris-Saclay"
                   value={entry.school}
                   onChange={e => updateEntry(entry.id, 'school', e.target.value)}
+                />
+              </div>
+              <div>
+                <label className={label}>
+                  Lieu <span className="text-gray-400 font-normal text-xs">(optionnel)</span>
+                </label>
+                <input
+                  type="text"
+                  className={input}
+                  placeholder="Orsay (91)"
+                  value={entry.location || ''}
+                  onChange={e => updateEntry(entry.id, 'location', e.target.value)}
                 />
               </div>
               <div>
@@ -88,6 +102,20 @@ export default function Education({ data, onChange }) {
                   onChange={e => updateEntry(entry.id, 'endDate', e.target.value)}
                 />
               </div>
+            </div>
+
+            <div>
+              <label className={label}>
+                Description{' '}
+                <span className="text-gray-400 font-normal text-xs">— options, spécialités, mention… une ligne = un point</span>
+              </label>
+              <textarea
+                rows={3}
+                className={`${input} resize-none`}
+                placeholder={`Spécialités Maths et NSI\nMention Bien\nProjet de fin d'année : application de gestion de stock`}
+                value={entry.description || ''}
+                onChange={e => updateEntry(entry.id, 'description', e.target.value)}
+              />
             </div>
           </div>
         ))}

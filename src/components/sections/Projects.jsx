@@ -7,6 +7,8 @@ const label = 'block text-sm font-medium text-gray-700 mb-1.5'
 const emptyEntry = () => ({
   id: createId(),
   name: '',
+  role: '',
+  location: '',
   description: '',
   link: '',
 })
@@ -57,12 +59,42 @@ export default function Projects({ data, onChange }) {
               />
             </div>
 
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className={label}>
+                  Ton rôle <span className="text-gray-400 font-normal text-xs">(optionnel)</span>
+                </label>
+                <input
+                  type="text"
+                  className={input}
+                  placeholder="Fondateur · Responsable marketing · Développeur"
+                  value={entry.role || ''}
+                  onChange={e => updateEntry(entry.id, 'role', e.target.value)}
+                />
+              </div>
+              <div>
+                <label className={label}>
+                  Lieu <span className="text-gray-400 font-normal text-xs">(optionnel)</span>
+                </label>
+                <input
+                  type="text"
+                  className={input}
+                  placeholder="Nantes · À distance"
+                  value={entry.location || ''}
+                  onChange={e => updateEntry(entry.id, 'location', e.target.value)}
+                />
+              </div>
+            </div>
+
             <div>
-              <label className={label}>Description courte</label>
+              <label className={label}>
+                Description{' '}
+                <span className="text-gray-400 font-normal text-xs">— une ligne = un point</span>
+              </label>
               <textarea
-                rows={2}
+                rows={3}
                 className={`${input} resize-none`}
-                placeholder="Application web permettant de gérer ses finances personnelles avec visualisation en temps réel."
+                placeholder={`Application web de gestion de finances personnelles\nVisualisation des dépenses en temps réel\nDéveloppée en React, déployée sur Vercel`}
                 value={entry.description}
                 onChange={e => updateEntry(entry.id, 'description', e.target.value)}
               />

@@ -4,6 +4,10 @@
 ─────────────────────────────────────────────────────────────────────────── */
 import { useState, useEffect } from 'react'
 import { templateMap } from '../templates/templateMap'
+import { TEMPLATES } from './TemplateSelector'
+
+/* Largeur A4 de référence : tous les modèles sont dessinés à cette largeur. */
+const A4_WIDTH_PX = 794
 
 /* ── Palette et générateur de confettis ─────────────────────────────────── */
 const CONFETTI_COLORS = [
@@ -35,11 +39,36 @@ function generateConfetti(count = 90) {
   })
 }
 
-export default function CVPreview({ cvData, template, onBack, accentColor, fontScale }) {
+export default function CVPreview({ cvData, template, onTemplateChange, onBack, accentColor, fontScale, bulletStyle, photoEnabled, sectionOrder = [] }) {
   const [isExporting,    setIsExporting]    = useState(false)
   const [showCelebration, setShowCelebration] = useState(false)
 
   const TemplateComponent = templateMap[template] || templateMap.moderne
+
+  /* ── Navigation entre modèles sans quitter l'aperçu ──────────────────────
+     Les flèches font défiler la liste en boucle : on peut comparer tous les
+     rendus avec ses propres données avant de télécharger. */
+  const templateIdx  = Math.max(0, TEMPLATES.findIndex(t => t.id === template))
+  const currentName  = TEMPLATES[templateIdx]?.name || 'Moderne'
+  const canSwitch    = typeof onTemplateChange === 'function' && TEMPLATES.length > 1
+
+  const switchTemplate = dir => {
+    if (!canSwitch) return
+    const next = (templateIdx + dir + TEMPLATES.length) % TEMPLATES.length
+    onTemplateChange(TEMPLATES[next].id)
+  }
+
+  /* Flèches ← → du clavier : même geste que les boutons */
+  useEffect(() => {
+    if (!canSwitch) return
+    const onKey = e => {
+      if (e.target.matches?.('input, textarea, select')) return
+      if (e.key === 'ArrowLeft')  switchTemplate(-1)
+      if (e.key === 'ArrowRight') switchTemplate(1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
 
   const handleDownload = async () => {
     if (!window.html2pdf) {
@@ -52,19 +81,43 @@ export default function CVPreview({ cvData, template, onBack, accentColor, fontS
     const firstName = cvData.personal.firstName || 'Mon'
     const lastName  = cvData.personal.lastName  || 'CV'
 
+    /* 794 px = 210 mm (largeur A4).
+       La hauteur exacte ne suffit pas : html2pdf calcule la hauteur de page en
+       pixels avec un Math.floor. Dès que la conversion tombe sur une fraction
+       (tout CV dont le contenu dépasse 1123 px, donc la plupart des CV bien
+       remplis), la page devient 1 px trop courte et une 2ᵉ page vide apparaît.
+       On ajoute donc 0,3 mm — invisible à l'œil, mais assez pour que l'arrondi
+       vers le bas couvre toujours le contenu. */
+    const PAGE_SAFETY_MM = 0.3
     const contentHeightPx = source.scrollHeight
-    const contentHeightMm = Math.ceil(contentHeightPx * (210 / 794))
+    const contentHeightMm = contentHeightPx * (210 / A4_WIDTH_PX) + PAGE_SAFETY_MM
 
     const opt = {
       margin: 0,
       filename: `CV-${firstName}-${lastName}.pdf`,
       image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true, logging: false },
+      html2canvas: { scale: 2, useCORS: true, logging: false, backgroundColor: '#ffffff' },
       jsPDF: { unit: 'mm', format: [210, contentHeightMm], orientation: 'portrait' },
     }
 
     try {
-      await window.html2pdf().set(opt).from(source).save()
+      /* ── Correction du cadrage horizontal ────────────────────────────────
+         html2pdf construit son conteneur de capture en millimètres
+         (210.002 mm ≈ 793,7 px) puis le centre avec « margin: auto ».
+         Nos modèles font exactement 794 px : ils débordaient de 0,3 px et le
+         centrage décalait tout le CV d'environ 7 px vers la droite, d'où la
+         bande blanche visible à gauche sur les modèles à colonne colorée.
+         On impose donc au conteneur la largeur réelle en pixels, sans
+         centrage : le CV retombe pile à x = 0. */
+      const pdf = await window.html2pdf().set(opt).from(source)
+        .toContainer()
+        .then(function fixContainerWidth() {
+          this.prop.container.style.width  = A4_WIDTH_PX + 'px'
+          this.prop.container.style.margin = '0'
+        })
+        .toCanvas().toImg().toPdf().get('pdf')
+
+      pdf.save(opt.filename)
       setShowCelebration(true)
     } catch (err) {
       console.error('Erreur lors de la génération du PDF :', err)
@@ -90,9 +143,25 @@ export default function CVPreview({ cvData, template, onBack, accentColor, fontS
             <span className="sm:hidden">Retour</span>
           </button>
 
-          <p className="text-sm font-extrabold text-walnut hidden sm:block">
-            Prévisualisation du CV
-          </p>
+          {/* ── Changement de modèle sans quitter l'aperçu ────────── */}
+          {canSwitch ? (
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <TemplateArrow dir="prev" onClick={() => switchTemplate(-1)} />
+              <div className="text-center min-w-0 px-1">
+                <p className="text-[9px] font-bold text-driftwood uppercase tracking-wider leading-none">
+                  Modèle {templateIdx + 1}/{TEMPLATES.length}
+                </p>
+                <p className="text-sm font-extrabold text-walnut truncate leading-tight mt-1">
+                  {currentName}
+                </p>
+              </div>
+              <TemplateArrow dir="next" onClick={() => switchTemplate(1)} />
+            </div>
+          ) : (
+            <p className="text-sm font-extrabold text-walnut hidden sm:block">
+              Prévisualisation du CV
+            </p>
+          )}
 
           {/* Télécharger */}
           <button
@@ -126,9 +195,15 @@ export default function CVPreview({ cvData, template, onBack, accentColor, fontS
       <div className="flex-1 flex flex-col justify-center items-center py-8 px-4">
         <div style={{ boxShadow: '0 8px 40px rgba(58, 51, 43, 0.18)', borderRadius: '4px' }}>
           <div id="cv-to-print" style={{ width: '794px', background: '#fff' }}>
-            <TemplateComponent cvData={cvData} accentColor={accentColor} fontScale={fontScale} />
+            <TemplateComponent cvData={cvData} accentColor={accentColor} fontScale={fontScale} bulletStyle={bulletStyle} photoEnabled={photoEnabled} sectionOrder={sectionOrder} />
           </div>
         </div>
+
+        {canSwitch && (
+          <p className="mt-4 text-xs text-driftwood font-semibold text-center">
+            Utilise les flèches en haut (ou ← → au clavier) pour voir ton CV dans un autre modèle.
+          </p>
+        )}
       </div>
 
       {/* ── Célébration ─────────────────────────────────────────── */}
@@ -139,6 +214,27 @@ export default function CVPreview({ cvData, template, onBack, accentColor, fontS
         />
       )}
     </div>
+  )
+}
+
+/* ── Flèche de navigation entre modèles ─────────────────────────────────── */
+function TemplateArrow({ dir, onClick }) {
+  const label = dir === 'prev' ? 'Modèle précédent' : 'Modèle suivant'
+  return (
+    <button
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className="w-9 h-9 flex-shrink-0 flex items-center justify-center rounded-xl border border-warmtan bg-warmbeige text-walnut hover:bg-cream hover:border-rust hover:text-rust active:scale-90 transition-all duration-150"
+    >
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.8}>
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d={dir === 'prev' ? 'M15 19l-7-7 7-7' : 'M9 5l7 7-7 7'}
+        />
+      </svg>
+    </button>
   )
 }
 

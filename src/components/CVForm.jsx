@@ -3,7 +3,7 @@
    Design : palette beige/orange, typo Nunito, boutons Duolingo pressables.
 ─────────────────────────────────────────────────────────────────────────── */
 import { useRef, useState, useEffect } from 'react'
-import TemplateSelector from './TemplateSelector'
+import TemplateSelector, { TEMPLATES } from './TemplateSelector'
 import PersonalInfo     from './sections/PersonalInfo'
 import Summary          from './sections/Summary'
 import Experience       from './sections/Experience'
@@ -12,16 +12,49 @@ import Skills           from './sections/Skills'
 import Projects         from './sections/Projects'
 import Certifications   from './sections/Certifications'
 import Languages        from './sections/Languages'
+import Qualities        from './sections/Qualities'
+import Extracurricular  from './sections/Extracurricular'
+import CustomSections   from './sections/CustomSections'
+import { SectionReorderProvider } from './sections/SectionReorderContext'
+import CVImport          from './CVImport'
 import LivePreviewPanel  from './LivePreviewPanel'
 import Footer            from './Footer'
 import CVProgressBar     from './CVProgressBar'
 import CVStyleControls   from './CVStyleControls'
 import AntMascot         from './AntMascot'
 
-export default function CVForm({ cvData, updateSection, template, setTemplate, onPreview, onNavigate, accentColor, setAccentColor, fontScale, setFontScale }) {
+export default function CVForm({ cvData, updateSection, template, onSelectTemplate, onChangeTemplate, onPreview, onNavigate, accentColor, setAccentColor, fontScale, setFontScale, bulletStyle, setBulletStyle, sectionOrder = [], setSectionOrder, onImport, templateChosen, highlightSelected }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef       = useRef(null)
   const formAnchorRef = useRef(null)
+
+  const moveSection = (key, dir) => {
+    setSectionOrder(prev => {
+      const idx = prev.indexOf(key)
+      if (idx === -1) return prev
+      const next = [...prev]
+      const swapIdx = idx + dir
+      if (swapIdx < 0 || swapIdx >= next.length) return prev
+      ;[next[idx], next[swapIdx]] = [next[swapIdx], next[idx]]
+      return next
+    })
+  }
+
+  const renderSection = key => {
+    switch (key) {
+      case 'summary':        return <Summary        data={cvData.summary}         onChange={v => updateSection('summary',         v)} />
+      case 'experience':     return <Experience     data={cvData.experience}      onChange={v => updateSection('experience',      v)} />
+      case 'education':      return <Education      data={cvData.education}       onChange={v => updateSection('education',       v)} />
+      case 'skills':         return <Skills         data={cvData.skills}          onChange={v => updateSection('skills',          v)} />
+      case 'qualities':      return <Qualities      data={cvData.qualities}       onChange={v => updateSection('qualities',       v)} />
+      case 'projects':       return <Projects       data={cvData.projects}        onChange={v => updateSection('projects',        v)} />
+      case 'certifications': return <Certifications data={cvData.certifications}  onChange={v => updateSection('certifications',  v)} />
+      case 'languages':      return <Languages      data={cvData.languages}       onChange={v => updateSection('languages',       v)} />
+      case 'extracurricular':return <Extracurricular data={cvData.extracurricular} onChange={v => updateSection('extracurricular', v)} />
+      case 'custom':         return <CustomSections data={cvData.custom}          onChange={v => updateSection('custom',          v)} />
+      default: return null
+    }
+  }
 
   /* Fermer le menu si clic en dehors */
   useEffect(() => {
@@ -32,13 +65,7 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
     return () => document.removeEventListener('mousedown', handler)
   }, [])
 
-  /* Sélection de modèle → scroll vers le formulaire */
-  const handleTemplateSelect = id => {
-    setTemplate(id)
-    requestAnimationFrame(() => {
-      formAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    })
-  }
+  const currentTemplate = TEMPLATES.find(t => t.id === template)
 
   const navigate = page => { setMenuOpen(false); onNavigate(page) }
 
@@ -73,7 +100,8 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
           {/* Actions droite */}
           <div className="flex items-center gap-2">
 
-            {/* CTA principal — orange pressable */}
+            {/* CTA principal — masqué tant qu'aucun modèle n'est choisi */}
+            {templateChosen && (
             <button onClick={onPreview} className="btn-primary text-[13px] sm:text-sm px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl">
               <svg className="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -81,6 +109,7 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
               <span className="hidden sm:inline">Télécharger le PDF</span>
               <span className="sm:hidden font-extrabold">PDF</span>
             </button>
+            )}
 
             {/* Menu hamburger */}
             <div className="relative" ref={menuRef}>
@@ -114,6 +143,37 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
         </div>
       </header>
 
+      {/* ══ ÉTAPE 1 — CHOIX DU MODÈLE ══════════════════════════════
+          Écran pleine largeur : les aperçus sont grands et lisibles.
+          Ni progression, ni couleurs, ni taille de police tant que
+          l'utilisateur n'a pas choisi son modèle.
+      ══════════════════════════════════════════════════════════════ */}
+      {!templateChosen && (
+        <div className="flex-1 overflow-y-auto bg-cream custom-scroll">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-8 py-8 sm:py-12">
+
+            <div className="mb-8 sm:mb-10 text-center">
+              <p className="font-mono uppercase tracking-[0.2em] text-xs text-driftwood mb-2">Étape 1 sur 2</p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-walnut tracking-tight">
+                Choisis ton modèle de CV
+              </h2>
+              <p className="text-sm text-driftwood mt-2 max-w-lg mx-auto">
+                Clique sur un modèle pour commencer. Tu pourras en changer à tout moment.
+              </p>
+            </div>
+
+            <TemplateSelector selected={highlightSelected ? template : null} onSelect={onSelectTemplate} />
+
+            <div className="mt-10">
+              <Footer onNavigate={onNavigate} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ══ ÉTAPE 2 — ÉDITEUR ══════════════════════════════════════ */}
+      {templateChosen && (
+      <>
       {/* ══ PROGRESSION ════════════════════════════════════════════ */}
       <CVProgressBar cvData={cvData} />
 
@@ -123,6 +183,12 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
         fontScale={fontScale}
         onColorChange={setAccentColor}
         onFontScaleChange={setFontScale}
+        bulletStyle={bulletStyle}
+        onBulletStyleChange={setBulletStyle}
+        photo={cvData.personal.photo}
+        photoEnabled={cvData.personal.photoEnabled}
+        onPhotoChange={photo => updateSection('personal', { ...cvData.personal, photo })}
+        onPhotoEnabledChange={enabled => updateSection('personal', { ...cvData.personal, photoEnabled: enabled })}
       />
 
       {/* ══ CORPS : deux colonnes ══════════════════════════════════ */}
@@ -132,23 +198,47 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
         <div className="cv-form-area flex-1 overflow-y-auto bg-cream custom-scroll">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 space-y-6">
 
-            {/* Sélecteur de modèle */}
-            <section>
-              <SectionHeader icon="🎨" title="Choisis ton modèle" />
-              <TemplateSelector selected={template} onSelect={handleTemplateSelect} />
-            </section>
+            {/* Modèle retenu + retour au sélecteur */}
+            <div className="flex items-center gap-3 bg-parchment border border-warmtan rounded-2xl shadow-soft px-4 py-3">
+              <div className="w-9 h-9 rounded-xl bg-warmbeige flex items-center justify-center flex-shrink-0 text-lg border border-warmtan">
+                🎨
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-bold text-driftwood uppercase tracking-wider leading-none">Modèle</p>
+                <p className="text-sm font-extrabold text-walnut truncate mt-1 leading-none">
+                  {currentTemplate?.name || 'Moderne'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onChangeTemplate}
+                className="flex-shrink-0 px-3.5 py-2 rounded-xl border border-warmtan bg-warmbeige text-xs font-bold text-walnut hover:bg-cream hover:border-rust hover:text-rust transition-colors duration-150"
+              >
+                Changer
+              </button>
+            </div>
 
             {/* Ancre de défilement */}
             <div ref={formAnchorRef} style={{ scrollMarginTop: '16px' }} />
 
-            <PersonalInfo   data={cvData.personal}       onChange={v => updateSection('personal',       v)} />
-            <Summary        data={cvData.summary}         onChange={v => updateSection('summary',         v)} />
-            <Experience     data={cvData.experience}      onChange={v => updateSection('experience',      v)} />
-            <Education      data={cvData.education}       onChange={v => updateSection('education',       v)} />
-            <Skills         data={cvData.skills}          onChange={v => updateSection('skills',          v)} />
-            <Projects       data={cvData.projects}        onChange={v => updateSection('projects',        v)} />
-            <Certifications data={cvData.certifications}  onChange={v => updateSection('certifications',  v)} />
-            <Languages      data={cvData.languages}       onChange={v => updateSection('languages',       v)} />
+            {/* Import d'un ancien CV — replié par défaut */}
+            <CVImport cvData={cvData} onApply={onImport} />
+
+            <PersonalInfo data={cvData.personal} onChange={v => updateSection('personal', v)} />
+
+            {sectionOrder.map((key, idx) => (
+              <SectionReorderProvider
+                key={key}
+                value={{
+                  canMoveUp:   idx > 0,
+                  canMoveDown: idx < sectionOrder.length - 1,
+                  onMoveUp:    () => moveSection(key, -1),
+                  onMoveDown:  () => moveSection(key,  1),
+                }}
+              >
+                {renderSection(key)}
+              </SectionReorderProvider>
+            ))}
 
             {/* CTA du bas — grand, orange pressable */}
             <div className="flex justify-center pt-4">
@@ -166,9 +256,11 @@ export default function CVForm({ cvData, updateSection, template, setTemplate, o
 
         {/* Colonne droite : aperçu live (desktop xl+) */}
         <div className="hidden xl:flex xl:flex-col border-l border-warmtan xl:w-[480px] 2xl:w-[540px] flex-shrink-0">
-          <LivePreviewPanel cvData={cvData} template={template} accentColor={accentColor} fontScale={fontScale} />
+          <LivePreviewPanel cvData={cvData} template={template} accentColor={accentColor} fontScale={fontScale} bulletStyle={bulletStyle} photoEnabled={cvData.personal.photoEnabled} sectionOrder={sectionOrder} />
         </div>
       </div>
+      </>
+      )}
 
       {/* Mascotte Fourmix — position fixe, ne perturbe pas le layout */}
       <AntMascot cvData={cvData} />
@@ -191,15 +283,5 @@ function MenuLink({ icon, label, sub, onClick }) {
         <p className="text-xs text-driftwood mt-0.5">{sub}</p>
       </div>
     </button>
-  )
-}
-
-/* ── En-tête de section ───────────────────────────────────────────────────── */
-function SectionHeader({ icon, title }) {
-  return (
-    <div className="flex items-center gap-2.5 mb-4">
-      <span className="text-xl">{icon}</span>
-      <h2 className="text-lg font-extrabold text-walnut tracking-tight">{title}</h2>
-    </div>
   )
 }

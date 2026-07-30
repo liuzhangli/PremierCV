@@ -77,25 +77,28 @@ const PROFILES = [
   { icon: '📝', label: 'Parcoursup' },
 ]
 
-/* ─── Bouton CTA principal — version "très visible" ─────────────────────── */
+/* ─── Bouton CTA principal — version "très visible" ───────────────────────
+   C'est l'action n°1 de la page : il doit se repérer sans lire le texte.
+   Taille et remplissage passent par des classes responsive, pas par un style
+   inline fixe : à 23 px le libellé « Faire mon CV maintenant » déborde d'un
+   écran de 375 px, d'où le palier mobile (19 px) et la pleine largeur.
+─────────────────────────────────────────────────────────────────────────── */
 function BigCTA({ onClick, children }) {
   return (
     <button
       onClick={onClick}
-      className="inline-flex items-center justify-center gap-3 font-extrabold text-white rounded-2xl transition-all duration-100 active:translate-y-[3px]"
+      className="w-full sm:w-auto inline-flex items-center justify-center gap-3 font-extrabold text-white rounded-2xl transition-all duration-100 active:translate-y-[3px] text-[19px] sm:text-[23px] px-7 sm:px-14 py-5 sm:py-6"
       style={{
         background: '#F47B36',
-        fontSize: '17px',
-        padding: '16px 40px',
-        boxShadow: '0 5px 0 #D9621C, 0 10px 32px rgba(244,123,54,0.38)',
+        boxShadow: '0 6px 0 #D9621C, 0 12px 36px rgba(244,123,54,0.40)',
         letterSpacing: '-0.2px',
       }}
       onMouseEnter={e => {
-        e.currentTarget.style.boxShadow = '0 6px 0 #D9621C, 0 14px 40px rgba(244,123,54,0.45)'
+        e.currentTarget.style.boxShadow = '0 7px 0 #D9621C, 0 16px 44px rgba(244,123,54,0.48)'
         e.currentTarget.style.transform = 'translateY(-1px)'
       }}
       onMouseLeave={e => {
-        e.currentTarget.style.boxShadow = '0 5px 0 #D9621C, 0 10px 32px rgba(244,123,54,0.38)'
+        e.currentTarget.style.boxShadow = '0 6px 0 #D9621C, 0 12px 36px rgba(244,123,54,0.40)'
         e.currentTarget.style.transform = 'translateY(0)'
       }}
     >
@@ -172,7 +175,7 @@ export default function LandingPage({ onNavigate }) {
           {/* Boutons CTA */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
             <BigCTA onClick={() => onNavigate('form')}>
-              <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <svg className="w-6 h-6 sm:w-7 sm:h-7 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
               Faire mon CV maintenant
@@ -510,7 +513,7 @@ export default function LandingPage({ onNavigate }) {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <BigCTA onClick={() => onNavigate('form')}>
-              <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <svg className="w-6 h-6 sm:w-7 sm:h-7 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
               Créer mon CV maintenant
