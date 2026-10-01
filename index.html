@@ -55,8 +55,10 @@
       rel="stylesheet"
     />
 
-    <!-- html2pdf.js : génération PDF côté navigateur -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- html2pdf.js n'est plus chargé ici : le bundle fait ~350 Ko et bloquait
+         le rendu de toutes les pages, y compris celles qui ne génèrent aucun
+         PDF. Il est désormais chargé à la demande par src/utils/loadScript.js,
+         au moment où l'utilisateur clique sur « Télécharger ». -->
 
     <!-- Schema.org WebApplication — aide Google à comprendre le site -->
     <script type="application/ld+json">

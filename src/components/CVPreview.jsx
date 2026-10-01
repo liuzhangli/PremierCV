@@ -7,6 +7,7 @@ import { templateMap } from '../templates/templateMap'
 import { TEMPLATES } from './TemplateSelector'
 import A4OverflowWarning from './A4OverflowWarning'
 import { A4_WIDTH_PX, A4_HEIGHT_PX, A4_CAPTURE_HEIGHT_PX, useA4Overflow } from '../utils/a4'
+import { loadHtml2Pdf } from '../utils/loadScript'
 
 /* ── Palette et générateur de confettis ─────────────────────────────────── */
 const CONFETTI_COLORS = [
@@ -75,15 +76,23 @@ export default function CVPreview({ cvData, template, onTemplateChange, onBack, 
   })
 
   const handleDownload = async () => {
-    if (!window.html2pdf) {
-      alert("Le module de génération PDF n'est pas encore chargé. Veuillez patienter et réessayer.")
-      return
-    }
     /* Garde-fou : le bouton est déjà désactivé dans ce cas, mais on ne veut
        en aucun cas produire un PDF avec du contenu coupé. */
     if (isOverflowing) return
 
     setIsExporting(true)
+
+    /* html2pdf est chargé ici, pas au montage : le bouton affiche déjà
+       « Génération… » pendant le téléchargement du bundle. */
+    let html2pdf
+    try {
+      html2pdf = await loadHtml2Pdf()
+    } catch (err) {
+      console.error('Chargement de html2pdf impossible :', err)
+      alert("Le module de génération PDF n'a pas pu être chargé. Vérifie ta connexion et réessaie.")
+      setIsExporting(false)
+      return
+    }
 
     const source    = document.getElementById('cv-to-print')
     const firstName = cvData.personal.firstName || 'Mon'
@@ -119,7 +128,7 @@ export default function CVPreview({ cvData, template, onTemplateChange, onBack, 
          bande blanche visible à gauche sur les modèles à colonne colorée.
          On impose donc au conteneur la largeur réelle en pixels, sans
          centrage : le CV retombe pile à x = 0. */
-      const pdf = await window.html2pdf().set(opt).from(source)
+      const pdf = await html2pdf().set(opt).from(source)
         .toContainer()
         .then(function fixContainerWidth() {
           this.prop.container.style.width  = A4_WIDTH_PX + 'px'

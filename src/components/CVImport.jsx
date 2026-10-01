@@ -12,30 +12,13 @@
 ─────────────────────────────────────────────────────────────────────────── */
 import { useRef, useState } from 'react'
 import { parseCvText } from '../utils/cvParser'
+import { loadScript } from '../utils/loadScript'
 
 const PDFJS_SRC    = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'
 const PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
 const MAMMOTH_SRC  = 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js'
 
 const MAX_SIZE = 10 * 1024 * 1024 // 10 Mo
-
-/* Charge un script CDN une seule fois et résout quand il est prêt. */
-const scriptCache = {}
-function loadScript(src) {
-  if (scriptCache[src]) return scriptCache[src]
-  scriptCache[src] = new Promise((resolve, reject) => {
-    const el = document.createElement('script')
-    el.src = src
-    el.async = true
-    el.onload = () => resolve()
-    el.onerror = () => {
-      delete scriptCache[src]
-      reject(new Error('Chargement impossible : ' + src))
-    }
-    document.head.appendChild(el)
-  })
-  return scriptCache[src]
-}
 
 /* ── Extraction du texte selon le type de fichier ──────────────────────────── */
 
