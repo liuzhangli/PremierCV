@@ -256,7 +256,7 @@ export default function CVForm({ cvData, updateSection, template, onSelectTempla
 
         {/* Colonne droite : aperçu live (desktop xl+) */}
         <div className="hidden xl:flex xl:flex-col border-l border-warmtan xl:w-[480px] 2xl:w-[540px] flex-shrink-0">
-          <LivePreviewPanel cvData={cvData} template={template} accentColor={accentColor} fontScale={fontScale} bulletStyle={bulletStyle} photoEnabled={cvData.personal.photoEnabled} sectionOrder={sectionOrder} />
+          <LivePreviewPanel cvData={cvData} template={template} accentColor={accentColor} fontScale={fontScale} setFontScale={setFontScale} bulletStyle={bulletStyle} photoEnabled={cvData.personal.photoEnabled} sectionOrder={sectionOrder} />
         </div>
       </div>
       </>

@@ -194,6 +194,7 @@ function CVGeneratorApp() {
           onBack={() => navigate('/creer-mon-cv/editeur')}
           accentColor={accentColor}
           fontScale={fontScale}
+          onFontScaleChange={setFontScale}
           bulletStyle={bulletStyle}
           photoEnabled={cvData.personal.photoEnabled}
           sectionOrder={sectionOrder}

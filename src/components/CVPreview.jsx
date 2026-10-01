@@ -2,12 +2,11 @@
    Vue plein écran : aperçu du CV + export PDF.
    Design beige/orange. Célébration avec confettis plein écran après téléchargement.
 ─────────────────────────────────────────────────────────────────────────── */
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { templateMap } from '../templates/templateMap'
 import { TEMPLATES } from './TemplateSelector'
-
-/* Largeur A4 de référence : tous les modèles sont dessinés à cette largeur. */
-const A4_WIDTH_PX = 794
+import A4OverflowWarning from './A4OverflowWarning'
+import { A4_WIDTH_PX, A4_HEIGHT_PX, A4_CAPTURE_HEIGHT_PX, useA4Overflow } from '../utils/a4'
 
 /* ── Palette et générateur de confettis ─────────────────────────────────── */
 const CONFETTI_COLORS = [
@@ -39,11 +38,16 @@ function generateConfetti(count = 90) {
   })
 }
 
-export default function CVPreview({ cvData, template, onTemplateChange, onBack, accentColor, fontScale, bulletStyle, photoEnabled, sectionOrder = [] }) {
+export default function CVPreview({ cvData, template, onTemplateChange, onBack, accentColor, fontScale, onFontScaleChange, bulletStyle, photoEnabled, sectionOrder = [] }) {
   const [isExporting,    setIsExporting]    = useState(false)
   const [showCelebration, setShowCelebration] = useState(false)
 
   const TemplateComponent = templateMap[template] || templateMap.moderne
+
+  /* Le CV doit tenir sur une page : on mesure en continu et on bloque
+     l'export tant que ça déborde, plutôt que de livrer un PDF tronqué. */
+  const printRef = useRef(null)
+  const { isOverflowing, overflowPercent, heightPx } = useA4Overflow(printRef)
 
   /* ── Navigation entre modèles sans quitter l'aperçu ──────────────────────
      Les flèches font défiler la liste en boucle : on peut comparer tous les
@@ -75,29 +79,35 @@ export default function CVPreview({ cvData, template, onTemplateChange, onBack, 
       alert("Le module de génération PDF n'est pas encore chargé. Veuillez patienter et réessayer.")
       return
     }
+    /* Garde-fou : le bouton est déjà désactivé dans ce cas, mais on ne veut
+       en aucun cas produire un PDF avec du contenu coupé. */
+    if (isOverflowing) return
+
     setIsExporting(true)
 
     const source    = document.getElementById('cv-to-print')
     const firstName = cvData.personal.firstName || 'Mon'
     const lastName  = cvData.personal.lastName  || 'CV'
 
-    /* 794 px = 210 mm (largeur A4).
-       La hauteur exacte ne suffit pas : html2pdf calcule la hauteur de page en
-       pixels avec un Math.floor. Dès que la conversion tombe sur une fraction
-       (tout CV dont le contenu dépasse 1123 px, donc la plupart des CV bien
-       remplis), la page devient 1 px trop courte et une 2ᵉ page vide apparaît.
-       On ajoute donc 0,3 mm — invisible à l'œil, mais assez pour que l'arrondi
-       vers le bas couvre toujours le contenu. */
-    const PAGE_SAFETY_MM = 0.3
-    const contentHeightPx = source.scrollHeight
-    const contentHeightMm = contentHeightPx * (210 / A4_WIDTH_PX) + PAGE_SAFETY_MM
-
+    /* ── Toujours exactement une page A4 ─────────────────────────────────────
+       Le format est figé à 210 × 297 mm : un CV tient sur une page, jamais
+       davantage. La capture est bornée à A4_CAPTURE_HEIGHT_PX (1122 px) car
+       html2pdf déduit la hauteur de page en pixels avec un Math.floor —
+       1123 px donnaient 1 px de trop et une deuxième page blanche. Le pixel
+       retiré tombe dans la marge basse du modèle, il n'emporte aucun texte. */
     const opt = {
       margin: 0,
       filename: `CV-${firstName}-${lastName}.pdf`,
       image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true, logging: false, backgroundColor: '#ffffff' },
-      jsPDF: { unit: 'mm', format: [210, contentHeightMm], orientation: 'portrait' },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        logging: false,
+        backgroundColor: '#ffffff',
+        height: A4_CAPTURE_HEIGHT_PX,
+        windowHeight: A4_CAPTURE_HEIGHT_PX,
+      },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
     }
 
     try {
@@ -163,11 +173,12 @@ export default function CVPreview({ cvData, template, onTemplateChange, onBack, 
             </p>
           )}
 
-          {/* Télécharger */}
+          {/* Télécharger — bloqué tant que le CV déborde de la page */}
           <button
             onClick={handleDownload}
-            disabled={isExporting}
-            className="btn-primary text-sm px-5 py-2.5 rounded-xl gap-2"
+            disabled={isExporting || isOverflowing}
+            title={isOverflowing ? 'Ton CV dépasse une page A4 : réduis la taille du texte' : undefined}
+            className={`btn-primary text-sm px-5 py-2.5 rounded-xl gap-2 ${isOverflowing ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
             {isExporting ? (
               <>
@@ -189,14 +200,47 @@ export default function CVPreview({ cvData, template, onTemplateChange, onBack, 
         </div>
       </div>
 
+      {/* ── Alerte dépassement de page ──────────────────────────── */}
+      {isOverflowing && (
+        <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-4">
+          <A4OverflowWarning
+            overflowPercent={overflowPercent}
+            heightPx={heightPx}
+            fontScale={fontScale}
+            onFontScaleChange={onFontScaleChange}
+          />
+        </div>
+      )}
+
       {/* ── Aperçu du CV ────────────────────────────────────────── */}
       {/* flex-1 flex-col justify-center : centre verticalement le CV quand il est court,
           laisse défiler naturellement quand il dépasse la hauteur du viewport */}
       <div className="flex-1 flex flex-col justify-center items-center py-8 px-4">
-        <div style={{ boxShadow: '0 8px 40px rgba(58, 51, 43, 0.18)', borderRadius: '4px' }}>
-          <div id="cv-to-print" style={{ width: '794px', background: '#fff' }}>
+        <div style={{ position: 'relative', boxShadow: '0 8px 40px rgba(58, 51, 43, 0.18)', borderRadius: '4px' }}>
+          <div id="cv-to-print" ref={printRef} style={{ width: '794px', background: '#fff' }}>
             <TemplateComponent cvData={cvData} accentColor={accentColor} fontScale={fontScale} bulletStyle={bulletStyle} photoEnabled={photoEnabled} sectionOrder={sectionOrder} />
           </div>
+
+          {/* Repère « fin de la page A4 » : montre exactement ce qui déborde.
+              pointer-events: none pour ne pas gêner la sélection du texte. */}
+          {isOverflowing && (
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute', left: 0, right: 0, top: A4_HEIGHT_PX + 'px',
+                borderTop: '2px dashed #E8431E', pointerEvents: 'none',
+              }}
+            >
+              <span style={{
+                position: 'absolute', right: 0, top: '4px',
+                background: '#E8431E', color: '#fff',
+                fontSize: '11px', fontWeight: 800, padding: '2px 8px',
+                borderRadius: '0 0 6px 6px', whiteSpace: 'nowrap',
+              }}>
+                Fin de la page A4
+              </span>
+            </div>
+          )}
         </div>
 
         {canSwitch && (
