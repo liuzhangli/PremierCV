@@ -20,4 +20,4 @@ export function render(path) {
   )
 }
 
-export { ROUTE_META } from './data/routeMeta'
+export { ROUTE_META, SITE_URL } from './data/routeMeta'

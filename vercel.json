@@ -1,3 +1,40 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/" }]
+  "redirects": [
+    {
+      "source": "/modele-cv-lyceen",
+      "destination": "/cv-lyceen",
+      "permanent": true
+    },
+    {
+      "source": "/modele-cv-parcoursup",
+      "destination": "/cv-parcoursup",
+      "permanent": true
+    },
+    {
+      "source": "/modele-cv-alternance",
+      "destination": "/cv-alternance",
+      "permanent": true
+    },
+    {
+      "source": "/modele-cv-bts",
+      "destination": "/cv-bts",
+      "permanent": true
+    },
+    {
+      "source": "/modele-cv-job-etudiant",
+      "destination": "/cv-job-etudiant",
+      "permanent": true
+    },
+    {
+      "source": "/modele-cv-premier-emploi",
+      "destination": "/cv-premier-emploi",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
+  ]
 }

@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url'
 const root    = join(dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = join(root, 'dist')
 
-const { render, ROUTE_META } = await import(
+const { render, ROUTE_META, SITE_URL } = await import(
   new URL('../dist-ssr/entry-server.js', import.meta.url).href
 )
 
@@ -132,6 +132,47 @@ for (const meta of ROUTE_META) {
 }
 
 console.log(`\nPrérendu : ${written}/${ROUTE_META.length} routes écrites.`)
+
+/* ── sitemap.xml ──────────────────────────────────────────────────────────
+   Généré depuis la même liste que le prérendu : une route prérendue est au
+   sitemap, et rien d'autre ne peut s'y glisser. Fini la liste tenue à la
+   main dans public/, qui avait déjà dix URLs de retard.
+
+   lastmod porte la date du build : c'est la date de dernière publication de
+   la page, la seule information fiable dont on dispose ici.
+─────────────────────────────────────────────────────────────────────────── */
+const lastmod = new Date().toISOString().slice(0, 10)
+
+const urls = ROUTE_META.map(meta => [
+  '  <url>',
+  `    <loc>${meta.canonical}</loc>`,
+  `    <lastmod>${lastmod}</lastmod>`,
+  `    <changefreq>${meta.changefreq ?? 'monthly'}</changefreq>`,
+  `    <priority>${meta.priority ?? '0.8'}</priority>`,
+  '  </url>',
+].join('\n')).join('\n\n')
+
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  '',
+  urls,
+  '',
+  '</urlset>',
+  '',
+].join('\n')
+
+writeFileSync(join(distDir, 'sitemap.xml'), sitemap, 'utf8')
+console.log(`Sitemap : ${ROUTE_META.length} URLs.`)
+
+/* robots.txt est écrit ici aussi, pour que la directive Sitemap ne puisse
+   pas pointer vers un fichier que le build ne produirait plus. */
+writeFileSync(
+  join(distDir, 'robots.txt'),
+  ['User-agent: *', 'Allow: /', '', `Sitemap: ${SITE_URL}/sitemap.xml`, ''].join('\n'),
+  'utf8'
+)
+console.log('robots.txt écrit.')
 
 /* Un échec doit casser le build : mieux vaut un déploiement rouge qu'une page
    silencieusement vide en production. */
