@@ -1235,6 +1235,79 @@ export const SEO_PAGES = [
     ],
     related: ['cv-sans-experience', 'cv-animateur-bafa', 'cv-premier-emploi', 'cv-etudiant'],
   },
+
+  /* ── Modèle CV STMG ───────────────────────────────────────────
+     Seul slug en /modele-cv-* : c'est le seul sujet de la série qui
+     n'avait pas déjà sa page. Les six autres redirigent en 301 vers
+     leur page /cv-* existante (voir vercel.json).
+  ──────────────────────────────────────────────────────────────── */
+  {
+    slug:        'modele-cv-stmg',
+    template:    'stmg',
+    title:       'Modèle CV STMG gratuit – Exemple pour lycéen en filière STMG | PremierCV',
+    description: "Modèle de CV STMG gratuit à remplir en ligne. Exemple, conseils et rubriques adaptés à la filière Sciences et Technologies du Management et de la Gestion. PDF immédiat, sans inscription.",
+    h1:          'Modèle de CV STMG — Valoriser sa filière gestion et management',
+    badge:       'STMG • Première et Terminale',
+    intro: [
+      "La filière STMG — Sciences et Technologies du Management et de la Gestion — forme chaque année des dizaines de milliers de lycéens aux métiers de la gestion, du commerce, de la communication et des ressources humaines. Pourtant, au moment de rédiger un CV, beaucoup d'élèves ne savent pas quoi en dire et se contentent d'écrire « Terminale STMG » sur une ligne.",
+      "C'est dommage, parce que cette filière t'apprend des choses très concrètes qu'un recruteur comprend immédiatement : lire un compte de résultat, construire un budget prévisionnel, bâtir un plan de communication, utiliser un tableur sérieusement. Ce sont des compétences professionnelles, pas des matières scolaires, et elles méritent d'apparaître comme telles.",
+      "Ce modèle de CV STMG est gratuit, se remplit en quelques minutes et se télécharge en PDF sans créer de compte. Il est pensé pour trois situations : trouver un stage, décrocher un job étudiant ou une alternance, et accompagner un dossier Parcoursup vers un BTS ou un BUT.",
+    ],
+    whatToInclude: {
+      title: 'Que mettre dans un CV STMG ?',
+      intro: "Le réflexe à avoir : traduire chaque élément de ta scolarité en compétence utilisable par une entreprise. Voici les rubriques qui comptent vraiment.",
+      items: [
+        { label: 'Ta spécialité de Terminale', desc: "STMG se décline en quatre enseignements spécifiques : Gestion et Finance, Mercatique, Ressources Humaines et Communication, et Systèmes d'Information de Gestion. Écris le tien en toutes lettres : c'est lui qui dit à un recruteur si ton profil colle au poste." },
+        { label: 'Ton projet de spécialité', desc: "L'étude de gestion de Première et le projet de Terminale sont de vrais travaux, souvent menés en groupe, sur une organisation réelle. Indique le sujet, ta part du travail et ce que tu en as tiré. C'est souvent la ligne la plus intéressante du CV d'un lycéen." },
+        { label: 'Tes outils de gestion', desc: "Tableur (formules, tableaux croisés dynamiques, graphiques), logiciel de comptabilité, PGI, outils de création visuelle comme Canva, suite collaborative. Nomme les logiciels plutôt que d'écrire « informatique »." },
+        { label: 'Tes stages et petits boulots', desc: "Stage de seconde, job d'été, vente sur un marché, baby-sitting, aide dans l'entreprise familiale. Dans les métiers du commerce et de la gestion, toute expérience de contact client ou de manipulation d'argent compte." },
+        { label: 'Tes engagements au lycée', desc: "Délégué de classe, membre du conseil de vie lycéenne, trésorier d'une association sportive, participation à une mini-entreprise ou à un concours comme les Olympiades du management. Ce sont des preuves de responsabilité, pas des loisirs." },
+        { label: 'Tes langues et ton niveau réel', desc: "L'anglais est central en STMG, et l'anglais commercial encore plus. Indique un niveau honnête, avec le cadre européen si tu le connais, et mentionne une certification si tu en as une." },
+      ],
+    },
+    hookExample: {
+      title: "Exemples de phrase d'accroche pour un CV STMG",
+      examples: [
+        "Élève de Terminale STMG spécialité Mercatique, passionnée par la communication digitale et autonome sur Canva et les réseaux sociaux, je recherche un stage en agence ou en service marketing.",
+        "Lycéen en Première STMG, à l'aise avec les chiffres et déjà expérimenté en caisse grâce à deux étés en supermarché, je recherche un job étudiant le week-end dans le commerce.",
+        "Élève de Terminale STMG spécialité Gestion et Finance, trésorier de l'association sportive de mon lycée, je candidate en BTS Comptabilité et Gestion pour me former au métier de collaborateur comptable.",
+        "Élève de Terminale STMG spécialité Ressources Humaines et Communication, déléguée de classe deux années de suite et à l'écoute, je recherche une alternance en assistanat RH à partir de septembre.",
+      ],
+    },
+    skills: {
+      title: 'Compétences à valoriser sur un CV STMG',
+      items: [
+        'Maîtrise avancée du tableur : formules, tableaux croisés dynamiques, graphiques',
+        'Lecture et interprétation de documents comptables simples',
+        "Construction d'un budget et suivi d'un prévisionnel",
+        'Bases du marketing : étude de marché, segmentation, plan de communication',
+        'Communication écrite et orale en contexte professionnel',
+        'Travail en groupe sur un projet mené de bout en bout',
+        "Anglais appliqué au monde de l'entreprise",
+        'Organisation, rigueur et respect des échéances',
+      ],
+    },
+    mistakes: {
+      title: 'Erreurs à éviter sur un CV STMG',
+      items: [
+        { label: 'Écrire « STMG » sans préciser la spécialité', desc: "Un profil Gestion et Finance et un profil Mercatique n'intéressent pas les mêmes employeurs. Sans la spécialité, ton CV ne dit presque rien de toi." },
+        { label: 'Présenter la filière comme un choix par défaut', desc: "STMG traîne une réputation injuste, et certains élèves la minimisent eux-mêmes. Assume-la : c'est une formation à la gestion et au management, dis-le dans ces termes." },
+        { label: 'Transformer le CV en bulletin scolaire', desc: "Lister des matières n'apprend rien à un recruteur. Traduis-les en savoir-faire : « construction d'un budget prévisionnel » parle, « management des organisations » beaucoup moins." },
+        { label: 'Oublier le projet de spécialité', desc: "C'est le seul travail long et autonome de ta scolarité. Le passer sous silence, c'est se priver de l'argument le plus concret du CV." },
+        { label: 'Surestimer son niveau en bureautique', desc: "Annoncer « Excel avancé » quand on sait faire une somme se voit en trente secondes lors d'un test pratique. Reste précis sur ce que tu sais vraiment faire." },
+        { label: 'Négliger la mise en forme', desc: "En gestion et en communication, la présentation d'un document fait partie du métier. Un CV mal aligné envoie un signal involontaire au recruteur." },
+      ],
+    },
+    faq: [
+      { q: 'Que veut dire STMG exactement ?', a: "Sciences et Technologies du Management et de la Gestion. C'est l'une des filières technologiques du lycée, orientée vers l'entreprise : gestion, comptabilité, marketing, ressources humaines et systèmes d'information." },
+      { q: 'Quelle spécialité STMG mettre en avant sur son CV ?', a: "Le choix se fait en Terminale, parmi Gestion et Finance, Mercatique, Ressources Humaines et Communication, et Systèmes d'Information de Gestion. Sur le CV, indique simplement la tienne et adapte plutôt ta phrase d'accroche au poste visé." },
+      { q: 'Peut-on faire un CV STMG sans aucune expérience ?', a: "Oui, et c'est le cas de la majorité des élèves. Ta formation, ton projet de spécialité, tes engagements au lycée et tes centres d'intérêt suffisent à remplir une page utile. Personne n'attend un parcours professionnel à 17 ans." },
+      { q: 'Quelles études après un bac STMG ?', a: "Principalement des BTS (MCO, NDRC, GPME, CG, SIO, Communication) et des BUT (GEA, TC, Information-Communication), mais aussi des licences, des écoles de commerce post-bac et des classes préparatoires ECT réservées aux bacheliers technologiques." },
+      { q: 'Faut-il joindre un CV à son dossier Parcoursup ?', a: "Parcoursup comporte une rubrique « Activités et centres d'intérêt » qui tient ce rôle. Certaines formations demandent en plus un CV en pièce jointe : prépare-le, il te servira de toute façon pour tes recherches de stage et d'alternance." },
+      { q: 'Quel modèle de CV choisir quand on est en STMG ?', a: "Le modèle « STMG » de PremierCV est conçu pour cette filière : sobre, structuré, orienté entreprise. Les modèles « Parcoursup » et « Lycée Pro » conviennent aussi, selon que tu candidates à une formation ou à un employeur." },
+    ],
+    related: ['cv-bts', 'cv-lyceen', 'cv-parcoursup', 'cv-alternance'],
+  },
 ]
 
 /* ── Table de correspondance slug → données ────────────────────────────── */
@@ -1262,4 +1335,5 @@ export const SEO_PAGE_LABELS = {
   'cv-animateur-bafa':'CV Animateur BAFA',
   'cv-interim':       'CV Intérim',
   'cv-service-civique': 'CV Service Civique',
+  'modele-cv-stmg':     'Modèle CV STMG',
 }
