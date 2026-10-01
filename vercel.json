@@ -3,32 +3,32 @@
     {
       "source": "/modele-cv-lyceen",
       "destination": "/cv-lyceen",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/modele-cv-parcoursup",
       "destination": "/cv-parcoursup",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/modele-cv-alternance",
       "destination": "/cv-alternance",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/modele-cv-bts",
       "destination": "/cv-bts",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/modele-cv-job-etudiant",
       "destination": "/cv-job-etudiant",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/modele-cv-premier-emploi",
       "destination": "/cv-premier-emploi",
-      "permanent": true
+      "statusCode": 301
     }
   ],
   "rewrites": [
