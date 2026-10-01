@@ -4,76 +4,10 @@
    breadcrumb, hero, sections de contenu, FAQ accordéon, liens internes,
    CTA final, footer.
 ─────────────────────────────────────────────────────────────────────────── */
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SEO_PAGES_MAP, SEO_PAGE_LABELS } from '../data/seoPages'
-
-/* ── Gestion du <head> ────────────────────────────────────────────────── */
-function usePageMeta(data) {
-  useEffect(() => {
-    const prev = {
-      title:     document.title,
-      desc:      document.querySelector('meta[name="description"]')?.content,
-      canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href'),
-      ogTitle:   document.querySelector('meta[property="og:title"]')?.content,
-      ogDesc:    document.querySelector('meta[property="og:description"]')?.content,
-      ogUrl:     document.querySelector('meta[property="og:url"]')?.content,
-    }
-
-    const url = `https://premiercv.fr/${data.slug}`
-
-    document.title = data.title
-
-    const set = (sel, attr, val) => {
-      const el = document.querySelector(sel)
-      if (el) el.setAttribute(attr, val)
-    }
-
-    set('meta[name="description"]',         'content', data.description)
-    set('link[rel="canonical"]',            'href',    url)
-    set('meta[property="og:title"]',        'content', data.title)
-    set('meta[property="og:description"]',  'content', data.description)
-    set('meta[property="og:url"]',          'content', url)
-
-    const faqSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: data.faq.map(({ q, a }) => ({
-        '@type': 'Question',
-        name: q,
-        acceptedAnswer: { '@type': 'Answer', text: a },
-      })),
-    }
-
-    const breadcrumbSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://premiercv.fr' },
-        { '@type': 'ListItem', position: 2, name: SEO_PAGE_LABELS[data.slug] ?? data.h1, item: url },
-      ],
-    }
-
-    let el = document.getElementById('seo-page-schema')
-    if (!el) {
-      el = document.createElement('script')
-      el.id = 'seo-page-schema'
-      el.type = 'application/ld+json'
-      document.head.appendChild(el)
-    }
-    el.textContent = JSON.stringify([faqSchema, breadcrumbSchema])
-
-    return () => {
-      document.title = prev.title
-      set('meta[name="description"]',        'content', prev.desc      ?? '')
-      set('link[rel="canonical"]',           'href',    prev.canonical ?? '')
-      set('meta[property="og:title"]',       'content', prev.ogTitle   ?? '')
-      set('meta[property="og:description"]', 'content', prev.ogDesc    ?? '')
-      set('meta[property="og:url"]',         'content', prev.ogUrl     ?? '')
-      document.getElementById('seo-page-schema')?.remove()
-    }
-  }, [data])
-}
+import { usePageMeta } from '../utils/usePageMeta'
 
 /* ── Header sticky ────────────────────────────────────────────────────── */
 function SiteNav() {
@@ -178,7 +112,7 @@ function SiteFooter() {
 
 /* ── Page principale ─────────────────────────────────────────────────── */
 export default function SEOPage({ data }) {
-  usePageMeta(data)
+  usePageMeta(`/${data.slug}`)
 
   const relatedPages = (data.related ?? [])
     .map(slug => SEO_PAGES_MAP[slug])

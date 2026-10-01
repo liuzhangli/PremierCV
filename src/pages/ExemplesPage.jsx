@@ -1,20 +1,10 @@
 /* ─── /exemples-cv — Galerie de tous les guides de CV ───────────────────── */
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { SEO_PAGES, SEO_PAGE_LABELS } from '../data/seoPages'
+import { usePageMeta } from '../utils/usePageMeta'
 
 export default function ExemplesPage() {
-  useEffect(() => {
-    const prev = { title: document.title }
-    document.title = 'Exemples de CV gratuits pour débutants – Tous nos guides | PremierCV'
-    const descEl = document.querySelector('meta[name="description"]')
-    const prevDesc = descEl?.content
-    if (descEl) descEl.content = 'Retrouve tous nos guides et exemples de CV gratuits : lycéen, BTS, alternance, Parcoursup, premier emploi et plus. Crée le tien en quelques minutes.'
-    return () => {
-      document.title = prev.title
-      if (descEl && prevDesc) descEl.content = prevDesc
-    }
-  }, [])
+  usePageMeta('/exemples-cv')
 
   return (
     <div className="min-h-screen bg-cream font-nunito">
