@@ -1,107 +1,87 @@
-# 📄 Générateur de CV — Portfolio Project
+# PremierCV
 
-Application web de création de CV en ligne, développée avec **React + Vite + Tailwind CSS**.  
-Remplissez le formulaire, prévisualisez votre CV en temps réel, et téléchargez-le en PDF d'un clic.
+PremierCV is a free browser-based CV builder designed for students and first-time job seekers.
 
----
+The application helps users create a professional CV through a simple form, preview it in real time, and download it as a PDF.
 
-## ✨ Fonctionnalités
+**Live demo:** [premiercv.fr](https://premiercv.fr)
 
-- **3 modèles de CV distincts** — Moderne, Minimaliste, Dynamique
-- **Formulaire complet** — infos personnelles, résumé, expériences, formations, compétences, projets, certifications, langues
-- **Entrées répétables** — ajoutez / supprimez autant d'expériences, formations, etc. que vous voulez
-- **Saisie de compétences par tags** — ajoutez chaque compétence individuellement
-- **Prévisualisation en direct** — aperçu fidèle du CV au format A4
-- **Export PDF** — téléchargement via `html2pdf.js`, format A4, haute qualité
-- **100 % client-side** — aucun backend, aucune base de données, aucune donnée quittant votre navigateur
+## Features
 
----
+- 9 profile-specific CV templates
+- 3 main visual layouts: modern, minimalist, and dynamic
+- Step-by-step CV form
+- Live A4 preview
+- Repeatable sections for education, experience, projects, and certifications
+- Skills entered as individual tags
+- One-click PDF export
+- No account required
+- Client-side data processing
 
-## 🚀 Lancer le projet en local
+## Tech stack
 
-### Prérequis
+- React 18
+- Vite 5
+- Tailwind CSS 3
+- html2pdf.js
+- JavaScript
+- Google Fonts
 
-- [Node.js](https://nodejs.org/) ≥ 18.x
-- npm ≥ 9.x (inclus avec Node.js)
+## Privacy
+
+PremierCV runs entirely in the browser. No account is required, and no CV data is sent to a backend or stored in a database.
+
+## Getting started
+
+### Requirements
+
+- Node.js 18 or later
+- npm 9 or later
 
 ### Installation
 
 ```bash
-# 1. Cloner ou télécharger le projet
-cd cv-generateur
-
-# 2. Installer les dépendances
+git clone https://github.com/liuzhangli/PremierCV.git
+cd PremierCV
 npm install
-
-# 3. Démarrer le serveur de développement
 npm run dev
 ```
 
-L'application sera disponible sur **http://localhost:5173**
+The application will be available at:
 
-### Build de production
+```text
+http://localhost:5173
+```
+
+## Production build
 
 ```bash
 npm run build
-# Les fichiers compilés sont dans le dossier /dist
-npm run preview   # pour tester le build localement
+npm run preview
 ```
 
----
+## Project structure
 
-## 🗂 Structure du projet
-
-```
+```text
 src/
-├── App.jsx                        # Composant racine, gestion d'état global
-├── main.jsx                       # Point d'entrée React
-├── index.css                      # Directives Tailwind + styles globaux
-├── utils/
-│   └── helpers.js                 # Fonctions utilitaires (génération d'ID)
 ├── components/
-│   ├── CVForm.jsx                 # Formulaire principal
-│   ├── CVPreview.jsx              # Page de prévisualisation + export PDF
-│   ├── TemplateSelector.jsx       # Sélecteur de modèle (3 cartes)
+│   ├── CVForm.jsx
+│   ├── CVPreview.jsx
+│   ├── TemplateSelector.jsx
 │   └── sections/
-│       ├── SectionCard.jsx        # Wrapper de carte partagé
-│       ├── PersonalInfo.jsx       # Informations personnelles
-│       ├── Summary.jsx            # Résumé professionnel
-│       ├── Experience.jsx         # Expériences (répétables)
-│       ├── Education.jsx          # Formations (répétables)
-│       ├── Skills.jsx             # Compétences (tags)
-│       ├── Projects.jsx           # Projets (répétables)
-│       ├── Certifications.jsx     # Certifications (répétables)
-│       └── Languages.jsx          # Langues (répétables)
-└── templates/
-    ├── ModerneTemplate.jsx        # Modèle deux colonnes, barre latérale indigo
-    ├── MinimalisteTemplate.jsx    # Modèle une colonne, épuré et typographique
-    └── DynamiqueTemplate.jsx      # Modèle en-tête dégradé, style carte
+├── templates/
+├── utils/
+├── App.jsx
+├── index.css
+└── main.jsx
 ```
 
----
+## Project status
 
-## 🛠 Stack technique
+PremierCV is deployed and available at [premiercv.fr](https://premiercv.fr).
 
-| Outil | Rôle |
-|---|---|
-| [React 18](https://react.dev/) | UI, composants fonctionnels, hooks |
-| [Vite 5](https://vitejs.dev/) | Bundler & serveur de développement |
-| [Tailwind CSS 3](https://tailwindcss.com/) | Styles utilitaires |
-| [html2pdf.js](https://ekoopmans.github.io/html2pdf.js/) | Export PDF côté client (via CDN) |
-| [Google Fonts](https://fonts.google.com/) | Polices Inter & Poppins |
+This project was built as a portfolio project to explore frontend development, user workflows, document generation, and product design.
 
----
+## License
 
-## 📐 Modèles disponibles
-
-| Modèle | Description | Accent |
-|---|---|---|
-| **Moderne** | Deux colonnes, barre latérale sombre | Indigo profond |
-| **Minimaliste** | Une colonne, lignes épurées, typographie forte | Slate / Charbon |
-| **Dynamique** | En-tête dégradé, sections en cartes | Teal → Violet |
-
----
-
-## 📄 Licence
-
-Projet open-source libre d'utilisation — portfolio / showcase.
+This repository is shared for portfolio and demonstration purposes.
