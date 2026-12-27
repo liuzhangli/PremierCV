@@ -20,7 +20,6 @@ export default function Languages({ data, onChange }) {
 
   return (
     <SectionCard
-      icon="🌍"
       title="Langues"
       subtitle="Vos compétences linguistiques et leur niveau de maîtrise"
     >

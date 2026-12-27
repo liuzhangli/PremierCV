@@ -27,24 +27,24 @@ function computeProgress(cvData) {
 function getContextualMessage(cvData, progress) {
   const { personal, summary, experience, education, skills } = cvData
   if (progress === 0)
-    return "Salut ! Je suis Fourmix 👋 Remplis ton CV, je t'aide !"
+    return "Salut ! Je suis Fourmix. Remplis ton CV, je t'aide !"
   if (!personal.firstName || !personal.lastName)
     return "Commence par ton prénom et ton nom !"
   if (!personal.email)
-    return "N'oublie pas ton email de contact ✉️"
+    return "N'oublie pas ton email de contact"
   if (!personal.title)
-    return "Quel poste tu recherches ? 🎯"
+    return "Quel poste tu recherches ?"
   if (!(summary || '').trim() || (summary || '').trim().length < 15)
-    return "Une bonne accroche attire les recruteurs ✨"
+    return "Une bonne accroche attire les recruteurs"
   if (!experience.some(e => e.position || e.company))
-    return "Parle de tes expériences ou stages 💼"
+    return "Parle de tes expériences ou stages"
   if (!education.some(e => e.degree || e.school))
-    return "Mentionne ta formation ou tes diplômes 🎓"
+    return "Mentionne ta formation ou tes diplômes"
   if (skills.length < 3)
-    return "Ajoute au moins 3 compétences clés 🛠️"
+    return "Ajoute au moins 3 compétences clés"
   if (progress < 80)
-    return "Encore un petit effort, tu y es presque ! 🔥"
-  return "Félicitations ! Ton CV est prêt à briller ! ⬇️"
+    return "Encore un petit effort, tu y es presque !"
+  return "Félicitations ! Ton CV est prêt à briller !"
 }
 
 /* ══ État visuel 0-4 selon la progression ══════════════════════════════════ */
@@ -58,10 +58,10 @@ function getVisualState(progress) {
 
 const STATE_LABELS = [
   "Prêt à commencer",
-  "Au travail ! ✏️",
-  "Bon travail ! 📄",
-  "Presque pro ! 👔",
-  "Fourmix est pro ! 🎉",
+  "Au travail !",
+  "Bon travail !",
+  "Presque pro !",
+  "Fourmix est pro !",
 ]
 
 /* ══ SVG de la fourmi — style cohérent avec le logo orange ══════════════════

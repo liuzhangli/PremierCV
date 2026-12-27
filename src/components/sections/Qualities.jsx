@@ -20,7 +20,6 @@ export default function Qualities({ data, onChange }) {
 
   return (
     <SectionCard
-      icon="✨"
       title="Qualités personnelles"
       subtitle="Soft skills affichés dans le modèle Alternance. Personnalise-les librement."
     >

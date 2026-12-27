@@ -74,7 +74,7 @@ export default function PrivacyPage({ onBack }) {
                 Données saisies dans le formulaire
               </h3>
               <div className="p-4 bg-blue-50 rounded-xl border border-blue-100 space-y-2">
-                <p className="font-medium text-blue-900 text-sm">⚡ Stockage uniquement local — aucune transmission</p>
+                <p className="font-medium text-blue-900 text-sm">Stockage uniquement local — aucune transmission</p>
                 <p className="text-blue-800 text-xs leading-relaxed">
                   Toutes les informations que vous saisissez (nom, adresse, e-mail, expériences professionnelles,
                   formations, compétences, etc.) sont traitées <strong>exclusivement dans la mémoire vive (RAM)

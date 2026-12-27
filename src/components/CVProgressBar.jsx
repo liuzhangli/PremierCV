@@ -32,11 +32,11 @@ function computeScore(cvData) {
 
 /* ── Niveaux ─────────────────────────────────────────────────────────────── */
 function getLevel(score) {
-  if (score >= 90) return { emoji: '🏆', label: 'CV prêt !',        hint: null,                           complete: true  }
-  if (score >= 70) return { emoji: '⚡', label: 'Presque !',        hint: 'Plus que quelques champs 💪',   complete: false }
-  if (score >= 45) return { emoji: '🔥', label: 'En route',         hint: 'Continue, tu y es presque !',  complete: false }
-  if (score >= 20) return { emoji: '💪', label: 'Bien parti !',     hint: 'Ajoute tes expériences',        complete: false }
-  return                  { emoji: '🌱', label: 'Allez, on lance !', hint: 'Commence par ton nom et ton titre', complete: false }
+  if (score >= 90) return { label: 'CV prêt !',        hint: null,                           complete: true  }
+  if (score >= 70) return { label: 'Presque !',        hint: 'Plus que quelques champs',   complete: false }
+  if (score >= 45) return { label: 'En route',         hint: 'Continue, tu y es presque !',  complete: false }
+  if (score >= 20) return { label: 'Bien parti !',     hint: 'Ajoute tes expériences',        complete: false }
+  return                  { label: 'Allez, on lance !', hint: 'Commence par ton nom et ton titre', complete: false }
 }
 
 /* ── Composant ───────────────────────────────────────────────────────────── */
@@ -48,9 +48,8 @@ export default function CVProgressBar({ cvData }) {
     <div className="flex-shrink-0 bg-parchment border-b border-warmtan px-4 sm:px-6 py-2.5">
       <div className="max-w-2xl mx-auto xl:max-w-none flex items-center gap-3">
 
-        {/* Emoji + label */}
+        {/* Libellé du niveau */}
         <div className="flex items-center gap-1.5 flex-shrink-0">
-          <span className="text-base leading-none">{level.emoji}</span>
           <span className="text-xs font-extrabold text-rust whitespace-nowrap">
             {level.label}
           </span>
@@ -84,7 +83,7 @@ export default function CVProgressBar({ cvData }) {
       )}
       {level.complete && (
         <p className="max-w-2xl mx-auto xl:max-w-none text-xs font-extrabold text-rust mt-1 pl-px animate-fade-up">
-          🎉 Ton CV est complet — télécharge le PDF !
+          Ton CV est complet — télécharge le PDF !
         </p>
       )}
     </div>

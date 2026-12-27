@@ -6,7 +6,6 @@ import { useState } from 'react'
 const FAQ_SECTIONS = [
   {
     title: "Utilisation du site",
-    icon: "💡",
     items: [
       {
         q: "Comment créer mon CV avec premiercv.fr ?",
@@ -24,7 +23,6 @@ const FAQ_SECTIONS = [
   },
   {
     title: "Modèles de CV",
-    icon: "🎨",
     items: [
       {
         q: "Combien de modèles sont disponibles ?",
@@ -42,7 +40,6 @@ const FAQ_SECTIONS = [
   },
   {
     title: "Aperçu en direct",
-    icon: "👁️",
     items: [
       {
         q: "Comment fonctionne la prévisualisation en direct ?",
@@ -56,7 +53,6 @@ const FAQ_SECTIONS = [
   },
   {
     title: "Enregistrement et sauvegarde",
-    icon: "💾",
     items: [
       {
         q: "Mon CV est-il sauvegardé automatiquement ?",
@@ -70,7 +66,6 @@ const FAQ_SECTIONS = [
   },
   {
     title: "Téléchargement et impression",
-    icon: "📄",
     items: [
       {
         q: "Comment télécharger mon CV en PDF ?",
@@ -88,7 +83,6 @@ const FAQ_SECTIONS = [
   },
   {
     title: "Compatibilité mobile",
-    icon: "📱",
     items: [
       {
         q: "Le site fonctionne-t-il sur téléphone ?",
@@ -98,7 +92,6 @@ const FAQ_SECTIONS = [
   },
   {
     title: "Données et confidentialité",
-    icon: "🔒",
     items: [
       {
         q: "Mes informations personnelles sont-elles envoyées à un serveur ?",
@@ -156,8 +149,7 @@ export default function FAQPage({ onBack }) {
           {FAQ_SECTIONS.map((section, si) => (
             <div key={si} className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
               {/* Section header */}
-              <div className="px-5 py-4 border-b border-gray-100 flex items-center gap-2.5">
-                <span className="text-lg">{section.icon}</span>
+              <div className="px-5 py-4 border-b border-gray-100">
                 <h2 className="font-semibold text-gray-900 text-sm">{section.title}</h2>
               </div>
 

@@ -26,7 +26,6 @@ export default function Experience({ data, onChange }) {
 
   return (
     <SectionCard
-      icon="💼"
       title="Expérience professionnelle"
       subtitle="Ajoutez vos postes, du plus récent au plus ancien"
     >

@@ -3,7 +3,6 @@ import SectionCard from './SectionCard'
 export default function Summary({ data, onChange }) {
   return (
     <SectionCard
-      icon="✍️"
       title="Résumé professionnel"
       subtitle="Quelques lignes pour vous présenter et mettre en valeur votre profil"
     >

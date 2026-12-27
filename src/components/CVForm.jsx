@@ -131,10 +131,10 @@ export default function CVForm({ cvData, updateSection, template, onSelectTempla
                     <p className="text-[10px] font-bold text-driftwood uppercase tracking-wider">Navigation</p>
                   </div>
                   <div className="py-1">
-                    <MenuLink icon="💡" label="Conseils CV"       sub="Guide pour débutants"    onClick={() => navigate('tips')} />
-                    <MenuLink icon="❓" label="FAQ"               sub="Questions fréquentes"    onClick={() => navigate('faq')} />
-                    <MenuLink icon="⚖️" label="Mentions légales"  sub="Éditeur & hébergeur"    onClick={() => navigate('legal')} />
-                    <MenuLink icon="🔒" label="Confidentialité"   sub="Données & cookies"      onClick={() => navigate('privacy')} />
+                    <MenuLink label="Conseils CV"       sub="Guide pour débutants"    onClick={() => navigate('tips')} />
+                    <MenuLink label="FAQ"               sub="Questions fréquentes"    onClick={() => navigate('faq')} />
+                    <MenuLink label="Mentions légales"  sub="Éditeur & hébergeur"    onClick={() => navigate('legal')} />
+                    <MenuLink label="Confidentialité"   sub="Données & cookies"      onClick={() => navigate('privacy')} />
                   </div>
                 </div>
               )}
@@ -200,9 +200,6 @@ export default function CVForm({ cvData, updateSection, template, onSelectTempla
 
             {/* Modèle retenu + retour au sélecteur */}
             <div className="flex items-center gap-3 bg-parchment border border-warmtan rounded-2xl shadow-soft px-4 py-3">
-              <div className="w-9 h-9 rounded-xl bg-warmbeige flex items-center justify-center flex-shrink-0 text-lg border border-warmtan">
-                🎨
-              </div>
               <div className="min-w-0 flex-1">
                 <p className="text-[10px] font-bold text-driftwood uppercase tracking-wider leading-none">Modèle</p>
                 <p className="text-sm font-extrabold text-walnut truncate mt-1 leading-none">
@@ -269,13 +266,12 @@ export default function CVForm({ cvData, updateSection, template, onSelectTempla
 }
 
 /* ── Item du menu hamburger ───────────────────────────────────────────────── */
-function MenuLink({ icon, label, sub, onClick }) {
+function MenuLink({ label, sub, onClick }) {
   return (
     <button
       onClick={onClick}
-      className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-warmbeige transition-colors duration-150 group"
+      className="w-full flex items-center px-4 py-2.5 text-left hover:bg-warmbeige transition-colors duration-150 group"
     >
-      <span className="text-base flex-shrink-0">{icon}</span>
       <div>
         <p className="text-sm font-bold text-walnut group-hover:text-rust transition-colors duration-150 leading-none">
           {label}

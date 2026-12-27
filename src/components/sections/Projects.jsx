@@ -21,7 +21,6 @@ export default function Projects({ data, onChange }) {
 
   return (
     <SectionCard
-      icon="🚀"
       title="Projets"
       subtitle="Mettez en avant vos réalisations personnelles ou professionnelles"
     >

@@ -359,7 +359,7 @@ function DownloadCelebration({ firstName, onDone }) {
           {/* Message */}
           <div className="text-center">
             <p className="font-extrabold text-walnut text-xl tracking-tight leading-tight">
-              CV téléchargé ! 🎉
+              CV téléchargé !
             </p>
             <p className="text-driftwood text-sm font-semibold mt-2 leading-snug">
               {firstName

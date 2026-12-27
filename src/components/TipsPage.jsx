@@ -7,12 +7,12 @@ import { useState } from 'react'
 /* ══ DONNÉES ═══════════════════════════════════════════════════════════════ */
 
 const ANCHORS = [
-  { id: 'commencer',  label: '🚀 Commencer'    },
-  { id: 'rubriques',  label: '📋 Rubriques'    },
-  { id: 'rediger',    label: '✍️ Rédiger'      },
-  { id: 'miseenpage', label: '🎨 Mise en page' },
-  { id: 'profils',    label: '👥 Profils'       },
-  { id: 'faq',        label: '❓ FAQ'           },
+  { id: 'commencer',  label: 'Commencer'    },
+  { id: 'rubriques',  label: 'Rubriques'    },
+  { id: 'rediger',    label: 'Rédiger'      },
+  { id: 'miseenpage', label: 'Mise en page' },
+  { id: 'profils',    label: 'Profils'       },
+  { id: 'faq',        label: 'FAQ'           },
 ]
 
 const VERBES = [
@@ -27,7 +27,7 @@ const VERBES = [
 
 const RUBRIQUES = [
   {
-    emoji: '👤', title: 'Identité & Contact',
+    title: 'Identité & Contact',
     points: [
       'Prénom, nom, téléphone, e-mail et ville — c\'est tout.',
       'Adresse e-mail professionnelle (prénom.nom@…), pas un pseudo.',
@@ -36,7 +36,7 @@ const RUBRIQUES = [
     avoid: 'Adresse exacte, date de naissance, numéro de sécu — inutiles et risqués.',
   },
   {
-    emoji: '💭', title: 'Profil / Accroche',
+    title: 'Profil / Accroche',
     points: [
       '2 à 3 phrases maximum qui résument qui tu es et ce que tu cherches.',
       'Ton principal atout + le type de poste ou de formation visé.',
@@ -45,7 +45,7 @@ const RUBRIQUES = [
     avoid: '"Je suis motivé(e) et dynamique" — tout le monde l\'écrit, personne ne le lit.',
   },
   {
-    emoji: '🎓', title: 'Formation',
+    title: 'Formation',
     points: [
       'Ordre chronologique inverse : la plus récente d\'abord.',
       'Nom du diplôme, établissement, année — et mention si bonne.',
@@ -54,7 +54,7 @@ const RUBRIQUES = [
     avoid: 'Remonter jusqu\'à l\'école primaire — arrête-toi au collège au maximum.',
   },
   {
-    emoji: '💼', title: 'Expériences & Stages',
+    title: 'Expériences & Stages',
     points: [
       'Même courtes, même bénévoles, même pour la famille — tout compte.',
       'Pour chaque poste : intitulé, structure, dates, 2 à 3 missions concrètes.',
@@ -63,7 +63,7 @@ const RUBRIQUES = [
     avoid: 'Laisser la rubrique vide — mets au moins le stage de 3ème ou un job d\'été.',
   },
   {
-    emoji: '⚡', title: 'Compétences',
+    title: 'Compétences',
     points: [
       'Sépare compétences techniques (logiciels, outils) et transversales (travail en équipe…).',
       'Sois honnête sur ton niveau — tu seras peut-être testé(e) en entretien.',
@@ -72,7 +72,7 @@ const RUBRIQUES = [
     avoid: 'Mettre "Word" si tu sais juste ouvrir un document, ou "Python" après un tutoriel d\'une heure.',
   },
   {
-    emoji: '🌍', title: 'Langues',
+    title: 'Langues',
     points: [
       'Utilise des niveaux reconnus : Notions / Intermédiaire / Avancé / Courant / Bilingue.',
       'Ou le référentiel CECRL : A1, A2, B1, B2, C1, C2.',
@@ -81,7 +81,7 @@ const RUBRIQUES = [
     avoid: '"Anglais : scolaire" sans précision — préfère "Anglais : niveau B1 (scolaire)".',
   },
   {
-    emoji: '🎯', title: 'Centres d\'intérêt',
+    title: 'Centres d\'intérêt',
     points: [
       'Uniquement si c\'est original ou pertinent pour le poste.',
       'Sport collectif → esprit d\'équipe. Blog → communication. Code perso → curiosité tech.',
@@ -93,7 +93,7 @@ const RUBRIQUES = [
 
 const PROFILES = [
   {
-    emoji: '🏫', name: 'Lycéen(ne)', badge: 'Parcoursup · Stage',
+    name: 'Lycéen(ne)', badge: 'Parcoursup · Stage',
     tips: [
       'Filière et spécialités bien visibles (SVT, Maths, SES…).',
       'Stage de 3ème : mentionne ce que tu as observé ou appris, même brièvement.',
@@ -102,7 +102,7 @@ const PROFILES = [
     ],
   },
   {
-    emoji: '🎓', name: 'Étudiant(e)', badge: 'Jobs · Associations',
+    name: 'Étudiant(e)', badge: 'Jobs · Associations',
     tips: [
       'Ta formation en cours est une expérience à part entière.',
       'Jobs d\'été, livraison, baby-sitting : détaille les compétences acquises.',
@@ -111,7 +111,7 @@ const PROFILES = [
     ],
   },
   {
-    emoji: '📐', name: 'BTS', badge: 'Stages · Technique',
+    name: 'BTS', badge: 'Stages · Technique',
     tips: [
       'Précise l\'option : « BTS SIO option SLAM » vaut mieux que « BTS Informatique ».',
       'Tes stages sont le cœur du CV — liste les missions concrètes réalisées.',
@@ -120,7 +120,7 @@ const PROFILES = [
     ],
   },
   {
-    emoji: '📊', name: 'STMG', badge: 'Commerce · Gestion',
+    name: 'STMG', badge: 'Commerce · Gestion',
     tips: [
       'Management, gestion, droit, économie : des atouts que peu d\'autres lycéens ont.',
       'Pack Office, logiciels de gestion ou de comptabilité : liste-les concrètement.',
@@ -129,7 +129,7 @@ const PROFILES = [
     ],
   },
   {
-    emoji: '🔄', name: 'Alternance', badge: 'Rythme école / entreprise',
+    name: 'Alternance', badge: 'Rythme école / entreprise',
     tips: [
       'Précise le rythme dès le titre : « 3 semaines entreprise / 1 semaine école ».',
       'Montre que tu apportes quelque chose à l\'entreprise, pas juste que tu veux apprendre.',
@@ -138,7 +138,7 @@ const PROFILES = [
     ],
   },
   {
-    emoji: '🔬', name: 'Stage', badge: 'Convention · Court terme',
+    name: 'Stage', badge: 'Convention · Court terme',
     tips: [
       'Montre ce que tu apportes à l\'entreprise — pas juste ce que tu veux y apprendre.',
       'Précise la durée et la période : « Stage de 6 semaines, avril–mai 2025 ».',
@@ -147,7 +147,7 @@ const PROFILES = [
     ],
   },
   {
-    emoji: '💼', name: 'Premier emploi', badge: 'Jeune diplômé(e)',
+    name: 'Premier emploi', badge: 'Jeune diplômé(e)',
     tips: [
       'Traite ton mémoire, ta thèse ou tes projets de fin d\'études comme de vraies expériences.',
       'Liste toutes les activités significatives depuis le lycée — rien n\'est anodin.',
@@ -263,11 +263,11 @@ export default function TipsPage({ onBack }) {
       <main className="flex-1">
 
         {/* ── Section 1 : Commencer ──────────────────────────────── */}
-        <SectionBlock id="commencer" emoji="🚀" title="Commencer son premier CV"
+        <SectionBlock id="commencer" title="Commencer son premier CV"
           subtitle="Par où commencer quand on n'a (presque) rien à mettre ?">
 
           <div className="grid sm:grid-cols-2 gap-4 mb-6">
-            <TipCard emoji="📌" title="Ce qu'il faut mettre en priorité">
+            <TipCard title="Ce qu'il faut mettre en priorité">
               <ol className="space-y-2 list-none">
                 {[
                   '① Tes coordonnées complètes (nom, téléphone, e-mail)',
@@ -285,7 +285,7 @@ export default function TipsPage({ onBack }) {
               </ol>
             </TipCard>
 
-            <TipCard emoji="💡" title="Comment se présenter sans expérience">
+            <TipCard title="Comment se présenter sans expérience">
               <ul className="space-y-2">
                 {[
                   'Tes cours, projets scolaires et travaux pratiques comptent — mets-les en avant.',
@@ -297,18 +297,18 @@ export default function TipsPage({ onBack }) {
             </TipCard>
           </div>
 
-          <TipCard emoji="🏷️" title="Comment choisir un bon titre de CV">
+          <TipCard title="Comment choisir un bon titre de CV">
             <p className="mb-3">Le titre est la première chose que lit un recruteur. Il doit être précis, honnête et adapté au poste ou à la formation visée.</p>
             <div className="grid sm:grid-cols-2 gap-3 mt-3">
               {[
-                { bad: '❌ "Étudiant motivé"', good: '✅ "Étudiant en L2 Droit – Recherche stage en cabinet"' },
-                { bad: '❌ "Lycéen"', good: '✅ "Lycéen Terminale STI2D – Recherche stage technicien"' },
-                { bad: '❌ "En recherche d\'emploi"', good: '✅ "Jeune diplômé BTS SIO – Développeur web junior"' },
-                { bad: '❌ "Alternance"', good: '✅ "Étudiant en Bachelor Marketing – Alternance rythme 3/1"' },
+                { bad: '"Étudiant motivé"', good: '"Étudiant en L2 Droit – Recherche stage en cabinet"' },
+                { bad: '"Lycéen"', good: '"Lycéen Terminale STI2D – Recherche stage technicien"' },
+                { bad: '"En recherche d\'emploi"', good: '"Jeune diplômé BTS SIO – Développeur web junior"' },
+                { bad: '"Alternance"', good: '"Étudiant en Bachelor Marketing – Alternance rythme 3/1"' },
               ].map((ex, i) => (
                 <div key={i} className="bg-warmbeige rounded-xl p-3 text-xs space-y-1.5">
-                  <p className="text-driftwood font-semibold">{ex.bad}</p>
-                  <p className="text-walnut font-bold">{ex.good}</p>
+                  <p className="text-driftwood font-semibold">À éviter · {ex.bad}</p>
+                  <p className="text-walnut font-bold">À privilégier · {ex.good}</p>
                 </div>
               ))}
             </div>
@@ -316,21 +316,19 @@ export default function TipsPage({ onBack }) {
         </SectionBlock>
 
         {/* ── Section 2 : Rubriques ──────────────────────────────── */}
-        <SectionBlock id="rubriques" emoji="📋" title="Les rubriques de A à Z"
+        <SectionBlock id="rubriques" title="Les rubriques de A à Z"
           subtitle="Ce qu'il faut mettre dans chaque section — et ce qu'il faut éviter."
           alt>
           <div className="grid sm:grid-cols-2 gap-4">
             {RUBRIQUES.map((r, i) => (
               <div key={i} className="bg-parchment border border-warmtan rounded-2xl shadow-soft overflow-hidden">
                 <div className="px-5 py-4 border-b border-warmtan flex items-center gap-3">
-                  <span className="text-2xl">{r.emoji}</span>
                   <h3 className="font-extrabold text-walnut text-[15px]">{r.title}</h3>
                 </div>
                 <div className="px-5 py-4 space-y-2">
                   {r.points.map((p, j) => <BulletItem key={j}>{p}</BulletItem>)}
                   <div className="mt-3 bg-warmbeige rounded-xl px-3 py-2.5 flex gap-2">
-                    <span className="text-sm flex-shrink-0">⚠️</span>
-                    <p className="text-xs font-bold text-driftwood leading-snug">{r.avoid}</p>
+                    <p className="text-xs font-bold text-driftwood leading-snug">À éviter · {r.avoid}</p>
                   </div>
                 </div>
               </div>
@@ -339,11 +337,11 @@ export default function TipsPage({ onBack }) {
         </SectionBlock>
 
         {/* ── Section 3 : Rédiger ────────────────────────────────── */}
-        <SectionBlock id="rediger" emoji="✍️" title="Bien rédiger son CV"
+        <SectionBlock id="rediger" title="Bien rédiger son CV"
           subtitle="La forme compte autant que le fond. Voici comment écrire de façon claire et percutante.">
 
           <div className="grid sm:grid-cols-2 gap-4 mb-6">
-            <TipCard emoji="📝" title="Phrases courtes et directes">
+            <TipCard title="Phrases courtes et directes">
               <ul className="space-y-2">
                 {[
                   'Structure : verbe d\'action + mission + résultat (si possible).',
@@ -354,7 +352,7 @@ export default function TipsPage({ onBack }) {
               </ul>
             </TipCard>
 
-            <TipCard emoji="🚫" title="Ce qu'il ne faut jamais écrire">
+            <TipCard title="Ce qu'il ne faut jamais écrire">
               <ul className="space-y-2">
                 {[
                   '"Je suis quelqu\'un de…" — commence toujours par un verbe ou un nom.',
@@ -367,7 +365,7 @@ export default function TipsPage({ onBack }) {
           </div>
 
           {/* Verbes d'action */}
-          <TipCard emoji="⚡" title="Verbes d'action à utiliser">
+          <TipCard title="Verbes d'action à utiliser">
             <p className="mb-4 text-driftwood">Commence chaque expérience par un de ces verbes — ils donnent de l'impact et du dynamisme à tes missions :</p>
             <div className="flex flex-wrap gap-2">
               {VERBES.map(v => (
@@ -389,12 +387,12 @@ export default function TipsPage({ onBack }) {
         </SectionBlock>
 
         {/* ── Section 4 : Mise en page ───────────────────────────── */}
-        <SectionBlock id="miseenpage" emoji="🎨" title="Soigner la mise en page"
+        <SectionBlock id="miseenpage" title="Soigner la mise en page"
           subtitle="Un CV bien présenté est lu jusqu'au bout. Un CV brouillon est fermé en 5 secondes."
           alt>
 
           <div className="grid sm:grid-cols-2 gap-4 mb-6">
-            <TipCard emoji="📄" title="Longueur">
+            <TipCard title="Longueur">
               <ul className="space-y-2">
                 {[
                   '1 page pour les débutants — c\'est la règle absolue.',
@@ -405,7 +403,7 @@ export default function TipsPage({ onBack }) {
               </ul>
             </TipCard>
 
-            <TipCard emoji="👁️" title="Lisibilité">
+            <TipCard title="Lisibilité">
               <ul className="space-y-2">
                 {[
                   'Marges d\'au moins 1,5 cm tout autour.',
@@ -416,7 +414,7 @@ export default function TipsPage({ onBack }) {
               </ul>
             </TipCard>
 
-            <TipCard emoji="🖋️" title="Police de caractères">
+            <TipCard title="Police de caractères">
               <ul className="space-y-2">
                 {[
                   'Choisis une police lisible : Arial, Calibri, Georgia, Garamond, Lato.',
@@ -427,7 +425,7 @@ export default function TipsPage({ onBack }) {
               </ul>
             </TipCard>
 
-            <TipCard emoji="🎨" title="Couleurs">
+            <TipCard title="Couleurs">
               <ul className="space-y-2">
                 {[
                   'Maximum 2 couleurs : une neutre (gris, noir) + une d\'accent.',
@@ -440,7 +438,7 @@ export default function TipsPage({ onBack }) {
           </div>
 
           <div className="bg-parchment border-2 border-warmtan rounded-2xl p-5 shadow-soft">
-            <h3 className="font-extrabold text-walnut text-base mb-3">⛔ Ce qu'il faut absolument éviter</h3>
+            <h3 className="font-extrabold text-walnut text-base mb-3">Ce qu'il faut absolument éviter</h3>
             <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
               {[
                 'Les tableaux complexes (mal lus par les logiciels de recrutement)',
@@ -462,15 +460,12 @@ export default function TipsPage({ onBack }) {
         </SectionBlock>
 
         {/* ── Section 5 : Profils ────────────────────────────────── */}
-        <SectionBlock id="profils" emoji="👥" title="Conseils par profil"
+        <SectionBlock id="profils" title="Conseils par profil"
           subtitle="Chaque situation est différente. Voici les conseils spécifiques à ta situation.">
           <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
             {PROFILES.map((p, i) => (
               <div key={i} className="bg-parchment border border-warmtan rounded-2xl shadow-soft overflow-hidden">
                 <div className="px-5 py-4 bg-warmbeige border-b border-warmtan flex items-center gap-3">
-                  <div className="w-10 h-10 bg-parchment border border-warmtan rounded-xl flex items-center justify-center text-xl flex-shrink-0">
-                    {p.emoji}
-                  </div>
                   <div>
                     <p className="font-extrabold text-walnut text-[15px] leading-tight">{p.name}</p>
                     <p className="text-xs text-driftwood font-semibold mt-0.5">{p.badge}</p>
@@ -490,7 +485,7 @@ export default function TipsPage({ onBack }) {
         </SectionBlock>
 
         {/* ── FAQ ─────────────────────────────────────────────────── */}
-        <SectionBlock id="faq" emoji="❓" title="Questions fréquentes"
+        <SectionBlock id="faq" title="Questions fréquentes"
           subtitle="Les doutes les plus courants chez les débutants — réponses honnêtes."
           alt>
           <FAQAccordion items={FAQ_ITEMS} />
@@ -523,7 +518,7 @@ export default function TipsPage({ onBack }) {
 
 /* ══ BLOCS PARTAGÉS ════════════════════════════════════════════════════════ */
 
-function SectionBlock({ id, emoji, title, subtitle, children, alt }) {
+function SectionBlock({ id, title, subtitle, children, alt }) {
   return (
     <section
       id={id}
@@ -531,8 +526,7 @@ function SectionBlock({ id, emoji, title, subtitle, children, alt }) {
       className={`py-10 sm:py-14 border-b border-warmtan last:border-0 ${alt ? 'bg-warmbeige/40' : 'bg-cream'}`}
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="flex items-start gap-4 mb-8">
-          <span className="text-4xl flex-shrink-0">{emoji}</span>
+        <div className="mb-8">
           <div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-walnut tracking-tight">{title}</h2>
             {subtitle && <p className="text-driftwood font-semibold mt-1.5 leading-snug">{subtitle}</p>}
@@ -544,11 +538,10 @@ function SectionBlock({ id, emoji, title, subtitle, children, alt }) {
   )
 }
 
-function TipCard({ emoji, title, children }) {
+function TipCard({ title, children }) {
   return (
     <div className="bg-parchment border border-warmtan rounded-2xl shadow-soft p-5">
-      <div className="flex items-start gap-3 mb-3.5">
-        <span className="text-2xl flex-shrink-0">{emoji}</span>
+      <div className="mb-3.5">
         <h3 className="font-extrabold text-walnut text-[15px] leading-tight">{title}</h3>
       </div>
       <div className="text-sm text-walnut font-semibold leading-relaxed">{children}</div>
@@ -567,11 +560,10 @@ function BulletItem({ children }) {
 
 function Callout({ type, children }) {
   const s = type === 'tip'
-    ? { bg: 'bg-rust-light',  border: 'border-rust',    icon: '💡' }
-    : { bg: 'bg-warmbeige',   border: 'border-caramel',  icon: '⚠️' }
+    ? { bg: 'bg-rust-light',  border: 'border-rust' }
+    : { bg: 'bg-warmbeige',   border: 'border-caramel' }
   return (
     <div className={`${s.bg} border-l-4 ${s.border} rounded-r-2xl px-4 py-3.5 flex gap-3`}>
-      <span className="text-lg flex-shrink-0 mt-0.5">{s.icon}</span>
       <p className="text-sm font-bold text-walnut leading-relaxed">{children}</p>
     </div>
   )

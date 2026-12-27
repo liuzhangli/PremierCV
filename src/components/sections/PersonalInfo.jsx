@@ -7,7 +7,7 @@ export default function PersonalInfo({ data, onChange }) {
   const set = (field, value) => onChange({ ...data, [field]: value })
 
   return (
-    <SectionCard icon="👤" title="Informations personnelles">
+    <SectionCard title="Informations personnelles">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className={label}>Prénom <Required /></label>

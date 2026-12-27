@@ -22,7 +22,6 @@ export default function Education({ data, onChange }) {
 
   return (
     <SectionCard
-      icon="🎓"
       title="Formation"
       subtitle="Vos diplômes et formations, du plus récent au plus ancien"
     >

@@ -40,7 +40,6 @@ export default function CustomSections({ data = [], onChange }) {
 
   return (
     <SectionCard
-      icon="✨"
       title="Ma rubrique personnalisée"
       subtitle="Crée la rubrique qui manque à ton CV : récompenses, permis, publications…"
     >

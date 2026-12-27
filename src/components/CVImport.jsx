@@ -152,9 +152,6 @@ export default function CVImport({ cvData, onApply }) {
         aria-expanded={open}
         className="w-full px-5 py-4 flex items-center gap-3.5 text-left hover:bg-warmbeige/50 transition-colors duration-150"
       >
-        <div className="w-9 h-9 rounded-xl bg-warmbeige flex items-center justify-center flex-shrink-0 text-lg border border-warmtan">
-          📄
-        </div>
         <div className="min-w-0 flex-1">
           <h3 className="font-extrabold text-walnut text-[15px] leading-tight tracking-tight">
             J'ai déjà un CV
@@ -201,7 +198,6 @@ export default function CVImport({ cvData, onApply }) {
                   </>
                 ) : (
                   <>
-                    <div className="text-3xl mb-2">📥</div>
                     <p className="text-sm font-bold text-walnut">
                       Dépose ton ancien CV ici
                     </p>
@@ -228,7 +224,7 @@ export default function CVImport({ cvData, onApply }) {
               )}
 
               <p className="text-[11px] text-driftwood mt-4 leading-relaxed">
-                🔒 Ton fichier est lu directement dans ton navigateur : il n'est
+                Ton fichier est lu directement dans ton navigateur : il n'est
                 jamais envoyé sur Internet. La détection est automatique mais pas
                 parfaite — pense à relire et corriger les champs ensuite.
               </p>
@@ -240,7 +236,7 @@ export default function CVImport({ cvData, onApply }) {
             <>
               <div className="rounded-2xl border border-warmtan bg-cream px-4 py-4">
                 <p className="text-sm font-extrabold text-walnut">
-                  ✅ Informations détectées
+                  Informations détectées
                 </p>
                 <p className="text-xs text-driftwood mt-0.5 truncate">{result.fileName}</p>
 

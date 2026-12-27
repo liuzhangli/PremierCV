@@ -23,7 +23,6 @@ export default function Skills({ data, onChange }) {
 
   return (
     <SectionCard
-      icon="⚡"
       title="Compétences"
       subtitle="Appuyez sur Entrée ou cliquez sur + pour ajouter une compétence"
     >

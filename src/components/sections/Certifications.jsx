@@ -19,7 +19,6 @@ export default function Certifications({ data, onChange }) {
 
   return (
     <SectionCard
-      icon="🏆"
       title="Certifications"
       subtitle="Diplômes professionnels, certifications et accréditations"
     >

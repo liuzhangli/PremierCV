@@ -27,7 +27,6 @@ export default function Extracurricular({ data = [], onChange }) {
 
   return (
     <SectionCard
-      icon="🤝"
       title="Extrascolaire & associatif"
       subtitle="Bénévolat, club, association, délégué, engagement citoyen"
     >

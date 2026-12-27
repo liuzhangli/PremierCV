@@ -351,7 +351,6 @@ export default function SEOPage({ data }) {
       {/* ══ CTA FINAL ════════════════════════════════════════════════ */}
       <section className="py-16 sm:py-24 px-4 bg-walnut border-t border-walnut">
         <div className="max-w-2xl mx-auto text-center">
-          <div className="text-4xl mb-5">🏆</div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-parchment tracking-tight mb-4">
             Prêt(e) à créer ton CV ?
           </h2>
