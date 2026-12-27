@@ -403,20 +403,6 @@ body {
   100% { transform: scale(1) translateY(0); opacity: 1; }
 }
 
-@keyframes mascotBounce {
-  0%   { transform: translateY(0)     rotate(0deg); }
-  18%  { transform: translateY(-11px) rotate(-4deg); }
-  36%  { transform: translateY(-6px)  rotate(4deg); }
-  54%  { transform: translateY(-9px)  rotate(-2deg); }
-  72%  { transform: translateY(-3px)  rotate(1deg); }
-  100% { transform: translateY(0)     rotate(0deg); }
-}
-
-@keyframes mascotFadeIn {
-  from { opacity: 0; transform: translateY(8px) scale(0.96); }
-  to   { opacity: 1; transform: translateY(0)   scale(1); }
-}
-
 @keyframes slideDown {
   from { opacity: 0; transform: translateY(-8px); }
   to   { opacity: 1; transform: translateY(0); }

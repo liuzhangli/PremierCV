@@ -15,7 +15,7 @@ function SiteNav() {
     <header className="sticky top-0 z-50 bg-parchment border-b border-warmtan shadow-soft">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2.5 no-underline">
-          <img src="/ant.svg" alt="PremierCV" className="w-10 h-10 flex-shrink-0" draggable="false" />
+          <img src="/favicon.svg" alt="" className="w-10 h-10 flex-shrink-0" draggable="false" />
           <div>
             <div className="text-[15px] font-extrabold text-walnut leading-none tracking-tight">Premier CV</div>
             <div className="text-xs text-driftwood mt-0.5 hidden sm:block font-medium">Ton premier CV, simple et rapide</div>

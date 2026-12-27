@@ -14,7 +14,7 @@ const STEPS = [
   },
   {
     title: 'Télécharge ton CV',
-    description: 'Récupère ton CV en PDF, prêt à être envoyé avec ta candidature.',
+    description: 'Récupère ton CV en PDF, prêt à joindre à ta candidature.',
   },
 ]
 
@@ -31,128 +31,174 @@ const GUIDES = [
   { slug: 'cv-stage-3eme', title: 'CV stage de 3e', description: 'Pour trouver ton stage d’observation.' },
 ]
 
-const clampProgress = value => Math.min(1, Math.max(0, value))
+// Back to front. Each sheet has a position on the desk and its own scroll speed.
+const SHEETS = [
+  { id: '06', x: 52, y: 7, width: 19, angle: 24, speed: 0.57, drift: -220, turn: -20 },
+  { id: '04', x: 72, y: 1, width: 22, angle: -19, speed: 0.42, drift: 138, turn: 25 },
+  { id: '07', x: 96, y: 15, width: 23, angle: 29, speed: 0.63, drift: 270, turn: 21 },
+  { id: '08', x: 59, y: 48, width: 21, angle: -32, speed: 0.40, drift: -410, turn: -23 },
+  { id: '09', x: 96, y: 47, width: 21, angle: -14, speed: 0.49, drift: 352, turn: -18 },
+  { id: '05', x: 64, y: 88, width: 23, angle: 17, speed: 0.38, drift: -310, turn: 28 },
+  { id: '03', x: 91, y: 92, width: 24, angle: 25, speed: 0.53, drift: 260, turn: 29 },
+  { id: '01', x: 75, y: 40, width: 23, angle: 16, speed: 0.22, drift: 248, turn: 31 },
+  { id: '02', x: 78, y: 65, width: 22, angle: -18, speed: 0.08, drift: -302, turn: -28 },
+]
 
-function useLandingParallax(heroRef, finaleRef) {
+function useDeskParallax(heroRef) {
   useEffect(() => {
     const hero = heroRef.current
-    const finale = finaleRef.current
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let frame = null
-    let previousHeroProgress
-    let previousFinaleProgress
+    let previousScroll
+    let previousProgress
 
-    function update() {
+    function renderFrame() {
       frame = null
-      const heroProgress = reducedMotion.matches ? 0 : clampProgress(window.scrollY / (hero.offsetHeight * 0.6))
-      const finaleProgress = reducedMotion.matches ? 0.5 : clampProgress(
-        (window.innerHeight - finale.getBoundingClientRect().top) / (window.innerHeight + finale.offsetHeight),
-      )
+      const height = hero.offsetHeight
+      const scroll = motion.matches ? 0 : Math.min(height, Math.max(0, window.scrollY))
+      const progress = height ? scroll / height : 0
 
-      if (heroProgress !== previousHeroProgress) {
-        hero.style.setProperty('--hero-progress', heroProgress)
-        previousHeroProgress = heroProgress
-      }
-      if (finaleProgress !== previousFinaleProgress) {
-        finale.style.setProperty('--finale-progress', finaleProgress)
-        previousFinaleProgress = finaleProgress
+      if (scroll !== previousScroll || progress !== previousProgress) {
+        hero.style.setProperty('--desk-scroll', scroll + 'px')
+        hero.style.setProperty('--desk-progress', progress)
+        previousScroll = scroll
+        previousProgress = progress
       }
     }
 
-    function scheduleUpdate() {
-      if (frame === null) frame = window.requestAnimationFrame(update)
+    function scheduleFrame() {
+      if (frame === null) frame = window.requestAnimationFrame(renderFrame)
     }
 
-    function onScrollOrResize() {
-      if (!reducedMotion.matches) scheduleUpdate()
+    function onScroll() {
+      if (!motion.matches) scheduleFrame()
     }
 
-    window.addEventListener('scroll', onScrollOrResize, { passive: true })
-    window.addEventListener('resize', onScrollOrResize)
-    reducedMotion.addEventListener('change', scheduleUpdate)
-    scheduleUpdate()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', scheduleFrame)
+    motion.addEventListener('change', scheduleFrame)
+    scheduleFrame()
 
     return () => {
-      window.removeEventListener('scroll', onScrollOrResize)
-      window.removeEventListener('resize', onScrollOrResize)
-      reducedMotion.removeEventListener('change', scheduleUpdate)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', scheduleFrame)
+      motion.removeEventListener('change', scheduleFrame)
       if (frame !== null) window.cancelAnimationFrame(frame)
     }
-  }, [heroRef, finaleRef])
+  }, [heroRef])
 }
 
-function CreateCVLink({ dark = false }) {
+function DeskScene() {
   return (
-    <Link
-      to="/creer-mon-cv"
-      className={`landing-action ${dark ? 'landing-action--dark' : ''}`}
-    >
-      Faire mon CV
+    <div className="home-desk" aria-hidden="true">
+      <picture className="home-desk__photo">
+        <source media="(max-width: 640px)" srcSet="/accueil/bureau-cv-mobile.webp" />
+        <img src="/accueil/bureau-cv.webp" alt="" fetchpriority="high" />
+      </picture>
+
+      <div className="home-desk__papers">
+        {SHEETS.map(({ id, x, y, width, angle, speed, drift, turn }) => (
+          <img
+            key={id}
+            src={'/accueil/cv-' + id + '.webp'}
+            alt=""
+            width="532"
+            height="752"
+            decoding="async"
+            draggable="false"
+            className="home-desk__sheet"
+            style={{
+              '--sheet-x': x + '%',
+              '--sheet-y': y + '%',
+              '--sheet-width': width + '%',
+              '--sheet-angle': angle + 'deg',
+              '--sheet-speed': speed,
+              '--sheet-drift': drift + 'px',
+              '--sheet-turn': turn + 'deg',
+            }}
+          />
+        ))}
+      </div>
+      <div className="home-desk__shade" />
+    </div>
+  )
+}
+
+function CreateCVLink() {
+  return (
+    <Link to="/creer-mon-cv" className="home-cta">
+      Faire mon CV <span aria-hidden="true">→</span>
     </Link>
   )
 }
 
 export default function LandingPage({ onNavigate }) {
   const heroRef = useRef(null)
-  const finaleRef = useRef(null)
-  useLandingParallax(heroRef, finaleRef)
+  const stepsRef = useRef(null)
+  useDeskParallax(heroRef)
+
+  function revealSteps(event) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    stepsRef.current.focus({ preventScroll: true })
+    stepsRef.current.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' })
+  }
 
   return (
-    <div className="landing-page min-h-screen bg-parchment font-sans text-walnut">
-      <header className="border-b border-warmtan">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4 sm:px-8">
-          <Link to="/" className="inline-flex items-center gap-2.5 text-base font-extrabold tracking-tight">
-            <img src="/ant.svg" alt="" className="h-9 w-9 shrink-0" draggable="false" />
-            Premier CV
-          </Link>
-          <nav aria-label="Navigation principale" className="flex items-center gap-4 text-sm font-semibold text-espresso sm:gap-7">
-            <Link to="/exemples-cv" className="py-2 transition-colors hover:text-rust-dark">Exemples</Link>
-            <button type="button" onClick={() => onNavigate('tips')} className="py-2 transition-colors hover:text-rust-dark">
-              Conseils
-            </button>
-          </nav>
-        </div>
-      </header>
-
+    <div className="premier-home min-h-screen font-sans">
       <main>
-        <section ref={heroRef} aria-labelledby="accueil-titre" className="landing-hero px-5 pb-12 pt-9 text-center sm:px-8 sm:pb-20 sm:pt-12">
-          <div aria-hidden="true" className="landing-hero__wash" />
-          <div aria-hidden="true" className="landing-hero__arcs" />
-          <div className="relative isolate mx-auto max-w-3xl">
-            <div aria-hidden="true" className="landing-hero__art">
-              <div className="landing-hero__sun" />
-              <img src="/ant.svg" alt="" width="148" height="148" className="landing-hero__ant" draggable="false" />
-            </div>
-            <h1 id="accueil-titre" className="text-[clamp(2.25rem,6.4vw,4.25rem)] font-extrabold leading-[1.06] tracking-[-0.055em]">
-              Ton premier CV,{' '}
-              <span className="landing-accent block">en quelques minutes</span>
-            </h1>
-            <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-espresso sm:text-lg">
-              Choisis un modèle, complète ton parcours et télécharge ton CV en PDF gratuitement, sans inscription.
-            </p>
-            <div className="mt-7 sm:mt-8">
+        <section ref={heroRef} className="home-hero" aria-labelledby="accueil-titre">
+          <DeskScene />
+
+          <header className="home-header">
+            <Link to="/" className="home-wordmark">
+              Premier<span>CV</span>
+            </Link>
+            <nav aria-label="Navigation principale" className="home-nav">
+              <Link to="/exemples-cv">Exemples</Link>
+              <button type="button" onClick={() => onNavigate('tips')}>Conseils</button>
+              <Link to="/creer-mon-cv" className="home-nav__create">
+                Créer un CV <span aria-hidden="true">↗</span>
+              </Link>
+            </nav>
+          </header>
+
+          <div className="home-hero__body">
+            <div className="home-hero__copy">
+              <h1 id="accueil-titre" className="home-hero__title">
+                Ton premier{' '}<span>CV.</span>
+              </h1>
+              <p>
+                Choisis un modèle, complète ton parcours et télécharge ton CV en PDF.
+                Gratuit, sans inscription.
+              </p>
               <CreateCVLink />
             </div>
-            <a href="#etapes-titre" className="landing-scroll-link mt-5 inline-flex items-center gap-2 py-2 text-sm font-semibold sm:mt-6">
-              Comment ça marche <span aria-hidden="true">↓</span>
-            </a>
+          </div>
+
+          <div className="home-hero__foot">
+            <Link to="#etapes-titre" className="home-scroll" onClick={revealSteps}>
+              <span aria-hidden="true">↓</span> Comment ça marche
+            </Link>
           </div>
         </section>
 
-        <section aria-labelledby="etapes-titre" className="landing-steps px-5 py-12 sm:px-8 sm:py-16">
-          <div className="mx-auto max-w-5xl">
-            <h2 id="etapes-titre" className="scroll-mt-6 text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Crée ton CV en trois étapes
-            </h2>
-            <ol className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-4">
+        <section aria-labelledby="etapes-titre" className="home-process home-section">
+          <div className="home-shell home-process__grid">
+            <div>
+              <h2 id="etapes-titre" ref={stepsRef} tabIndex={-1} className="home-display">
+                Du premier mot <em>au PDF.</em>
+              </h2>
+              <p className="home-intro">Crée ton CV en trois étapes, même sans expérience professionnelle.</p>
+            </div>
+
+            <ol className="home-steps">
               {STEPS.map(({ title, description }, index) => (
-                <li key={title} className="landing-step flex items-start gap-4 rounded-2xl p-5 sm:p-6">
-                  <span aria-hidden="true" className="landing-step__number inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold">
-                    {index + 1}
-                  </span>
+                <li key={title}>
+                  <span aria-hidden="true" className="home-step__number">0{index + 1}</span>
                   <div>
-                    <h3 className="pt-1 text-base font-bold leading-snug">{title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-espresso">{description}</p>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
                   </div>
                 </li>
               ))}
@@ -160,69 +206,53 @@ export default function LandingPage({ onNavigate }) {
           </div>
         </section>
 
-        <section aria-labelledby="guides-titre" className="px-5 py-12 sm:px-8 sm:py-16">
-          <div className="mx-auto max-w-5xl">
-            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <section aria-labelledby="guides-titre" className="home-guides home-section">
+          <div className="home-shell">
+            <div className="home-guides__heading">
               <div>
-                <h2 id="guides-titre" className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-                  Un CV adapté à ta situation
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-espresso sm:text-base">
-                  Des exemples et des conseils pour ta prochaine candidature.
-                </p>
+                <h2 id="guides-titre" className="home-display">Un CV pour <em>ta situation.</em></h2>
+                <p className="home-intro">Trouve un exemple qui correspond à ta candidature.</p>
               </div>
-              <Link to="/exemples-cv" className="landing-accent py-2 text-sm font-bold underline decoration-warmtan underline-offset-4 hover:decoration-current">
-                Tous les exemples de CV <span aria-hidden="true">→</span>
+              <Link to="/exemples-cv" className="home-text-link">
+                Tous les exemples de CV <span aria-hidden="true">↗</span>
               </Link>
             </div>
 
-            <ul className="mt-5 grid gap-x-8 sm:mt-7 sm:grid-cols-2">
+            <ul className="home-guides__grid">
               {GUIDES.map(({ slug, title, description }) => (
-                <li key={slug} className="border-b border-warmtan">
-                  <Link
-                    to={`/${slug}`}
-                    className="landing-guide group flex h-full items-center justify-between gap-4 rounded-md py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust-dark"
-                  >
+                <li key={slug}>
+                  <Link to={'/' + slug}>
                     <span>
-                      <span className="block font-bold transition-colors group-hover:text-rust-dark">{title}</span>
-                      <span className="mt-1 block text-sm leading-relaxed text-espresso">{description}</span>
+                      <strong>{title}</strong>
+                      <span>{description}</span>
                     </span>
-                    <span aria-hidden="true" className="landing-guide__arrow inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full">→</span>
+                    <span className="home-guide__arrow" aria-hidden="true">→</span>
                   </Link>
                 </li>
               ))}
             </ul>
 
-            <div className="landing-tips mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl p-5 sm:mt-10 sm:flex-row sm:items-center sm:p-6">
+            <div className="home-tips">
               <div>
-                <h3 className="text-lg font-bold">Tu ne sais pas quoi écrire ?</h3>
-                <p className="mt-1 text-sm leading-relaxed text-espresso">
-                  Notre guide t’aide à choisir les bonnes rubriques et à présenter ton parcours.
-                </p>
+                <h3>Tu ne sais pas quoi écrire ?</h3>
+                <p>Le guide t’aide à choisir tes rubriques et à présenter ton parcours.</p>
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('tips')}
-                className="shrink-0 rounded-lg border border-warmtan bg-parchment px-4 py-2.5 text-sm font-bold text-walnut transition-colors hover:border-rust-dark hover:text-rust-dark"
-              >
-                Lire les conseils
+              <button type="button" onClick={() => onNavigate('tips')} className="home-text-link">
+                Lire les conseils <span aria-hidden="true">→</span>
               </button>
             </div>
           </div>
         </section>
 
-        <section ref={finaleRef} aria-labelledby="creer-titre" className="landing-finale px-5 py-12 text-center sm:px-8 sm:py-16">
-          <div aria-hidden="true" className="landing-finale__art" />
-          <div className="relative">
-            <h2 id="creer-titre" className="text-2xl font-extrabold tracking-tight sm:text-3xl">Prêt à faire ton CV ?</h2>
-            <div className="mt-6">
-              <CreateCVLink dark />
-            </div>
+        <section aria-labelledby="creer-titre" className="home-finale home-section">
+          <div className="home-shell home-finale__inner">
+            <h2 id="creer-titre" className="home-display">Prêt à faire ton CV ?</h2>
+            <CreateCVLink />
           </div>
         </section>
       </main>
 
-      <div className="mx-auto max-w-5xl px-5 [&_footer]:mt-0 [&_footer]:border-t-0 [&_footer_button]:text-espresso [&_footer_p]:text-espresso">
+      <div className="home-shell [&_footer]:mt-0 [&_footer]:border-t-0 [&_footer_button]:text-espresso [&_footer_p]:text-espresso">
         <Footer onNavigate={onNavigate} />
       </div>
     </div>

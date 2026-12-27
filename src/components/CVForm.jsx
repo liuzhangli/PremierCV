@@ -21,7 +21,6 @@ import LivePreviewPanel  from './LivePreviewPanel'
 import Footer            from './Footer'
 import CVProgressBar     from './CVProgressBar'
 import CVStyleControls   from './CVStyleControls'
-import AntMascot         from './AntMascot'
 
 export default function CVForm({ cvData, updateSection, template, onSelectTemplate, onChangeTemplate, onPreview, onNavigate, accentColor, setAccentColor, fontScale, setFontScale, bulletStyle, setBulletStyle, sectionOrder = [], setSectionOrder, onImport, templateChosen, highlightSelected }) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -73,8 +72,7 @@ export default function CVForm({ cvData, updateSection, template, onSelectTempla
     <div className="h-screen flex flex-col bg-cream">
 
       {/* ══ HEADER ══════════════════════════════════════════════════
-          Fond parchemin, logo espresso, CTA orange pressable.
-          Évoque un outil pro mais chaleureux — Duolingo du CV.
+          Fond parchemin, logo et bouton orange.
       ══════════════════════════════════════════════════════════════ */}
       <header className="flex-shrink-0 z-50 bg-parchment border-b border-warmtan shadow-soft">
         <div className="px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
@@ -86,8 +84,8 @@ export default function CVForm({ cvData, updateSection, template, onSelectTempla
             aria-label="Retour à l'accueil"
           >
             <img
-              src="/ant.svg"
-              alt="Mascotte Premier CV"
+              src="/favicon.svg"
+              alt=""
               className="w-11 h-11 flex-shrink-0"
               draggable="false"
             />
@@ -259,8 +257,6 @@ export default function CVForm({ cvData, updateSection, template, onSelectTempla
       </>
       )}
 
-      {/* Mascotte Fourmix — position fixe, ne perturbe pas le layout */}
-      <AntMascot cvData={cvData} />
     </div>
   )
 }

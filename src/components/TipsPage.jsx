@@ -204,7 +204,7 @@ export default function TipsPage({ onBack }) {
             <span className="hidden sm:inline">Retour</span>
           </button>
           <div className="flex items-center gap-2.5 min-w-0">
-            <img src="/ant.svg" alt="" className="w-8 h-8 flex-shrink-0" />
+            <img src="/favicon.svg" alt="" className="w-8 h-8 flex-shrink-0" />
             <h1 className="text-[15px] font-extrabold text-walnut leading-none tracking-tight truncate">
               Conseils pour ton premier CV
             </h1>
@@ -238,8 +238,7 @@ export default function TipsPage({ onBack }) {
 
       {/* ── Hero ─────────────────────────────────────────────────── */}
       <div className="bg-warmbeige border-b border-warmtan py-10 sm:py-14 px-4 sm:px-6">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center gap-6 sm:gap-10">
-          <img src="/ant.svg" alt="" className="w-20 h-20 flex-shrink-0 animate-float" />
+        <div className="max-w-4xl mx-auto">
           <div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-walnut tracking-tight">
               Tout ce qu'il faut savoir pour créer<br className="hidden sm:block" /> un CV qui donne envie de te rencontrer
@@ -494,7 +493,6 @@ export default function TipsPage({ onBack }) {
         {/* ── CTA final ──────────────────────────────────────────── */}
         <section className="bg-warmbeige border-t border-warmtan py-16 px-4 sm:px-6">
           <div className="max-w-lg mx-auto text-center">
-            <img src="/ant.svg" alt="" className="w-20 h-20 mx-auto mb-6 animate-float" />
             <h2 className="text-2xl sm:text-3xl font-extrabold text-walnut tracking-tight mb-3">
               Prêt(e) à créer ton CV ?
             </h2>
