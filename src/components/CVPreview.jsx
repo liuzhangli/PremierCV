@@ -6,6 +6,7 @@ import { useState, useEffect, useRef } from 'react'
 import { templateMap } from '../templates/templateMap'
 import { TEMPLATES } from './TemplateSelector'
 import A4OverflowWarning from './A4OverflowWarning'
+import CVFeedbackForm from './CVFeedbackForm'
 import { A4_WIDTH_PX, A4_HEIGHT_PX, A4_CAPTURE_HEIGHT_PX, useA4Overflow } from '../utils/a4'
 import { loadHtml2Pdf } from '../utils/loadScript'
 
@@ -40,8 +41,9 @@ function generateConfetti(count = 90) {
 }
 
 export default function CVPreview({ cvData, template, onTemplateChange, onBack, accentColor, fontScale, onFontScaleChange, bulletStyle, photoEnabled, sectionOrder = [] }) {
-  const [isExporting,    setIsExporting]    = useState(false)
-  const [showCelebration, setShowCelebration] = useState(false)
+  const [isExporting, setIsExporting] = useState(false)
+  const [downloadConfirmation, setDownloadConfirmation] = useState(null)
+  const hasOfferedFeedback = useRef(false)
 
   const TemplateComponent = templateMap[template] || templateMap.moderne
 
@@ -137,7 +139,8 @@ export default function CVPreview({ cvData, template, onTemplateChange, onBack, 
         .toCanvas().toImg().toPdf().get('pdf')
 
       pdf.save(opt.filename)
-      setShowCelebration(true)
+      setDownloadConfirmation({ offerFeedback: !hasOfferedFeedback.current })
+      hasOfferedFeedback.current = true
     } catch (err) {
       console.error('Erreur lors de la génération du PDF :', err)
       alert('Une erreur est survenue lors de la génération du PDF.')
@@ -222,10 +225,9 @@ export default function CVPreview({ cvData, template, onTemplateChange, onBack, 
       )}
 
       {/* ── Aperçu du CV ────────────────────────────────────────── */}
-      {/* flex-1 flex-col justify-center : centre verticalement le CV quand il est court,
-          laisse défiler naturellement quand il dépasse la hauteur du viewport */}
-      <div className="flex-1 flex flex-col justify-center items-center py-8 px-4">
-        <div style={{ position: 'relative', boxShadow: '0 8px 40px rgba(58, 51, 43, 0.18)', borderRadius: '4px' }}>
+      {/* Sur mobile, le document A4 défile dans l’aperçu sans élargir la page. */}
+      <div className="w-full flex-1 overflow-x-auto px-4 py-8">
+        <div className="relative mx-auto w-fit" style={{ boxShadow: '0 8px 40px rgba(58, 51, 43, 0.18)', borderRadius: '4px' }}>
           <div id="cv-to-print" ref={printRef} style={{ width: '794px', background: '#fff' }}>
             <TemplateComponent cvData={cvData} accentColor={accentColor} fontScale={fontScale} bulletStyle={bulletStyle} photoEnabled={photoEnabled} sectionOrder={sectionOrder} />
           </div>
@@ -260,10 +262,11 @@ export default function CVPreview({ cvData, template, onTemplateChange, onBack, 
       </div>
 
       {/* ── Célébration ─────────────────────────────────────────── */}
-      {showCelebration && (
+      {downloadConfirmation && (
         <DownloadCelebration
           firstName={cvData.personal.firstName}
-          onDone={() => setShowCelebration(false)}
+          offerFeedback={downloadConfirmation.offerFeedback}
+          onDone={() => setDownloadConfirmation(null)}
         />
       )}
     </div>
@@ -291,24 +294,28 @@ function TemplateArrow({ dir, onClick }) {
   )
 }
 
-/* ── Overlay de célébration ──────────────────────────────────────────────────
-   Confettis plein écran + carte checkmark au centre.
-   Se referme automatiquement (4.5 s) ou au clic sur le fond / "Fermer".
-─────────────────────────────────────────────────────────────────────────── */
-function DownloadCelebration({ firstName, onDone }) {
-  /* Généré une seule fois à l'ouverture */
+function DownloadCelebration({ firstName, offerFeedback, onDone }) {
   const [pieces] = useState(() => generateConfetti(90))
+  const dialogRef = useRef(null)
+  const titleRef = useRef(null)
 
   useEffect(() => {
+    const dialog = dialogRef.current
+    dialog.showModal()
+    titleRef.current.focus({ preventScroll: true })
+    return () => dialog.close()
+  }, [])
+
+  useEffect(() => {
+    if (offerFeedback) return
     const t = setTimeout(onDone, 4500)
     return () => clearTimeout(t)
-  }, [onDone])
+  }, [offerFeedback, onDone])
 
   return (
     <>
-      {/* ── Pluie de confettis plein écran (derrière la carte) ── */}
       <div
-        className="fixed inset-0 pointer-events-none"
+        className="fixed inset-0 pointer-events-none motion-reduce:hidden"
         style={{ zIndex: 48, overflow: 'hidden' }}
         aria-hidden="true"
       >
@@ -331,52 +338,42 @@ function DownloadCelebration({ firstName, onDone }) {
         ))}
       </div>
 
-      {/* ── Fond semi-transparent cliquable ── */}
-      <div
-        className="fixed inset-0 flex items-center justify-center p-4"
-        style={{ zIndex: 50, background: 'rgba(58, 51, 43, 0.22)', backdropFilter: 'blur(3px)' }}
-        onClick={onDone}
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="cv-telecharge"
+        className="m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100vw-1.5rem)] max-w-md overflow-y-auto rounded-2xl border border-warmtan bg-parchment p-4 text-walnut shadow-card backdrop:bg-walnut/30 sm:p-6"
+        onCancel={event => {
+          event.preventDefault()
+          onDone()
+        }}
       >
-        {/* ── Carte centrale ── */}
-        <div
-          className="relative bg-parchment border border-warmtan rounded-3xl shadow-card px-10 py-9 flex flex-col items-center gap-4 max-w-xs w-full"
-          style={{ animation: 'celebrationPop 0.45s cubic-bezier(0.34,1.56,0.64,1)' }}
-          onClick={e => e.stopPropagation()}
-        >
-          {/* Cercle checkmark */}
-          <div
-            className="w-20 h-20 rounded-full flex items-center justify-center flex-shrink-0"
-            style={{
-              background: '#F47B36',
-              boxShadow: '0 6px 0 #D9621C, 0 10px 28px rgba(244,123,54,0.38)',
-            }}
-          >
-            <svg className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+        <div className="flex items-center gap-3">
+          <div aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rust-dark text-white">
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </div>
 
-          {/* Message */}
-          <div className="text-center">
-            <p className="font-extrabold text-walnut text-xl tracking-tight leading-tight">
+          <div>
+            <h2 id="cv-telecharge" ref={titleRef} tabIndex={-1} className="text-lg font-extrabold leading-tight tracking-tight focus:outline-none">
               CV téléchargé !
-            </p>
-            <p className="text-driftwood text-sm font-semibold mt-2 leading-snug">
+            </h2>
+            <p className="mt-1 text-sm leading-snug text-espresso">
               {firstName
                 ? `Bonne chance, ${firstName} !`
                 : 'Bonne chance pour tes candidatures !'}
             </p>
           </div>
 
-          {/* Fermer */}
-          <button
-            onClick={onDone}
-            className="text-xs font-bold text-driftwood hover:text-rust transition-colors duration-150"
-          >
-            Fermer
-          </button>
         </div>
-      </div>
+        {offerFeedback ? (
+          <CVFeedbackForm onClose={onDone} />
+        ) : (
+          <div className="mt-4 text-right">
+            <button type="button" onClick={onDone} className="btn-secondary">Fermer</button>
+          </div>
+        )}
+      </dialog>
     </>
   )
 }

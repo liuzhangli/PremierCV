@@ -107,7 +107,7 @@ export default function LegalPage({ onBack }) {
                 Responsabilité
               </h3>
               <p>
-                Les données saisies dans le formulaire (informations personnelles, expériences, compétences…)
+                Les données saisies dans le créateur de CV (informations personnelles, expériences, compétences…)
                 ne sont jamais transmises à un serveur et restent sous la seule responsabilité de l'utilisateur.
                 Elles sont stockées uniquement dans la mémoire temporaire du navigateur et perdues à la
                 fermeture de l'onglet.

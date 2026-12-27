@@ -1,7 +1,7 @@
 /* ─── PrivacyPage ──────────────────────────────────────────────────────────────
    Politique de confidentialité de premiercv.fr
-   Basée sur un audit réel du code : aucune donnée CV n'est envoyée à un serveur,
-   Vercel Analytics est l'unique service tiers (sans cookie, données agrégées).
+   Le CV reste dans le navigateur. Vercel héberge les avis envoyés et fournit
+   le service de mesure d’audience.
 ─────────────────────────────────────────────────────────────────────────── */
 export default function PrivacyPage({ onBack }) {
   return (
@@ -41,7 +41,7 @@ export default function PrivacyPage({ onBack }) {
           <div>
             <p className="font-semibold text-green-800 text-sm">Vos données vous appartiennent</p>
             <p className="text-green-700 text-xs mt-0.5 leading-relaxed">
-              Les informations saisies dans le formulaire ne quittent jamais votre navigateur.
+              Les informations saisies dans le créateur de CV restent dans votre navigateur.
               Aucun cookie de suivi. Aucune inscription requise.
             </p>
           </div>
@@ -51,7 +51,7 @@ export default function PrivacyPage({ onBack }) {
 
           <div className="px-6 py-5 border-b border-gray-100">
             <h2 className="font-bold text-gray-900 text-lg">Politique de confidentialité</h2>
-            <p className="text-xs text-gray-400 mt-1">Dernière mise à jour : juin 2026</p>
+            <p className="text-xs text-gray-400 mt-1">Dernière mise à jour : décembre 2026</p>
           </div>
 
           <div className="px-6 py-6 space-y-7 text-sm text-gray-700 leading-relaxed">
@@ -71,12 +71,12 @@ export default function PrivacyPage({ onBack }) {
             <section>
               <h3 className="font-semibold text-gray-900 text-sm mb-3 flex items-center gap-2">
                 <span className="w-5 h-5 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">2</span>
-                Données saisies dans le formulaire
+                Données saisies dans le créateur de CV
               </h3>
               <div className="p-4 bg-blue-50 rounded-xl border border-blue-100 space-y-2">
                 <p className="font-medium text-blue-900 text-sm">Stockage uniquement local — aucune transmission</p>
                 <p className="text-blue-800 text-xs leading-relaxed">
-                  Toutes les informations que vous saisissez (nom, adresse, e-mail, expériences professionnelles,
+                  Les informations saisies pour créer votre CV (nom, adresse, e-mail, expériences professionnelles,
                   formations, compétences, etc.) sont traitées <strong>exclusivement dans la mémoire vive (RAM)
                   de votre navigateur</strong>.
                 </p>
@@ -185,6 +185,23 @@ export default function PrivacyPage({ onBack }) {
             <section>
               <h3 className="font-semibold text-gray-900 text-sm mb-2 flex items-center gap-2">
                 <span className="w-5 h-5 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">6</span>
+                Avis sur le site
+              </h3>
+              <p>
+                Après le téléchargement du PDF, vous pouvez envoyer un avis pour aider à améliorer le site.
+                PremierCV enregistre la date d’envoi et les réponses que vous choisissez de donner dans
+                un espace privé chez Vercel. Les réponses peuvent contenir une note, les fonctionnalités
+                utilisées, une catégorie de profil et une suggestion.
+              </p>
+              <p className="mt-2">
+                Le formulaire d’avis ne joint pas votre CV et ne demande pas vos coordonnées. Évitez d’indiquer
+                des informations personnelles dans le champ de suggestion.
+              </p>
+            </section>
+
+            <section>
+              <h3 className="font-semibold text-gray-900 text-sm mb-2 flex items-center gap-2">
+                <span className="w-5 h-5 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">7</span>
                 Vos droits (RGPD)
               </h3>
               <p>
@@ -192,15 +209,11 @@ export default function PrivacyPage({ onBack }) {
                 vous disposez de droits sur vos données personnelles : accès, rectification, effacement,
                 portabilité et opposition.
               </p>
-              <p className="mt-2">
-                Étant donné qu'aucune donnée personnelle n'est collectée ni conservée par ce site,
-                ces droits ne trouvent pas à s'appliquer en pratique.
-              </p>
             </section>
 
             <section>
               <h3 className="font-semibold text-gray-900 text-sm mb-2 flex items-center gap-2">
-                <span className="w-5 h-5 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">7</span>
+                <span className="w-5 h-5 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">8</span>
                 Modifications
               </h3>
               <p>
