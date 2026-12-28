@@ -1,5 +1,6 @@
 /* ─── /exemples-cv — Galerie de tous les guides de CV ───────────────────── */
 import { Link } from 'react-router-dom'
+import GuidePageHeader from '../components/GuidePageHeader'
 import { SEO_PAGES, SEO_PAGE_LABELS } from '../data/seoPages'
 import { usePageMeta } from '../utils/usePageMeta'
 
@@ -9,33 +10,13 @@ export default function ExemplesPage() {
   return (
     <div className="min-h-screen bg-cream font-nunito">
 
-      {/* ── Header ──────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-50 bg-parchment border-b border-warmtan shadow-soft">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-          <Link to="/" className="flex items-center gap-2.5 no-underline">
-            <img src="/favicon.svg" alt="" className="w-10 h-10 flex-shrink-0" draggable="false" />
-            <div>
-              <div className="text-[15px] font-extrabold text-walnut leading-none tracking-tight">Premier CV</div>
-              <div className="text-xs text-driftwood mt-0.5 hidden sm:block font-medium">Ton premier CV, simple et rapide</div>
-            </div>
-          </Link>
-          <Link
-            to="/creer-mon-cv"
-            className="btn-primary text-[13px] sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl no-underline"
-          >
-            Faire mon CV
-          </Link>
-        </div>
-      </header>
+      <GuidePageHeader />
 
       {/* ── Hero ─────────────────────────────────────────────────── */}
-      <section
-        className="py-14 sm:py-20 px-4"
-        style={{ background: 'radial-gradient(ellipse at 50% -10%, #F1E7D6 0%, #FAF5EC 60%)' }}
-      >
+      <section className="article-hero py-14 sm:py-20 px-4">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-[10px] font-bold uppercase tracking-widest text-rust mb-3">Guides & exemples</p>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-walnut leading-tight tracking-tight mb-5">
+          <h1 className="editorial-title mb-5 text-3xl leading-tight text-walnut sm:text-5xl">
             Exemples de CV gratuits<br />pour tous les profils
           </h1>
           <p className="text-base text-espresso font-medium max-w-2xl mx-auto mb-8 leading-relaxed">
@@ -44,8 +25,7 @@ export default function ExemplesPage() {
           </p>
           <Link
             to="/creer-mon-cv"
-            className="inline-flex items-center gap-2 font-extrabold text-white rounded-2xl text-[16px] px-8 py-4 no-underline transition-all duration-100 active:translate-y-[3px]"
-            style={{ background: '#F47B36', boxShadow: '0 5px 0 #D9621C, 0 10px 32px rgba(244,123,54,0.35)' }}
+            className="btn-primary article-cta"
           >
             <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -58,7 +38,7 @@ export default function ExemplesPage() {
       {/* ── Grille des guides ─────────────────────────────────────── */}
       <section className="py-12 sm:py-16 px-4 bg-parchment border-t border-warmtan">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-walnut tracking-tight mb-8 text-center">
+          <h2 className="editorial-title mb-8 text-center text-2xl text-walnut sm:text-3xl">
             Tous nos guides de CV
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -66,12 +46,11 @@ export default function ExemplesPage() {
               <Link
                 key={page.slug}
                 to={`/${page.slug}`}
-                className="group bg-cream border border-warmtan rounded-2xl p-6 shadow-soft hover:shadow-card-up hover:-translate-y-0.5 transition-all duration-200 no-underline flex flex-col gap-3"
+                className="group flex flex-col gap-3 rounded-lg border border-warmtan bg-cream p-6 hover:border-rust"
               >
                 {page.badge && (
                   <span
-                    className="self-start text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide"
-                    style={{ background: 'rgba(244,123,54,0.10)', color: '#F47B36' }}
+                    className="self-start rounded-full bg-rust-light px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-rust-dark"
                   >
                     {page.badge}
                   </span>
@@ -95,18 +74,17 @@ export default function ExemplesPage() {
       </section>
 
       {/* ── CTA final ─────────────────────────────────────────────── */}
-      <section className="py-14 sm:py-20 px-4 bg-walnut border-t border-walnut">
+      <section className="site-closing py-14 sm:py-20 px-4">
         <div className="max-w-xl mx-auto text-center">
-          <h2 className="text-2xl font-extrabold text-parchment tracking-tight mb-4">
+          <h2 className="editorial-title mb-4 text-3xl sm:text-4xl">
             Prêt(e) à créer ton CV ?
           </h2>
-          <p className="text-parchment/60 font-medium mb-8 leading-relaxed">
+          <p className="font-medium mb-8 leading-relaxed">
             Tu as lu le guide — maintenant passe à l'action. 15 minutes et ton CV est téléchargeable en PDF.
           </p>
           <Link
             to="/creer-mon-cv"
-            className="inline-flex items-center gap-2 font-extrabold text-white rounded-2xl text-[16px] px-8 py-4 no-underline transition-all duration-100 active:translate-y-[3px]"
-            style={{ background: '#F47B36', boxShadow: '0 5px 0 #D9621C, 0 10px 32px rgba(244,123,54,0.35)' }}
+            className="btn-primary article-cta"
           >
             Créer mon CV gratuitement
           </Link>
@@ -122,7 +100,7 @@ export default function ExemplesPage() {
             </Link>
           ))}
         </nav>
-        <p className="mt-3 pb-6 text-center text-xs text-warmtan font-semibold">
+        <p className="mt-3 pb-6 text-center text-xs text-driftwood font-semibold">
           © {new Date().getFullYear()} premiercv.fr — Outil gratuit de création de CV
         </p>
       </footer>

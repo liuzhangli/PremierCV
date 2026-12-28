@@ -2,368 +2,235 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   DESIGN SYSTEM — premiercv.fr · Direction artistique RISO ZINE
-   Fanzine photocopié, sérigraphie 2 tons, ombres dures, typographie condensée.
-═══════════════════════════════════════════════════════════════════════════ */
-
-/* ── Variables CSS ────────────────────────────────────────────────────────── */
 :root {
-  --vermilion: #E8431E;
-  --orange:    #FF6B35;
-  --ink:       #1B1A17;
-  --ink-soft:  #4A463E;
-  --ink-mid:   #8A857A;
-  --paper:     #FBF7EF;
-  --paper-2:   #F3ECDD;
-  --line:      #E2D9C6;
-  --valid:     #2F7D4F;
-
-  /* Legacy aliases */
-  --cream:       #F3ECDD;
-  --warmbeige:   #EDE5D5;
-  --parchment:   #FBF7EF;
-  --warmtan:     #E2D9C6;
-  --walnut:      #1B1A17;
-  --driftwood:   #8A857A;
-  --rust:        #E8431E;
-  --rust-dark:   #C73518;
-  --rust-light:  #FDE8E2;
-  --espresso:    #4A463E;
-  --terraclay:   #D9534F;
+  --vermilion: theme('colors.vermilion');
+  --orange-glow: #FF9E57;
+  --ink: theme('colors.ink.DEFAULT');
+  --ink-soft: theme('colors.ink.soft');
+  --ink-mid: theme('colors.ink.mid');
+  --paper: theme('colors.paper.DEFAULT');
+  --paper-2: theme('colors.paper.2');
+  --line: theme('colors.line');
+  --rust: theme('colors.rust.DEFAULT');
+  --rust-dark: theme('colors.rust.dark');
+  --rust-light: theme('colors.rust.light');
+  --header-tone: #3b190e;
+  --control-line: #ad8265;
 }
-
-/* ── Base ─────────────────────────────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; }
 
 body {
   font-family: 'Archivo', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #F3ECDD;
-  background-image: radial-gradient(rgba(255,107,53,0.09) 1.2px, transparent 1.2px);
-  background-size: 7px 7px;
-  color: #2D2B27;
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   SIGNATURES VISUELLES ZINE
-═══════════════════════════════════════════════════════════════════════════ */
-
-/* A. Titre en surimpression décalée ─────────────────────────────────────── */
-.zine-title {
-  font-family: 'Anton', sans-serif;
-  text-transform: uppercase;
-  line-height: 0.88;
-  letter-spacing: 0.005em;
+  background: var(--paper-2);
   color: var(--ink);
-  position: relative;
-}
-.zine-title .duo {
-  position: relative;
-  color: var(--vermilion);
-  display: inline-block;
-}
-.zine-title .duo::before {
-  content: attr(data-text);
-  position: absolute;
-  left: 5px;
-  top: 5px;
-  color: var(--vermilion);
-  opacity: 0.5;
-  z-index: -1;
-  pointer-events: none;
 }
 
-/* B. Étiquette pivotée ──────────────────────────────────────────────────── */
-.zine-tag {
-  display: inline-block;
-  background: var(--ink);
+.editorial-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+.site-header {
+  border-bottom: 2px solid var(--vermilion);
+  background: linear-gradient(110deg, var(--header-tone), #632b16);
   color: var(--paper);
-  font-family: 'Anton', sans-serif;
-  text-transform: uppercase;
-  font-size: 15px;
-  letter-spacing: 0.04em;
-  padding: 7px 14px;
-  transform: rotate(-2.5deg);
 }
 
-/* C. Bouton CTA vermillon ────────────────────────────────────────────────── */
-.zine-cta {
+.site-wordmark {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+}
+
+.site-wordmark span {
+  color: var(--orange-glow);
+}
+
+.site-header-muted {
+  color: #f5d1ba;
+}
+
+.site-header .btn-secondary,
+.site-header .btn-icon:not(.active),
+.site-header .site-header-control {
+  border-color: #ffc19573;
+  background: #ffffff0d;
+  color: var(--paper);
+}
+
+.site-header .btn-secondary:hover,
+.site-header .btn-icon:not(.active):hover,
+.site-header .site-header-control:hover {
+  background: #ffffff24;
+}
+
+.site-header :is(a, button):focus-visible {
+  outline-color: var(--orange-glow);
+}
+
+.article-hero {
+  background: linear-gradient(130deg, var(--paper), var(--rust-light));
+}
+
+.site-closing {
+  background: linear-gradient(112deg, var(--orange-glow), var(--vermilion) 70%, #ed702b);
+  color: var(--ink);
+}
+
+.site-closing .btn-primary {
+  background: var(--header-tone);
+  color: var(--paper);
+}
+
+.site-closing .btn-primary:hover {
+  background: #572211;
+}
+
+.site-closing .btn-primary:focus-visible {
+  outline-color: var(--ink);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-icon {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: var(--vermilion);
-  color: #fff;
-  font-family: 'Anton', sans-serif;
-  text-transform: uppercase;
-  font-size: 20px;
-  letter-spacing: 0.03em;
-  padding: 13px 26px;
-  box-shadow: 5px 5px 0 rgba(27,26,23,0.7);
-  border: none;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 800;
   cursor: pointer;
-  transition: transform .15s ease, box-shadow .15s ease;
-  text-decoration: none;
-  border-radius: 10px;
 }
-.zine-cta:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 3px 3px 0 rgba(27,26,23,0.7);
-}
-.zine-cta:active {
-  transform: translate(6px, 6px);
-  box-shadow: 1px 1px 0 var(--ink);
-}
-.zine-cta:focus-visible {
-  outline: 3px solid var(--vermilion);
-  outline-offset: 3px;
-}
-
-/* D. Carte « collée » ───────────────────────────────────────────────────── */
-.zine-card {
-  background: #fff;
-  border: 2.5px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--vermilion);
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-.zine-card:hover {
-  transform: rotate(0deg) !important;
-  box-shadow: 8px 8px 0 var(--ink) !important;
-}
-
-/* E. Label mono ──────────────────────────────────────────────────────────── */
-.zine-cap {
-  font-family: 'Spline Sans Mono', monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-mid);
-}
-.zine-arrow {
-  font-family: 'Caveat', cursive;
-  font-weight: 700;
-  font-size: 28px;
-  color: var(--vermilion);
-}
-
-/* Section label (small uppercase above section titles) */
-.zine-section-label {
-  font-family: 'Spline Sans Mono', monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-mid);
-  display: block;
-  margin-bottom: 10px;
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   BOUTONS SIGNATURE — ombres dures, Anton uppercase
-═══════════════════════════════════════════════════════════════════════════ */
 
 .btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
   padding: 11px 22px;
   background: var(--vermilion);
-  color: #fff;
-  font-family: 'Anton', sans-serif;
-  font-size: 15px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border: none;
-  border-radius: 8px;
-  box-shadow: 4px 4px 0 rgba(27,26,23,0.65);
-  cursor: pointer;
-  transition: transform .15s ease, box-shadow .15s ease;
-  white-space: nowrap;
-  user-select: none;
-}
-.btn-primary:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 rgba(27,26,23,0.65);
-}
-.btn-primary:active {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 rgba(27,26,23,0.65);
-}
-.btn-primary:disabled,
-.btn-primary[disabled] {
-  opacity: 0.45;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: 4px 4px 0 rgba(27,26,23,0.65);
-}
-.btn-primary:focus-visible {
-  outline: 3px solid var(--vermilion);
-  outline-offset: 2px;
+  color: var(--ink);
 }
 
-/* Bouton secondaire — fantôme, bordure encre */
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 20px;
+.btn-primary:hover {
+  background: var(--orange-glow);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary,
+.btn-icon {
+  border-color: var(--control-line);
   background: var(--paper);
   color: var(--ink);
-  font-family: 'Archivo', sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  border: 1.5px solid var(--ink-mid);
-  border-radius: 8px;
-  box-shadow: 3px 3px 0 rgba(27,26,23,0.3);
-  cursor: pointer;
-  transition: transform .15s ease, box-shadow .15s ease;
-  white-space: nowrap;
-  user-select: none;
-}
-.btn-secondary:hover {
-  transform: translate(1px, 1px);
-  box-shadow: 2px 2px 0 rgba(27,26,23,0.3);
-}
-.btn-secondary:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 rgba(27,26,23,0.3);
-}
-.btn-secondary:focus-visible {
-  outline: 3px solid var(--vermilion);
-  outline-offset: 2px;
 }
 
-/* Icône-only */
+.btn-secondary {
+  padding: 10px 20px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
 .btn-icon {
   width: 42px;
   height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--paper-2);
-  border: 1.5px solid var(--line);
-  border-radius: 8px;
-  color: var(--ink);
-  cursor: pointer;
-  box-shadow: 2px 2px 0 rgba(27,26,23,0.2);
-  transition: transform .15s ease, box-shadow .15s ease;
 }
+
+.btn-secondary:hover,
 .btn-icon:hover {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 rgba(27,26,23,0.2);
+  background: var(--rust-light);
 }
-.btn-icon:active {
-  transform: translate(2px, 2px);
+
+.btn-icon.active {
+  border-color: transparent;
+  background: var(--vermilion);
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-icon:focus-visible,
+.site-header-control:focus-visible,
+.template-card:focus-visible,
+.faq-question:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+
+.article-cta {
+  max-width: 100%;
+  padding: 0.8rem 1.2rem;
+}
+
+@media (max-width: 639px) {
+  .preview-toolbar__action {
+    gap: 0.375rem;
+    padding-inline: 0.625rem;
+  }
+}
+
+.cv-form-area {
+  background: var(--paper-2);
+}
+
+.cv-form-area :is(input:not([type]), input[type='text'], input[type='email'], input[type='tel'], input[type='url'], input[type='date'], textarea, select) {
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  background: #fffdf9;
+  color: var(--ink);
+}
+
+.cv-form-area :is(input:not([type]), input[type='text'], input[type='email'], input[type='tel'], input[type='url'], input[type='date'], textarea, select):focus {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+  border-color: var(--rust);
   box-shadow: none;
 }
-.btn-icon.active {
-  background: var(--vermilion);
-  border-color: transparent;
-  color: #fff;
-  box-shadow: 2px 2px 0 rgba(27,26,23,0.35);
-}
-.btn-icon:focus-visible {
-  outline: 3px solid var(--vermilion);
-  outline-offset: 2px;
-}
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   OVERRIDES CHAMPS DE SAISIE — zone formulaire
-═══════════════════════════════════════════════════════════════════════════ */
-.cv-form-area {
-  background-color: var(--paper-2) !important;
-  background-image: radial-gradient(rgba(255,107,53,0.12) 1.2px, transparent 1.2px) !important;
-  background-size: 7px 7px !important;
-}
-
-.cv-form-area input[type="text"],
-.cv-form-area input[type="email"],
-.cv-form-area input[type="tel"],
-.cv-form-area input[type="url"],
-.cv-form-area input[type="date"],
-.cv-form-area textarea {
-  background-color: #fff !important;
-  border: 1.5px solid var(--line) !important;
-  border-radius: 8px !important;
-  color: var(--ink) !important;
-  font-family: 'Archivo', sans-serif !important;
-}
-.cv-form-area input::placeholder,
-.cv-form-area textarea::placeholder {
-  color: var(--ink-mid) !important;
-}
-.cv-form-area input:focus,
-.cv-form-area textarea:focus {
-  outline: 3px solid var(--vermilion) !important;
-  outline-offset: 2px !important;
-  border-color: var(--vermilion) !important;
-  box-shadow: none !important;
-  --tw-ring-shadow: none !important;
+.cv-form-area :is(input, textarea)::placeholder {
+  color: var(--ink-mid);
 }
 
 .cv-form-area label {
-  font-family: 'Spline Sans Mono', monospace !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.06em !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  color: var(--ink-soft) !important;
+  color: var(--ink);
 }
 
-.cv-form-area select {
-  background-color: #fff !important;
-  border: 1.5px solid var(--line) !important;
-  border-radius: 8px !important;
-  color: var(--ink) !important;
-  font-family: 'Archivo', sans-serif !important;
-}
-.cv-form-area input[type="checkbox"] {
-  accent-color: var(--vermilion);
+.cv-form-area input[type='checkbox'] {
+  accent-color: var(--rust);
 }
 
-/* Color overrides */
-.cv-form-area .bg-blue-700  { background-color: var(--ink) !important; }
-.cv-form-area .hover\:bg-blue-800:hover { background-color: var(--ink-soft) !important; }
-.cv-form-area .bg-blue-100  { background-color: var(--rust-light) !important; }
-.cv-form-area .text-blue-800 { color: var(--ink-soft) !important; }
-.cv-form-area .hover\:text-blue-700:hover { color: var(--vermilion) !important; }
-.cv-form-area .hover\:bg-blue-200:hover { background-color: #fcd4cb !important; }
-.cv-form-area .text-blue-400 { color: var(--ink-mid) !important; }
-.cv-form-area .focus\:ring-blue-500:focus { --tw-ring-color: rgba(232,67,30,0.25) !important; }
-.cv-form-area .text-gray-700 { color: var(--ink) !important; }
-.cv-form-area .text-gray-400 { color: var(--ink-mid) !important; }
-.cv-form-area .text-blue-600 { color: var(--vermilion) !important; }
-
-/* Section cards in form */
 .section-card {
-  background: #fff;
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(27,26,23,0.07);
-  transition: box-shadow .15s ease, transform .15s ease;
-}
-.section-card:focus-within {
-  border-color: var(--vermilion);
-  box-shadow: 0 2px 12px rgba(232,67,30,0.12);
+  background: var(--paper);
+  box-shadow: 0 2px 8px #281a130b;
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   TEMPLATE CARDS — ombre dure, sélection vermillon
-═══════════════════════════════════════════════════════════════════════════ */
+.section-card:focus-within {
+  border-color: var(--rust);
+}
+
 .template-card {
-  border: 1.5px solid var(--line) !important;
-  border-radius: 10px !important;
-  transition: transform .15s ease, box-shadow .15s ease;
+  padding: 12px 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 3px 10px #281a1314;
 }
-.template-card:not(.template-selected):hover {
-  transform: translate(-2px, -2px) !important;
-  box-shadow: 5px 5px 0 rgba(232,67,30,0.6) !important;
+
+.template-card:hover,
+.template-card[aria-current='true'] {
+  border-color: var(--rust);
 }
-.template-selected {
-  box-shadow: 5px 5px 0 rgba(232,67,30,0.7) !important;
-  border-color: var(--vermilion) !important;
+
+.template-card[aria-current='true'] {
+  box-shadow: 0 0 0 1px var(--rust);
+}
+
+.faq-question:focus-visible {
+  outline-offset: -3px;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -410,15 +277,6 @@ body {
 
 .animate-enter { animation: slideDown 0.25s ease-out; }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   ACCESSIBILITÉ — préférence reduced-motion
-═══════════════════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
-  .zine-tag,
-  .zine-card { transform: none !important; }
-  .zine-cta:hover,
-  .btn-primary:hover,
-  .btn-secondary:hover,
-  .btn-icon:hover { transform: none !important; }
-  .template-card:not(.template-selected):hover { transform: none !important; }
+  .bar-complete { animation: none; }
 }

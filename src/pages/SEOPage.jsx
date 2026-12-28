@@ -6,31 +6,9 @@
 ─────────────────────────────────────────────────────────────────────────── */
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import GuidePageHeader from '../components/GuidePageHeader'
 import { SEO_PAGES_MAP, SEO_PAGE_LABELS } from '../data/seoPages'
 import { usePageMeta } from '../utils/usePageMeta'
-
-/* ── Header sticky ────────────────────────────────────────────────────── */
-function SiteNav() {
-  return (
-    <header className="sticky top-0 z-50 bg-parchment border-b border-warmtan shadow-soft">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-        <Link to="/" className="flex items-center gap-2.5 no-underline">
-          <img src="/favicon.svg" alt="" className="w-10 h-10 flex-shrink-0" draggable="false" />
-          <div>
-            <div className="text-[15px] font-extrabold text-walnut leading-none tracking-tight">Premier CV</div>
-            <div className="text-xs text-driftwood mt-0.5 hidden sm:block font-medium">Ton premier CV, simple et rapide</div>
-          </div>
-        </Link>
-        <Link
-          to="/creer-mon-cv"
-          className="btn-primary text-[13px] sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl no-underline"
-        >
-          Faire mon CV
-        </Link>
-      </div>
-    </header>
-  )
-}
 
 /* ── FAQ accordéon ────────────────────────────────────────────────────── */
 function FAQItem({ q, a }) {
@@ -39,11 +17,13 @@ function FAQItem({ q, a }) {
     <div className="border border-warmtan rounded-xl overflow-hidden">
       <button
         onClick={() => setOpen(o => !o)}
-        className="w-full flex items-start justify-between gap-3 px-5 py-4 text-left bg-cream hover:bg-warmbeige/60 transition-colors duration-150"
+        aria-expanded={open}
+        className="faq-question w-full flex items-start justify-between gap-3 px-5 py-4 text-left bg-cream hover:bg-rust-light"
       >
         <span className="font-bold text-walnut text-sm leading-snug">{q}</span>
         <svg
-          className={`w-4 h-4 text-driftwood flex-shrink-0 mt-0.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          aria-hidden="true"
+          className={`w-4 h-4 text-rust flex-shrink-0 mt-0.5 ${open ? 'rotate-180' : ''}`}
           fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}
         >
           <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
@@ -59,18 +39,11 @@ function FAQItem({ q, a }) {
 }
 
 /* ── CTA Button ─────────────────────────────────────────────────────── */
-function CTAButton({ children, size = 'md' }) {
-  const cls = size === 'lg'
-    ? 'text-[17px] px-10 py-4'
-    : 'text-sm px-6 py-3'
+function CTAButton({ children }) {
   return (
     <Link
       to="/creer-mon-cv"
-      className={`inline-flex items-center justify-center gap-2 font-extrabold text-white rounded-2xl transition-all duration-100 active:translate-y-[3px] no-underline ${cls}`}
-      style={{
-        background: '#F47B36',
-        boxShadow: '0 5px 0 #D9621C, 0 10px 32px rgba(244,123,54,0.35)',
-      }}
+      className="btn-primary article-cta"
     >
       <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -103,7 +76,7 @@ function SiteFooter() {
           </Link>
         ))}
       </nav>
-      <p className="mt-3 pb-6 text-center text-xs text-warmtan font-semibold">
+      <p className="mt-3 pb-6 text-center text-xs text-driftwood font-semibold">
         © {year} premiercv.fr — Outil gratuit de création de CV
       </p>
     </footer>
@@ -120,13 +93,10 @@ export default function SEOPage({ data }) {
 
   return (
     <div className="min-h-screen bg-cream font-nunito">
-      <SiteNav />
+      <GuidePageHeader />
 
       {/* ══ HERO ═════════════════════════════════════════════════════ */}
-      <section
-        className="py-14 sm:py-20 px-4"
-        style={{ background: 'radial-gradient(ellipse at 50% -10%, #F1E7D6 0%, #FAF5EC 60%)' }}
-      >
+      <section className="article-hero py-14 sm:py-20 px-4">
         <div className="max-w-3xl mx-auto">
 
           {/* Breadcrumb */}
@@ -142,8 +112,7 @@ export default function SEOPage({ data }) {
           {data.badge && (
             <div className="inline-flex items-center gap-1.5 mb-4">
               <span
-                className="text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wide"
-                style={{ background: 'rgba(244,123,54,0.12)', color: '#F47B36' }}
+                className="rounded-full bg-rust-light px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-rust-dark"
               >
                 {data.badge}
               </span>
@@ -151,7 +120,7 @@ export default function SEOPage({ data }) {
           )}
 
           {/* H1 */}
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-walnut leading-tight tracking-tight mb-6">
+          <h1 className="editorial-title mb-6 text-3xl leading-tight text-walnut sm:text-5xl">
             {data.h1}
           </h1>
 
@@ -163,12 +132,12 @@ export default function SEOPage({ data }) {
           </div>
 
           {/* CTA */}
-          <CTAButton size="lg">Créer mon CV gratuitement</CTAButton>
+          <CTAButton>Créer mon CV gratuitement</CTAButton>
 
           {/* Trust badges */}
           <div className="flex flex-wrap gap-x-5 gap-y-2 mt-5">
             {['✓ 100 % gratuit', '✓ Sans inscription', '✓ PDF immédiat', '✓ 9 modèles'].map(b => (
-              <span key={b} className="text-xs font-semibold text-driftwood/70">{b}</span>
+              <span key={b} className="text-xs font-semibold text-driftwood">{b}</span>
             ))}
           </div>
         </div>
@@ -186,11 +155,10 @@ export default function SEOPage({ data }) {
               {data.whatToInclude.items.map((item, i) => (
                 <div
                   key={i}
-                  className="flex gap-4 bg-cream border border-warmtan rounded-xl p-4 shadow-soft hover:shadow-card-up hover:-translate-y-0.5 transition-all duration-200"
+                  className="flex gap-4 bg-cream border border-warmtan rounded-lg p-4"
                 >
                   <div
-                    className="w-7 h-7 rounded-full flex items-center justify-center text-[12px] font-black text-white flex-shrink-0 mt-0.5"
-                    style={{ background: '#F47B36', boxShadow: '0 2px 0 #D9621C' }}
+                    className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-vermilion text-xs font-bold text-walnut"
                   >
                     {i + 1}
                   </div>
@@ -219,8 +187,7 @@ export default function SEOPage({ data }) {
                   className="relative bg-cream border border-warmtan rounded-xl px-6 py-5 shadow-soft"
                 >
                   <div
-                    className="absolute -left-0 top-5 bottom-5 w-1 rounded-full"
-                    style={{ background: '#F47B36' }}
+                    className="absolute left-0 top-5 bottom-5 w-1 rounded-full bg-vermilion"
                   />
                   <p className="text-[14px] text-walnut leading-relaxed italic font-medium">
                     "{ex}"
@@ -249,8 +216,7 @@ export default function SEOPage({ data }) {
                 {data.skills.items.map((skill, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm text-walnut font-medium">
                     <span
-                      className="w-5 h-5 flex-shrink-0 mt-0.5 rounded-full flex items-center justify-center text-[10px] font-black text-white"
-                      style={{ background: '#F47B36', boxShadow: '0 1px 0 #D9621C' }}
+                      className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-vermilion text-[10px] font-black text-walnut"
                     >
                       ✓
                     </span>
@@ -271,8 +237,7 @@ export default function SEOPage({ data }) {
                 {data.mistakes.items.map((m, i) => (
                   <li key={i} className="flex gap-3">
                     <span
-                      className="w-5 h-5 flex-shrink-0 mt-0.5 rounded-full flex items-center justify-center text-[11px] font-black text-white"
-                      style={{ background: '#C0392B', boxShadow: '0 1px 0 #96281B' }}
+                      className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-terraclay text-[11px] font-black text-white"
                     >
                       ✗
                     </span>
@@ -319,12 +284,11 @@ export default function SEOPage({ data }) {
                 <Link
                   key={page.slug}
                   to={`/${page.slug}`}
-                  className="group bg-cream border border-warmtan rounded-xl p-5 shadow-soft hover:shadow-card-up hover:-translate-y-0.5 transition-all duration-200 no-underline flex flex-col gap-2"
+                  className="group flex flex-col gap-2 rounded-lg border border-warmtan bg-parchment p-5 hover:border-rust"
                 >
                   {page.badge && (
                     <span
-                      className="self-start text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide"
-                      style={{ background: 'rgba(244,123,54,0.10)', color: '#F47B36' }}
+                      className="self-start rounded-full bg-rust-light px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-rust-dark"
                     >
                       {page.badge}
                     </span>
@@ -349,17 +313,17 @@ export default function SEOPage({ data }) {
       )}
 
       {/* ══ CTA FINAL ════════════════════════════════════════════════ */}
-      <section className="py-16 sm:py-24 px-4 bg-walnut border-t border-walnut">
+      <section className="site-closing py-16 sm:py-24 px-4">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-parchment tracking-tight mb-4">
+          <h2 className="editorial-title mb-4 text-3xl sm:text-4xl">
             Prêt(e) à créer ton CV ?
           </h2>
-          <p className="text-parchment/60 font-medium mb-10 leading-relaxed max-w-lg mx-auto">
+          <p className="font-medium mb-10 leading-relaxed max-w-lg mx-auto">
             15 minutes suffisent. Choisis ton modèle parmi 9 disponibles, remplis tes informations,
             et télécharge ton CV en PDF. Gratuit, sans inscription.
           </p>
-          <CTAButton size="lg">Créer mon CV maintenant — c'est gratuit</CTAButton>
-          <p className="mt-5 text-parchment/40 text-xs font-semibold">
+          <CTAButton>Créer mon CV maintenant — c'est gratuit</CTAButton>
+          <p className="mt-5 text-xs font-semibold">
             Sans inscription · Sans email · PDF en un clic
           </p>
         </div>

@@ -253,7 +253,7 @@ export default function LandingPage({ onNavigate }) {
         </section>
       </main>
 
-      <div className="home-shell [&_footer]:mt-0 [&_footer]:border-t-0 [&_footer_button]:text-espresso [&_footer_p]:text-espresso">
+      <div className="home-shell [&_footer]:mt-0 [&_footer]:border-t-0 [&_footer_button]:text-[#4a463e] [&_footer_p]:text-[#4a463e]">
         <Footer onNavigate={onNavigate} />
       </div>
     </div>

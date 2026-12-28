@@ -5,8 +5,8 @@
 import SectionCard from './SectionCard'
 import { createId } from '../../utils/helpers'
 
-const input = 'w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white transition-all duration-200'
-const label = 'block text-sm font-medium text-gray-700 mb-1.5'
+const input = 'w-full px-3.5 py-2.5 bg-parchment border border-warmtan rounded-xl text-sm text-walnut placeholder-driftwood focus:outline-none focus:ring-2 focus:ring-rust focus:border-transparent focus:bg-white transition-all duration-200'
+const label = 'block text-sm font-medium text-espresso mb-1.5'
 
 const emptyEntry = () => ({
   id: createId(),
@@ -34,7 +34,7 @@ export default function Extracurricular({ data = [], onChange }) {
         {data.map((entry, index) => (
           <div
             key={entry.id}
-            className="animate-enter relative p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-3"
+            className="animate-enter relative p-4 bg-parchment rounded-xl border border-warmtan space-y-3"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">
@@ -74,7 +74,7 @@ export default function Extracurricular({ data = [], onChange }) {
               </div>
               <div className="sm:col-span-2">
                 <label className={label}>
-                  Lieu <span className="text-gray-400 font-normal text-xs">(optionnel)</span>
+                  Lieu <span className="text-driftwood font-normal text-xs">(optionnel)</span>
                 </label>
                 <input
                   type="text"
@@ -107,11 +107,11 @@ export default function Extracurricular({ data = [], onChange }) {
                 <label className="flex items-center gap-2 mt-2 cursor-pointer select-none">
                   <input
                     type="checkbox"
-                    className="w-4 h-4 rounded text-blue-700 border-gray-300 focus:ring-blue-500"
+                    className="w-4 h-4 rounded text-rust border-warmtan focus:ring-rust"
                     checked={entry.current}
                     onChange={e => updateEntry(entry.id, 'current', e.target.checked)}
                   />
-                  <span className="text-xs text-gray-600">Toujours en cours</span>
+                  <span className="text-xs text-espresso">Toujours en cours</span>
                 </label>
               </div>
             </div>
@@ -119,7 +119,7 @@ export default function Extracurricular({ data = [], onChange }) {
             <div>
               <label className={label}>
                 Description{' '}
-                <span className="text-gray-400 font-normal text-xs">— une ligne = un point</span>
+                <span className="text-driftwood font-normal text-xs">— une ligne = un point</span>
               </label>
               <textarea
                 rows={3}
@@ -133,7 +133,7 @@ export default function Extracurricular({ data = [], onChange }) {
         ))}
 
         {data.length === 0 && (
-          <p className="text-sm text-gray-500 leading-relaxed">
+          <p className="text-sm text-driftwood leading-relaxed">
             Le bénévolat, un club sportif ou un rôle de délégué comptent autant qu'un stage
             quand on débute. Ajoute-les ici.
           </p>

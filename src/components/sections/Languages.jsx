@@ -1,8 +1,8 @@
 import SectionCard from './SectionCard'
 import { createId } from '../../utils/helpers'
 
-const input = 'w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white transition-all duration-200'
-const label = 'block text-sm font-medium text-gray-700 mb-1.5'
+const input = 'w-full px-3.5 py-2.5 bg-parchment border border-warmtan rounded-xl text-sm text-walnut placeholder-driftwood focus:outline-none focus:ring-2 focus:ring-rust focus:border-transparent focus:bg-white transition-all duration-200'
+const label = 'block text-sm font-medium text-espresso mb-1.5'
 
 const LEVELS = ['Natif', 'Bilingue', 'Courant', 'Avancé', 'Intermédiaire', 'Débutant']
 
@@ -27,7 +27,7 @@ export default function Languages({ data, onChange }) {
         {data.map((entry, index) => (
           <div
             key={entry.id}
-            className="animate-enter flex items-end gap-3 p-4 bg-gray-50 rounded-xl border border-gray-200"
+            className="animate-enter flex items-end gap-3 p-4 bg-parchment rounded-xl border border-warmtan"
           >
             <div className="flex-1">
               <label className={label}>Langue</label>
@@ -56,7 +56,7 @@ export default function Languages({ data, onChange }) {
             {data.length > 1 && (
               <button
                 onClick={() => removeEntry(entry.id)}
-                className="mb-0.5 p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all duration-200 shrink-0"
+                className="mb-0.5 p-2 text-driftwood hover:text-red-500 hover:bg-red-50 rounded-lg transition-all duration-200 shrink-0"
                 aria-label="Supprimer"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

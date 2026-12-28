@@ -195,17 +195,16 @@ export default function TipsPage({ onBack }) {
     <div className="min-h-screen bg-cream flex flex-col font-nunito">
 
       {/* ── Header ───────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-50 bg-parchment border-b border-warmtan shadow-soft">
+      <header className="site-header sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-4">
-          <button onClick={onBack} className="btn-secondary text-sm px-4 py-2 rounded-xl gap-2 flex-shrink-0">
+          <button onClick={onBack} aria-label="Retour" className="btn-secondary flex-shrink-0">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             <span className="hidden sm:inline">Retour</span>
           </button>
-          <div className="flex items-center gap-2.5 min-w-0">
-            <img src="/favicon.svg" alt="" className="w-8 h-8 flex-shrink-0" />
-            <h1 className="text-[15px] font-extrabold text-walnut leading-none tracking-tight truncate">
+          <div className="min-w-0">
+            <h1 className="text-sm font-extrabold leading-tight sm:text-base">
               Conseils pour ton premier CV
             </h1>
           </div>
@@ -222,7 +221,7 @@ export default function TipsPage({ onBack }) {
       </header>
 
       {/* ── Nav d'ancres ─────────────────────────────────────────── */}
-      <nav className="sticky top-[57px] z-40 bg-parchment/95 backdrop-blur-sm border-b border-warmtan px-4 sm:px-6 py-2 overflow-x-auto">
+      <nav className="sticky top-[64px] z-40 overflow-x-auto border-b border-warmtan bg-parchment px-4 py-2 sm:top-[68px] sm:px-6">
         <div className="flex gap-1.5 min-w-max max-w-4xl mx-auto">
           {ANCHORS.map(a => (
             <button
@@ -237,10 +236,10 @@ export default function TipsPage({ onBack }) {
       </nav>
 
       {/* ── Hero ─────────────────────────────────────────────────── */}
-      <div className="bg-warmbeige border-b border-warmtan py-10 sm:py-14 px-4 sm:px-6">
+      <div className="article-hero border-b border-warmtan py-10 sm:py-14 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-walnut tracking-tight">
+            <h2 className="editorial-title text-3xl text-walnut sm:text-4xl">
               Tout ce qu'il faut savoir pour créer<br className="hidden sm:block" /> un CV qui donne envie de te rencontrer
             </h2>
             <p className="text-driftwood font-semibold mt-3 leading-relaxed max-w-xl">
@@ -491,12 +490,12 @@ export default function TipsPage({ onBack }) {
         </SectionBlock>
 
         {/* ── CTA final ──────────────────────────────────────────── */}
-        <section className="bg-warmbeige border-t border-warmtan py-16 px-4 sm:px-6">
+        <section className="site-closing py-16 px-4 sm:px-6">
           <div className="max-w-lg mx-auto text-center">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-walnut tracking-tight mb-3">
+            <h2 className="editorial-title mb-3 text-3xl sm:text-4xl">
               Prêt(e) à créer ton CV ?
             </h2>
-            <p className="text-driftwood font-semibold leading-relaxed mb-8">
+            <p className="font-semibold leading-relaxed mb-8">
               Tous ces conseils en tête, il ne reste plus qu'à se lancer.<br />
               L'outil est gratuit, sans inscription, et ton CV est prêt en quelques minutes.
             </p>

@@ -215,8 +215,7 @@ export default function CVStyleControls({
             <span className="text-[9px] font-bold text-driftwood/50 select-none">140%</span>
           </div>
           <span
-            className="text-[10px] font-bold rounded-md px-1.5 py-0.5 min-w-[34px] text-center select-none"
-            style={{ background: 'rgba(244,123,54,0.12)', color: '#F47B36' }}
+            className="text-[10px] font-bold rounded-md bg-rust-light px-1.5 py-0.5 min-w-[34px] text-center select-none text-rust-dark"
           >
             {pct}%
           </span>

@@ -2,6 +2,7 @@
    Accordion FAQ — questions fréquentes sur l'utilisation de premiercv.fr
 ─────────────────────────────────────────────────────────────────────────── */
 import { useState } from 'react'
+import InfoPageHeader from './InfoPageHeader'
 
 const FAQ_SECTIONS = [
   {
@@ -111,69 +112,47 @@ export default function FAQPage({ onBack }) {
   const toggle = key => setOpenKey(openKey === key ? null : key)
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="flex min-h-screen flex-col bg-cream">
+      <InfoPageHeader onBack={onBack} />
 
-      {/* ── Header ──────────────────────────────────────────── */}
-      <header className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-4">
-          <button
-            onClick={onBack}
-            className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-xl transition-all duration-200"
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            Retour
-          </button>
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-blue-800 rounded-xl flex items-center justify-center flex-shrink-0">
-              <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <h1 className="text-base font-bold text-gray-900">Foire aux questions</h1>
-          </div>
-        </div>
-      </header>
-
-      {/* ── Contenu ─────────────────────────────────────────── */}
-      <div className="flex-1 max-w-3xl mx-auto w-full px-4 sm:px-6 py-10">
-
-        <div className="mb-8 text-center">
-          <p className="text-gray-500 text-sm max-w-lg mx-auto">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6">
+        <div className="mb-8 border-b border-warmtan pb-6">
+          <h1 className="editorial-title text-4xl leading-tight text-walnut sm:text-6xl">Foire aux questions</h1>
+          <p className="mt-3 max-w-lg leading-relaxed text-espresso">
             Tout ce que vous devez savoir pour créer et télécharger votre CV en quelques minutes.
           </p>
         </div>
 
         <div className="space-y-5">
           {FAQ_SECTIONS.map((section, si) => (
-            <div key={si} className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-              {/* Section header */}
-              <div className="px-5 py-4 border-b border-gray-100">
-                <h2 className="font-semibold text-gray-900 text-sm">{section.title}</h2>
+            <section key={si} className="overflow-hidden rounded-lg border border-warmtan bg-parchment">
+              <div className="border-b border-l-4 border-warmtan border-l-vermilion bg-rust-light px-5 py-3.5">
+                <h2 className="editorial-title text-xl leading-snug text-walnut sm:text-2xl">{section.title}</h2>
               </div>
 
-              {/* Items */}
-              <div className="divide-y divide-gray-50">
+              <div className="divide-y divide-warmtan">
                 {section.items.map((item, ii) => {
                   const key = `${si}-${ii}`
                   const isOpen = openKey === key
                   return (
                     <div key={ii}>
                       <button
-                        className="w-full flex items-start justify-between px-5 py-4 text-left gap-4 hover:bg-gray-50 transition-colors duration-150"
+                        type="button"
+                        aria-expanded={isOpen}
+                        className="faq-question flex w-full items-start justify-between gap-4 px-5 py-4 text-left hover:bg-cream"
                         onClick={() => toggle(key)}
                       >
-                        <span className="font-medium text-gray-800 text-sm leading-snug">{item.q}</span>
+                        <span className="text-sm font-bold leading-snug text-walnut">{item.q}</span>
                         <svg
-                          className={`w-4 h-4 text-gray-400 flex-shrink-0 mt-0.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                          aria-hidden="true"
+                          className={`mt-0.5 h-4 w-4 shrink-0 text-rust ${isOpen ? 'rotate-180' : ''}`}
                           fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
                         >
                           <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
                       </button>
                       {isOpen && (
-                        <div className="px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+                        <div className="px-5 pb-4 text-sm leading-relaxed text-espresso">
                           {item.a}
                         </div>
                       )}
@@ -181,17 +160,17 @@ export default function FAQPage({ onBack }) {
                   )
                 })}
               </div>
-            </div>
+            </section>
           ))}
         </div>
 
-        <p className="mt-10 text-center text-xs text-gray-400">
+        <p className="mt-10 text-center text-sm text-driftwood">
           Une autre question ?{' '}
-          <a href="mailto:contact@premiercv.fr" className="text-blue-600 hover:underline">
+          <a href="mailto:contact@premiercv.fr" className="font-bold text-rust underline underline-offset-4">
             Contactez-nous
           </a>
         </p>
-      </div>
+      </main>
     </div>
   )
 }

@@ -1,8 +1,8 @@
 import SectionCard from './SectionCard'
 import { createId } from '../../utils/helpers'
 
-const input = 'w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white transition-all duration-200'
-const label = 'block text-sm font-medium text-gray-700 mb-1.5'
+const input = 'w-full px-3.5 py-2.5 bg-parchment border border-warmtan rounded-xl text-sm text-walnut placeholder-driftwood focus:outline-none focus:ring-2 focus:ring-rust focus:border-transparent focus:bg-white transition-all duration-200'
+const label = 'block text-sm font-medium text-espresso mb-1.5'
 
 const emptyEntry = () => ({
   id: createId(),
@@ -26,7 +26,7 @@ export default function Certifications({ data, onChange }) {
         {data.map((entry, index) => (
           <div
             key={entry.id}
-            className="animate-enter p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-3"
+            className="animate-enter p-4 bg-parchment rounded-xl border border-warmtan space-y-3"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">

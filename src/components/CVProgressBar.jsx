@@ -62,8 +62,8 @@ export default function CVProgressBar({ cvData }) {
             style={{
               width: `${score}%`,
               background: score >= 90
-                ? 'linear-gradient(90deg, #F47B36, #E8B44A)'
-                : 'linear-gradient(90deg, #F47B36, #f5924a)',
+                ? 'linear-gradient(90deg, var(--vermilion), #ffbd86)'
+                : 'linear-gradient(90deg, var(--vermilion), var(--orange-glow))',
             }}
           />
         </div>

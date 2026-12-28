@@ -1,3 +1,13 @@
+const ink = '#281A13'
+const muted = '#60483B'
+const secondary = '#765F52'
+const paper = '#FBF5EA'
+const cream = '#F8ECDF'
+const warmBeige = '#F3E1CF'
+const line = '#DFC1A9'
+const orange = '#F47B36'
+const clay = '#A33B17'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -17,28 +27,26 @@ export default {
       },
 
       colors: {
-        // ── Zine palette ───────────────────────────────────────────
-        vermilion: '#E8431E',
-        ink:   { DEFAULT: '#1B1A17', soft: '#4A463E', mid: '#8A857A' },
-        paper: { DEFAULT: '#FBF7EF', 2: '#F3ECDD' },
-        line:  '#E2D9C6',
+        vermilion: orange,
+        ink:   { DEFAULT: ink, soft: muted, mid: secondary },
+        paper: { DEFAULT: paper, 2: cream },
+        line,
         valid: '#2F7D4F',
 
-        // ── Legacy names remapped to zine palette ──────────────────
-        cream:     '#F3ECDD',
-        warmbeige: '#EDE5D5',
-        parchment: '#FBF7EF',
-        warmtan:   '#E2D9C6',
-        walnut:    '#1B1A17',
-        driftwood: '#8A857A',
+        cream,
+        warmbeige: warmBeige,
+        parchment: paper,
+        warmtan:   line,
+        walnut:    ink,
+        driftwood: secondary,
         rust: {
-          DEFAULT: '#E8431E',
-          dark:    '#C73518',
-          light:   '#FDE8E2',
+          DEFAULT: clay,
+          dark:    '#7D2D15',
+          light:   '#FFE5D1',
         },
         caramel:   '#E8B44A',
-        espresso:  '#4A463E',
-        terraclay: '#D9534F',
+        espresso:  muted,
+        terraclay: '#A83D34',
       },
 
       boxShadow: {

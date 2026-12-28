@@ -20,7 +20,7 @@ export default function Footer({ onNavigate }) {
           </button>
         ))}
       </nav>
-      <p className="mt-3 pb-6 text-center text-xs text-warmtan font-semibold">
+      <p className="mt-3 pb-6 text-center text-xs text-driftwood font-semibold">
         © {year} premiercv.fr — Outil gratuit de création de CV
       </p>
     </footer>

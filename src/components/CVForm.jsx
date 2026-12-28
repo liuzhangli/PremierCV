@@ -71,28 +71,17 @@ export default function CVForm({ cvData, updateSection, template, onSelectTempla
   return (
     <div className="h-screen flex flex-col bg-cream">
 
-      {/* ══ HEADER ══════════════════════════════════════════════════
-          Fond parchemin, logo et bouton orange.
-      ══════════════════════════════════════════════════════════════ */}
-      <header className="flex-shrink-0 z-50 bg-parchment border-b border-warmtan shadow-soft">
+      <header className="site-header flex-shrink-0 z-50">
         <div className="px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
 
           {/* Logo — cliquable pour revenir à l'accueil */}
           <button
             onClick={() => onNavigate('landing')}
-            className="flex items-center gap-2.5 text-left hover:opacity-80 transition-opacity duration-150"
+            className="text-left"
             aria-label="Retour à l'accueil"
           >
-            <img
-              src="/favicon.svg"
-              alt=""
-              className="w-11 h-11 flex-shrink-0"
-              draggable="false"
-            />
-            <div>
-              <h1 className="text-[15px] font-extrabold text-walnut leading-none tracking-tight">Premier CV</h1>
-              <p className="text-xs text-driftwood mt-0.5 hidden sm:block font-medium">Remplis, prévisualise, télécharge</p>
-            </div>
+            <h1 className="site-wordmark">Premier<span>CV</span></h1>
+            <p className="site-header-muted mt-0.5 hidden text-xs font-medium sm:block">Remplis, prévisualise, télécharge</p>
           </button>
 
           {/* Actions droite */}
@@ -152,7 +141,7 @@ export default function CVForm({ cvData, updateSection, template, onSelectTempla
 
             <div className="mb-8 sm:mb-10 text-center">
               <p className="font-mono uppercase tracking-[0.2em] text-xs text-driftwood mb-2">Étape 1 sur 2</p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-walnut tracking-tight">
+              <h2 className="editorial-title text-3xl text-walnut sm:text-5xl">
                 Choisis ton modèle de CV
               </h2>
               <p className="text-sm text-driftwood mt-2 max-w-lg mx-auto">

@@ -252,14 +252,6 @@ const FILTERS = [
   { id: 'debutant',    label: 'Débutants',    count: 6 },
 ]
 
-/* Les cartes restent parfaitement droites : l'aperçu du CV doit se lire
-   comme le document final, sans inclinaison qui fausse la perception. */
-const CARD_SHADOW = {
-  rest:     '5px 5px 0 rgba(27,26,23,0.22)',
-  hover:    '8px 8px 0 rgba(27,26,23,0.35)',
-  selected: '8px 8px 0 rgba(232,67,30,0.6)',
-}
-
 /* ── Composant principal ──────────────────────────────────────────────────── */
 export default function TemplateSelector({ selected, onSelect }) {
   const [filter, setFilter] = useState('tous')
@@ -275,13 +267,13 @@ export default function TemplateSelector({ selected, onSelect }) {
             <button
               key={f.id}
               onClick={() => setFilter(f.id)}
-              className="flex items-center gap-1.5 px-3 py-1.5 transition-all duration-150 font-mono uppercase tracking-widest text-xs"
-              style={active
-                ? { background: '#2D2B27', color: '#FBF7EF', boxShadow: '3px 3px 0 rgba(232,67,30,0.6)', borderRadius: '7px', border: '1.5px solid transparent' }
-                : { background: '#FBF7EF', color: '#4A463E', boxShadow: '2px 2px 0 rgba(27,26,23,0.2)', borderRadius: '7px', border: '1.5px solid #D5CFBE' }}
+              aria-pressed={active}
+              className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust ${active
+                ? 'border-vermilion bg-vermilion text-walnut'
+                : 'border-warmtan bg-parchment text-espresso hover:border-rust hover:text-rust'}`}
             >
               {f.label}
-              <span className="font-mono text-[10px]">{f.count}</span>
+              <span className="text-[10px]">{f.count}</span>
             </button>
           )
         })}
@@ -315,7 +307,6 @@ export default function TemplateSelector({ selected, onSelect }) {
 
 /* ── Card ─────────────────────────────────────────────────────────────────── */
 function TemplateCard({ template, isSelected, onSelect }) {
-  const [hovered, setHovered] = useState(false)
   const [scale, setScale]     = useState(0.2)
   const previewRef            = useRef(null)
   const { id, name, tagline, badge, num } = template
@@ -337,45 +328,20 @@ function TemplateCard({ template, isSelected, onSelect }) {
   const sampleCV          = SAMPLE_CVS[id]
   const previewHeight     = Math.ceil(1123 * scale)
 
-  /* Aucune rotation : seul un léger décalage marque le survol / la sélection. */
-  const active      = isSelected || hovered
-  const transform   = active ? 'translate(-2px,-2px)' : 'none'
-  const boxShadow   = isSelected ? CARD_SHADOW.selected
-    : hovered ? CARD_SHADOW.hover
-    : CARD_SHADOW.rest
-  const borderColor = isSelected ? '#E8431E' : 'rgba(27,26,23,0.18)'
-
   return (
     <button
       onClick={onSelect}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
-      onBlur={() => setHovered(false)}
-      className="relative text-left cursor-pointer bg-paper"
-      style={{
-        border: `1.5px solid ${borderColor}`,
-        padding: '12px 12px 14px',
-        borderRadius: '12px',
-        transform,
-        boxShadow,
-        transition: 'transform .16s ease, box-shadow .16s ease',
-        outline: 'none',
-      }}
+      aria-label={`Choisir le modèle ${name}`}
+      aria-current={isSelected || undefined}
+      className="template-card group relative cursor-pointer text-left"
     >
-      {/* Punaise */}
-      <div
-        className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full z-10"
-        style={{ background: 'radial-gradient(circle at 35% 35%, #ff9b6b, #E8431E)', boxShadow: '0 2px 3px rgba(0,0,0,0.35)' }}
-      />
-
       {/* Checkmark sélectionné */}
       {isSelected && (
         <div
-          className="absolute top-2.5 right-2.5 w-6 h-6 flex items-center justify-center z-20 animate-pop rounded-full"
-          style={{ background: '#E8431E', boxShadow: '0 2px 6px rgba(232,67,30,0.4)' }}
+          aria-hidden="true"
+          className="absolute top-2.5 right-2.5 w-6 h-6 flex items-center justify-center z-20 rounded-full bg-vermilion text-walnut"
         >
-          <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
@@ -384,8 +350,7 @@ function TemplateCard({ template, isSelected, onSelect }) {
       {/* Badge */}
       {badge && !isSelected && (
         <div
-          className="absolute top-3 left-3 z-20 font-mono text-[9px] uppercase tracking-wider px-2 py-1"
-          style={{ background: '#FBF7EF', border: '1px solid rgba(27,26,23,0.3)', borderRadius: '4px', color: '#4A463E' }}
+          className="absolute top-3 left-3 z-20 rounded border border-warmtan bg-rust-light px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-rust-dark"
         >
           {badge}
         </div>
@@ -397,7 +362,7 @@ function TemplateCard({ template, isSelected, onSelect }) {
         style={{
           width: '100%',
           aspectRatio: '794/1123',
-          border: '1px solid rgba(27,26,23,0.12)',
+          border: '1px solid var(--line)',
           borderRadius: '8px',
           background: '#fff',
           overflow: 'hidden',
@@ -429,28 +394,17 @@ function TemplateCard({ template, isSelected, onSelect }) {
       {/* Méta */}
       <div className="flex items-end justify-between px-1 pt-0.5">
         <div className="min-w-0 flex-1 pr-2">
-          <div className="font-display uppercase text-ink truncate" style={{ fontSize: '20px', lineHeight: 1.05 }}>{name}</div>
-          <div className="font-mono uppercase tracking-wider text-ink-soft mt-1.5 leading-tight truncate" style={{ fontSize: '10px' }}>{tagline}</div>
+          <div className="editorial-title truncate text-[22px] leading-none text-ink">{name}</div>
+          <div className="mt-1.5 truncate text-xs leading-tight text-ink-soft">{tagline}</div>
         </div>
         <div className="font-mono text-ink-mid flex-shrink-0" style={{ fontSize: '12px' }}>{num}</div>
       </div>
 
-      {/* CTA slide-up au hover */}
-      <div
-        className="absolute left-3 right-3 bottom-3 flex items-center justify-center gap-2 font-display uppercase text-white transition-all duration-150 pointer-events-none"
-        style={{
-          background: '#E8431E',
-          padding: '11px 8px',
-          fontSize: '15px',
-          letterSpacing: '0.03em',
-          borderRadius: '8px',
-          boxShadow: '0 3px 10px rgba(232,67,30,0.4)',
-          opacity: hovered && !isSelected ? 1 : 0,
-          transform: hovered && !isSelected ? 'translateY(0)' : 'translateY(10px)',
-        }}
-      >
-        Choisir →
-      </div>
+      {!isSelected && (
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center rounded-lg bg-vermilion px-2 py-2.5 text-sm font-bold text-walnut opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+          Choisir →
+        </span>
+      )}
     </button>
   )
 }

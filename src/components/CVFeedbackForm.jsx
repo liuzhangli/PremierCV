@@ -136,7 +136,7 @@ export default function CVFeedbackForm({ onClose }) {
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="min-h-11 rounded-lg bg-rust-dark px-4 py-2 text-sm font-bold text-white hover:bg-walnut focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust-dark disabled:opacity-60"
+          className="btn-primary min-h-11 text-sm"
         >
           {status === 'sending' ? 'Envoi…' : 'Envoyer mon avis'}
         </button>

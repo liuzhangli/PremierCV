@@ -153,11 +153,11 @@ export default function CVPreview({ cvData, template, onTemplateChange, onBack, 
     <div className="min-h-screen bg-warmbeige flex flex-col">
 
       {/* ── Barre d'actions sticky ──────────────────────────────── */}
-      <div className="sticky top-0 z-50 bg-parchment border-b border-warmtan shadow-soft">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <div className="site-header sticky top-0 z-50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
 
           {/* Retour */}
-          <button onClick={onBack} className="btn-secondary text-sm px-4 py-2 rounded-xl gap-2">
+          <button onClick={onBack} className="btn-secondary preview-toolbar__action shrink-0">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
@@ -167,20 +167,20 @@ export default function CVPreview({ cvData, template, onTemplateChange, onBack, 
 
           {/* ── Changement de modèle sans quitter l'aperçu ────────── */}
           {canSwitch ? (
-            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <div className="flex min-w-0 items-center justify-center gap-1 sm:gap-2">
               <TemplateArrow dir="prev" onClick={() => switchTemplate(-1)} />
               <div className="text-center min-w-0 px-1">
-                <p className="text-[9px] font-bold text-driftwood uppercase tracking-wider leading-none">
+                <p className="site-header-muted truncate text-[9px] font-bold uppercase tracking-wider leading-none">
                   Modèle {templateIdx + 1}/{TEMPLATES.length}
                 </p>
-                <p className="text-sm font-extrabold text-walnut truncate leading-tight mt-1">
+                <p className="mt-1 truncate text-xs font-extrabold leading-tight sm:text-sm">
                   {currentName}
                 </p>
               </div>
               <TemplateArrow dir="next" onClick={() => switchTemplate(1)} />
             </div>
           ) : (
-            <p className="text-sm font-extrabold text-walnut hidden sm:block">
+            <p className="text-sm font-extrabold hidden sm:block">
               Prévisualisation du CV
             </p>
           )}
@@ -189,8 +189,9 @@ export default function CVPreview({ cvData, template, onTemplateChange, onBack, 
           <button
             onClick={handleDownload}
             disabled={isExporting || isOverflowing}
+            aria-label={isExporting ? 'Génération du PDF' : 'Télécharger en PDF'}
             title={isOverflowing ? 'Ton CV dépasse une page A4 : réduis la taille du texte' : undefined}
-            className={`btn-primary text-sm px-5 py-2.5 rounded-xl gap-2 ${isOverflowing ? 'opacity-50 cursor-not-allowed' : ''}`}
+            className="btn-primary preview-toolbar__action shrink-0 whitespace-nowrap text-sm"
           >
             {isExporting ? (
               <>
@@ -198,14 +199,16 @@ export default function CVPreview({ cvData, template, onTemplateChange, onBack, 
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
-                Génération…
+                <span className="hidden sm:inline">Génération…</span>
+                <span className="sm:hidden">PDF…</span>
               </>
             ) : (
               <>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
-                Télécharger en PDF
+                <span className="hidden sm:inline">Télécharger en PDF</span>
+                <span className="sm:hidden">PDF</span>
               </>
             )}
           </button>
@@ -244,7 +247,7 @@ export default function CVPreview({ cvData, template, onTemplateChange, onBack, 
             >
               <span style={{
                 position: 'absolute', right: 0, top: '4px',
-                background: '#E8431E', color: '#fff',
+                background: 'var(--rust)', color: '#fff',
                 fontSize: '11px', fontWeight: 800, padding: '2px 8px',
                 borderRadius: '0 0 6px 6px', whiteSpace: 'nowrap',
               }}>
@@ -281,7 +284,7 @@ function TemplateArrow({ dir, onClick }) {
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="w-9 h-9 flex-shrink-0 flex items-center justify-center rounded-xl border border-warmtan bg-warmbeige text-walnut hover:bg-cream hover:border-rust hover:text-rust active:scale-90 transition-all duration-150"
+      className="site-header-control flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border sm:h-9 sm:w-9"
     >
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.8}>
         <path
@@ -348,14 +351,14 @@ function DownloadCelebration({ firstName, offerFeedback, onDone }) {
         }}
       >
         <div className="flex items-center gap-3">
-          <div aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rust-dark text-white">
+          <div aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-vermilion text-walnut">
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </div>
 
           <div>
-            <h2 id="cv-telecharge" ref={titleRef} tabIndex={-1} className="text-lg font-extrabold leading-tight tracking-tight focus:outline-none">
+            <h2 id="cv-telecharge" ref={titleRef} tabIndex={-1} className="editorial-title text-2xl leading-tight focus:outline-none">
               CV téléchargé !
             </h2>
             <p className="mt-1 text-sm leading-snug text-espresso">
