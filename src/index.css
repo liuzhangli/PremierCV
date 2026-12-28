@@ -33,9 +33,9 @@ body {
 }
 
 .site-header {
-  border-bottom: 2px solid var(--vermilion);
-  background: linear-gradient(110deg, var(--header-tone), #632b16);
-  color: var(--paper);
+  border-bottom: 2px solid var(--rust);
+  background: var(--vermilion);
+  color: var(--ink);
 }
 
 .site-wordmark {
@@ -46,29 +46,41 @@ body {
 }
 
 .site-wordmark span {
-  color: var(--orange-glow);
+  color: #582715;
 }
 
 .site-header-muted {
-  color: #f5d1ba;
+  color: #4b2515;
+}
+
+.site-header .btn-primary,
+.site-header .btn-icon.active {
+  background: var(--header-tone);
+  color: var(--paper);
+}
+
+.site-header .btn-primary:hover,
+.site-header .btn-icon.active:hover {
+  background: #572211;
 }
 
 .site-header .btn-secondary,
 .site-header .btn-icon:not(.active),
 .site-header .site-header-control {
-  border-color: #ffc19573;
-  background: #ffffff0d;
-  color: var(--paper);
+  border-color: #77391f;
+  background: #ffd3ad;
+  color: var(--ink);
 }
 
 .site-header .btn-secondary:hover,
 .site-header .btn-icon:not(.active):hover,
 .site-header .site-header-control:hover {
-  background: #ffffff24;
+  background: var(--paper);
 }
 
 .site-header :is(a, button):focus-visible {
-  outline-color: var(--orange-glow);
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 .article-hero {
