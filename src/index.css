@@ -33,54 +33,72 @@ body {
 }
 
 .site-header {
-  border-bottom: 2px solid var(--rust);
-  background: var(--vermilion);
-  color: var(--ink);
+  border-bottom: 2px solid #a4552f;
+  background:
+    linear-gradient(90deg, #411a0df5, #4b200ee8 28%, #4c230fbc 54%, #39201691 100%),
+    var(--header-tone) url('/accueil/bandeau-modeles.webp') 56% center / cover no-repeat;
+  color: var(--paper);
 }
 
 .site-wordmark {
-  font-size: 1.3rem;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.06em;
 }
 
 .site-wordmark span {
-  color: #582715;
+  color: var(--orange-glow);
 }
 
 .site-header-muted {
-  color: #4b2515;
+  color: #f7dbc6;
 }
 
-.site-header .btn-primary,
-.site-header .btn-icon.active {
-  background: var(--header-tone);
+.site-header .btn-primary {
+  border-color: #f49a5da3;
+  background: #3e1c0ee0;
   color: var(--paper);
 }
 
-.site-header .btn-primary:hover,
-.site-header .btn-icon.active:hover {
+.site-header .btn-primary:hover {
   background: #572211;
+}
+
+.site-header .btn-icon.active {
+  background: var(--vermilion);
+  color: var(--ink);
+}
+
+.site-header .btn-icon.active:hover {
+  background: var(--orange-glow);
 }
 
 .site-header .btn-secondary,
 .site-header .btn-icon:not(.active),
 .site-header .site-header-control {
-  border-color: #77391f;
-  background: #ffd3ad;
-  color: var(--ink);
+  border-color: #ffd5ba8c;
+  background: #34180ed1;
+  color: var(--paper);
 }
 
 .site-header .btn-secondary:hover,
 .site-header .btn-icon:not(.active):hover,
 .site-header .site-header-control:hover {
-  background: var(--paper);
+  background: #542a1a;
 }
 
 .site-header :is(a, button):focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--orange-glow);
   outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  .site-header {
+    background:
+      linear-gradient(90deg, #411a0df5, #4b200edb 52%, #392016ba 100%),
+      var(--header-tone) url('/accueil/bandeau-modeles.webp') 67% center / cover no-repeat;
+  }
 }
 
 .article-hero {
