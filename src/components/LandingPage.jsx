@@ -177,8 +177,9 @@ export default function LandingPage({ onNavigate }) {
           </div>
 
           <div className="home-hero__foot">
-            <Link to="#etapes-titre" className="home-scroll" onClick={revealSteps}>
-              <span aria-hidden="true">↓</span> Comment ça marche
+            <Link to="#etapes-titre" className="home-scroll" onClick={revealSteps} aria-label="Comment ça marche">
+              <span className="home-scroll__arrow" aria-hidden="true">↓</span>
+              <span className="home-scroll__label">Comment ça marche</span>
             </Link>
           </div>
         </section>
